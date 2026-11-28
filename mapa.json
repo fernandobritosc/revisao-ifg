@@ -153,8 +153,8 @@
           "id": "CC-1.9",
           "titulo": "Morfologia: classes de palavras variáveis e invariáveis e seus empregos no texto",
           "status": "em-mapeamento",
-          "questoes": 2,
-          "erros": 1,
+          "questoes": 3,
+          "erros": 2,
           "decore": {
             "chave": "ARTIGO INDEFINIDO `um` introduz referente; `o/os` referencia",
             "truque": "um = novo referente indefinido; o = depois referencia o mesmo ser; `o` nem sempre é artigo",
@@ -166,7 +166,8 @@
             "Os artigos definidos não introduzem referente novo. São os artigos indefinidos que introduzem.",
             "Não é critério apenas semântico. Artigo pode antepor qualquer classe de palavra; não é só antepor aos substantivos.",
             "Artigos indicam gênero e número, não só gênero. `o ônibus` singular; `os ônibus` plural.",
-            "Artigos definidos `o/a/os/as` + número. `as galinhas`, `os homens`: definidos + plural. `as`/`os` não são artigos indefinidos. Artigo indefinido = `um/uma/uns/umas`."
+            "Artigos definidos `o/a/os/as` + número. `as galinhas`, `os homens`: definidos + plural. `as`/`os` não são artigos indefinidos. Artigo indefinido = `um/uma/uns/umas`.",
+            "`a` pode ser **preposição** ou **artigo**. `a + verbo`, `a + indefinido`, `a + masculino` = preposição. `a língua` = artigo definido + substantivo."
           ],
           "incidencias": [
             {
@@ -182,6 +183,13 @@
               "questoes": [
                 "#2191803"
               ]
+            },
+            {
+              "texto": "`a` não é sempre preposição: `a língua` = artigo definido `a` + substantivo; `a + verbo`/`a + indefinido` = preposição",
+              "vezes": 1,
+              "questoes": [
+                "#1422334"
+              ]
             }
           ],
           "pegadinhas": [
@@ -190,17 +198,24 @@
             "Dizer que artigo é definido apenas por critério semântico / só antes de substantivos.",
             "Dizer que artigo indica só gênero — indica gênero e número.",
             "Dizer que `as` e `os` são artigos indefinidos — são artigos definidos.",
-            "Dizer que `as galinhas` e `os homens` são singulares — são plurais; artigo indica número."
+            "Dizer que `as galinhas` e `os homens` são singulares — são plurais; artigo indica número.",
+            "Escolher `a` antes de verbo (`ajudar`, `pedir`, `responder`, `tender`) como artigo — é preposição.",
+            "Escolher `a` antes de indefinido (`algumas`, `voluntários`) como artigo — é preposição.",
+            "Esquecer `a língua`: `a` artigo definido + `língua`."
           ],
           "questoes_lista": [
             "#1770925 · AOCP 2021 · Professor (Pref Teresópolis)/Língua Portuguesa — ERRO (marquei D, gabarito A)",
-            "#2191803 · AOCP 2017 · Auxiliar (UFBA)/Administração — acerto (Errado); sem gabarito formal"
+            "#2191803 · AOCP 2017 · Auxiliar (UFBA)/Administração — acerto (Errado); sem gabarito formal",
+            "#1422334 · AOCP 2015 · Assistente Administrativo (EBSERH HE-UFPEL) — ERRO (marquei A, gabarito E)"
           ],
           "fontes": [
             "Questão #1770925 — AOCP 2021 — classe gramatical artigo + frase da resolução",
             "Definição de artigo citada na resolução da questão",
             "Questão #2191803 — AOCP 2017 — sem gabarito formal; julgamento Errado",
-            "O Pequeno Príncipe — excerto citado: “Eu caço as galinhas e os homens me caçam.”"
+            "O Pequeno Príncipe — excerto citado: “Eu caço as galinhas e os homens me caçam.”",
+            "Questão #1422334 — AOCP 2015 — `a` artigo em `a língua` vs preposição",
+            "Carol Castro — 5 dicas da ciência para você tomar boas decisões",
+            "Adaptado de http://super.abril.com.br/blogs/cienciamaluca/5-dicas-daciencia-para-voce-tomar-boas-decisoes/"
           ]
         },
         {
