@@ -80,6 +80,9 @@ TERMOS_IMPORTANTES = [
     "primeiro domingo", "último domingo", "material bélico",
     "mandato eletivo", "vereador", "compatibilidade de horários", "afastamento",
     "art. 38",
+    "artigo indefinido", "artigos indefinidos", "artigo definido", "artigos definidos",
+    "classe gramatical", "referente novo", "pronome demonstrativo", "gênero e número",
+    "artigo", "artigos",
     "ERRO", "acerto",
 ]
 # Lookarounds de palavra: sem eles, "culta" casava dentro de "ocultar" e
@@ -712,9 +715,10 @@ button,input{font:inherit}
 .explicacao{font-size:.9rem;color:var(--text2);counter-reset:explic}
 .explicacao p{margin:0 0 .55rem}
 .explicacao p:last-child{margin:0}
+.explicacao strong{color:var(--accent);font-weight:800}
 .explic-par{counter-increment:explic;border-top:1px solid var(--line);padding-top:.55rem;margin-top:.55rem}
 .explic-par:first-child{border-top:0;padding-top:0;margin-top:0}
-.explic-par::before{content:'PARTE ' counter(explic);display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:.25rem}
+.explic-par::before{content:'PARTE ' counter(explic);display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:.25rem}
 .cauda .explic-par::before{counter-increment:explic}
 .incidencias{list-style:none;padding:0;margin:0}
 .incidencias li{display:flex;gap:.5rem;align-items:flex-start;padding:.3rem 0;border-bottom:1px solid var(--line)}
