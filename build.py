@@ -628,6 +628,7 @@ button,input{font:inherit}
 .filtros button{flex:1;font-size:.72rem;padding:.35rem .2rem;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--text2);cursor:pointer}
 .filtros button.ativo{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .revisao-btn{width:100%;margin-top:.7rem;padding:.55rem;border:1px solid #be185d;border-radius:9px;background:transparent;color:#be185d;font-size:.8rem;font-weight:700;cursor:pointer}
+.revisao-btn[hidden]{display:none}
 .revisao-btn.ligado{background:#be185d;color:#fff}
 .erro-btn{border-color:#b91c1c;color:#b91c1c}
 .erro-btn.ligado{background:#b91c1c;color:#fff}
@@ -750,6 +751,17 @@ main:focus{outline:none}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 .filtros button{min-width:0}
 .cartao-vazio{display:block;padding:.1rem 1rem .8rem}
+.onboarding{margin:0 0 1rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+.onboarding[hidden]{display:none}
+.onboarding h2{margin:0 0 .45rem;font-size:1.05rem;line-height:1.25}
+.onboarding p{margin:0;color:var(--text2);font-size:.9rem}
+.onboarding-steps{margin:.65rem 0 0;padding-left:1.15rem;color:var(--text2);font-size:.88rem}
+.onboarding-steps li{margin:.25rem 0}
+.onboarding-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.onboarding-actions button{padding:.45rem .75rem;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:700}
+.onboarding-start{background:#2563eb;color:#fff;border-color:#2563eb!important}
+.onboarding-actions button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+@media(max-width:900px){.onboarding{padding:.85rem 1rem}.onboarding-actions{align-items:stretch}.onboarding-actions button{width:100%}}
 .nav-filtros>summary{list-style:none;cursor:pointer;font-weight:700;font-size:.85rem;color:var(--text2);padding:.7rem 0 .1rem}
 .nav-filtros>summary::-webkit-details-marker{display:none}
 .nav-filtros>summary::after{content:" ▾"}
@@ -986,6 +998,33 @@ btnRevisao.addEventListener('click', () => {
   });
 });
 
+// Onboarding opcional, não bloqueante, replayável; localStorage seguro.
+const onboarding = document.getElementById('onboarding');
+const onboardingDismiss = document.getElementById('onboarding-dismiss');
+const onboardingStart = document.getElementById('onboarding-start');
+const onboardingReplay = document.getElementById('onboarding-replay');
+const ONBOARDING_KEY = 'onboarding-dismissed:v1';
+let onboardingDismissed = false;
+try { onboardingDismissed = localStorage.getItem(ONBOARDING_KEY) === '1'; } catch { onboardingDismissed = false; }
+if (onboarding && !onboardingDismissed) onboarding.hidden = false;
+function closeOnboarding(remember) {
+  if (!onboarding) return;
+  onboarding.hidden = true;
+  if (remember) { try { localStorage.setItem(ONBOARDING_KEY, '1'); } catch {} }
+}
+onboardingDismiss?.addEventListener('click', () => closeOnboarding(true));
+onboardingStart?.addEventListener('click', () => {
+  closeOnboarding(true);
+  document.getElementById('revisao-rapida')?.click();
+});
+onboardingReplay?.addEventListener('click', () => {
+  if (!onboarding) return;
+  onboarding.hidden = false;
+  try { localStorage.removeItem(ONBOARDING_KEY); } catch {}
+  onboarding.scrollIntoView({ block: 'start' });
+  onboarding.querySelector('h2')?.focus?.();
+});
+
 const botoesModo = document.querySelectorAll('[data-modo]');
 function aplicarModo(modo) {
   if (modo === 'escuro') {
@@ -1064,7 +1103,7 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<button class="revisao-btn" id="revisao-rapida">⚡ Revisão rápida (3+ vezes)</button>'
         '<button class="revisao-btn erro-btn" id="meus-erros">'
         f'⚠ Meus erros · {stats["erros"]} em {stats["assuntos_com_erros"]} assunto(s)</button>'
-        '<button class="revisao-btn hoje-btn" id="revisar-hoje">📅 Revisar hoje</button>'
+        '<button class="revisao-btn hoje-btn" id="revisar-hoje" hidden>📅 Revisar hoje</button>'
         '<p class="nav-titulo">Prioridade (incidência × peso)</p>'
         '<div class="filtros">'
         '<button data-score-filtro="todos" class="ativo">Todas</button>'
@@ -1075,10 +1114,24 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<div class="acoes">'
         '<button id="limpar-filtros" title="Limpar todos os filtros e busca">Limpar filtros</button>'
         '<button id="expandir-todos" title="Expandir todos os tópicos visíveis">Expandir todos</button>'
+        '<button id="onboarding-replay" title="Abrir ajuda de início">Começar aqui</button>'
         '</div>'
         '<p class="resultado" id="resultado"></p>'
         '</details></aside>'
         '<main id="conteudo" tabindex="-1">'
+        '<section class="onboarding" id="onboarding" hidden aria-labelledby="onboarding-title">'
+        '<div class="onboarding-copy">'
+        '<h2 id="onboarding-title">Mapa de incidência, não caderno de resumo.</h2>'
+        '<p><strong>Veja o que a banca cobra</strong>, quantas vezes, sob qual pegadinha e com qual fonte. <strong>Não inventar</strong>: `não mapeado` é diferente de `vazio`; `não mapeado` = sem conteúdo registrado; `vazio` = filtro sem resultado; `novo` = sem revisão. Assuntos `75/83 vazios` são honestos.</p>'
+        '<ol class="onboarding-steps">'
+        '<li>Clique numa <strong>matéria</strong>, depois num <strong>assunto</strong>.</li>'
+        '<li>Leia <strong>CHAVE</strong>, <strong>TRUQUE</strong>, <strong>ERRO CLÁSSICO</strong>, `PARTE N`, `Onde já caiu`, `Pegadinhas`, `Fontes`.</li>'
+        '<li>Comece por <strong>Revisão rápida</strong>; revise seus `Meus erros`. `não mapeado` não tem questão mapeada.</li>'
+        '</ol>'
+        '<div class="onboarding-actions">'
+        '<button class="onboarding-start" id="onboarding-start">Começar por Revisão rápida</button>'
+        '<button class="onboarding-dismiss" id="onboarding-dismiss">Entendi, fechar</button>'
+        '</div></div></section>'
         '<div id="vazio-geral" class="vazio-geral" hidden>'
         'Nenhum assunto encontrado com os filtros atuais.'
         '<div class="acoes"><button id="limpar-filtros-2">Limpar filtros</button></div>'
