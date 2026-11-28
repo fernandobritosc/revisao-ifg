@@ -116,7 +116,44 @@
         },
         {
           "id": "CC-1.9",
-          "titulo": "Morfologia: classes de palavras variáveis e invariáveis e seus empregos no texto"
+          "titulo": "Morfologia: classes de palavras variáveis e invariáveis e seus empregos no texto",
+          "status": "em-mapeamento",
+          "questoes": 1,
+          "erros": 1,
+          "decore": {
+            "chave": "ARTIGO INDEFINIDO `um` introduz referente; `o/os` referencia",
+            "truque": "um = novo referente indefinido; o = depois referencia o mesmo ser; `o` nem sempre é artigo",
+            "erro": "Dizer que todos os `o` são artigos; confundir artigo indefinido/definido; achar que é só critério semântico; artigo indica só gênero"
+          },
+          "explicacao": [
+            "Artigo indefinido `um`: introduz referente novo no texto. Na frase, `um Leão`, `um ratinho` apresentam os seres; depois `o Leão`, `o ratinho` referenciam. No exemplo da resolução, `um bicho` introduz; `O bicho` referencia o mesmo bicho.",
+            "Nem todos os `o` em destaque são artigos definidores. Em `para o engolir`, o termo `o` é pronome demonstrativo e retoma `ratinho`.",
+            "Os artigos definidos não introduzem referente novo. São os artigos indefinidos que introduzem.",
+            "Não é critério apenas semântico. Artigo pode antepor qualquer classe de palavra; não é só antepor aos substantivos.",
+            "Artigos indicam gênero e número, não só gênero. `o ônibus` singular; `os ônibus` plural."
+          ],
+          "incidencias": [
+            {
+              "texto": "Artigo indefinido `um` introduz referente novo no texto; depois `o/os` referencia o mesmo ser (e nem todo `o` é artigo definidor)",
+              "vezes": 1,
+              "questoes": [
+                "#1770925"
+              ]
+            }
+          ],
+          "pegadinhas": [
+            "Dizer que todos os `o` em destaque são artigos que definem substantivos — `para o engolir` tem `o` como pronome demonstrativo.",
+            "Dizer que artigos definidos introduzem referente novo — `um` introduz; `o/os` referencia.",
+            "Dizer que artigo é definido apenas por critério semântico / só antes de substantivos.",
+            "Dizer que artigo indica só gênero — indica gênero e número."
+          ],
+          "questoes_lista": [
+            "#1770925 · AOCP 2021 · Professor (Pref Teresópolis)/Língua Portuguesa — ERRO (marquei D, gabarito A)"
+          ],
+          "fontes": [
+            "Questão #1770925 — AOCP 2021 — classe gramatical artigo + frase da resolução",
+            "Definição de artigo citada na resolução da questão"
+          ]
         },
         {
           "id": "CC-1.10",
