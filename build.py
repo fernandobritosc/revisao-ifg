@@ -83,6 +83,7 @@ TERMOS_IMPORTANTES = [
     "artigo indefinido", "artigos indefinidos", "artigo definido", "artigos definidos",
     "classe gramatical", "referente novo", "pronome demonstrativo", "gênero e número",
     "artigo", "artigos",
+    "crase", "preposição", "a + verbo", "artigo indefinido feminino", "artigo definido feminino",
     "ERRO", "acerto",
 ]
 # Lookarounds de palavra: sem eles, "culta" casava dentro de "ocultar" e

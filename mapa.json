@@ -112,7 +112,42 @@
         },
         {
           "id": "CC-1.8",
-          "titulo": "Uso da crase"
+          "titulo": "Uso da crase",
+          "status": "em-mapeamento",
+          "questoes": 1,
+          "erros": 0,
+          "decore": {
+            "chave": "CRASE = `a` + artigo definido feminino `a/as`; `a + verbo` = sem crase",
+            "truque": "à=a+a · às=a+as · a uma=a+uma · `a` + verbo não é crase",
+            "erro": "Dizer que `a evitar` tem artigo; confundir `a + verbo`, `a + uma`, `a + a`, `a + as`"
+          },
+          "explicacao": [
+            "Na alternativa correta, `Se o medo nos ajuda a evitar o perigo`, a preposição `a` é seguida do verbo `evitar`, não de artigo. Portanto não há crase.",
+            "Crase = fusão entre preposição `a` + artigo definido feminino `a/as`: `à` = `a` + `a`; `às` = `a` + `as`. Em `às duas turmas`, `à tarefa`, `à ação`, há artigo definido. Em `a uma atividade`, há artigo indefinido `uma`.",
+            "`a + verbo`: crase proibida. `a + artigo indefinido feminino`: crase proibida. Nem toda preposição `a` tem artigo."
+          ],
+          "incidencias": [
+            {
+              "texto": "Preposição `a` não seguida de artigo: `a + verbo`, sem crase (`Se o medo nos ajuda a evitar...`)",
+              "vezes": 1,
+              "questoes": [
+                "#1931678"
+              ]
+            }
+          ],
+          "pegadinhas": [
+            "Dizer que `a evitar` tem artigo — `a` é preposição e `evitar` é verbo.",
+            "Confundir `às` com artigo indefinido — `às` = `a` + artigo definido `as`.",
+            "Confundir `à` com outra coisa — `à` = `a` + artigo definido `a`.",
+            "Esquecer `a uma atividade` — `a` + artigo indefinido `uma`, não crase."
+          ],
+          "questoes_lista": [
+            "#1931678 · AOCP 2021 · Agente em Saneamento (SANESUL) — acerto (A)"
+          ],
+          "fontes": [
+            "Questão #1931678 — AOCP 2021 — preposição `a` antes de verbo não seguida de artigo",
+            "Regras de crase citadas na resolução da questão"
+          ]
         },
         {
           "id": "CC-1.9",
