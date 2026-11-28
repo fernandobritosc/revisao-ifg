@@ -364,7 +364,7 @@ def _lista_marcada(itens: list[Any], vazio: str) -> str:
         if is_erro:
             # Extrair ID da questão para o checkbox
             id_match = texto.split(" · ")[0].lstrip("#").strip()
-            refiz = f' <label class="refiz"><input type="checkbox"> Refazer</label>'
+            refiz = f' <label class="refiz"><input type="checkbox" aria-label="Marcar como refeito"> Refazer</label>'
         linhas.append(f"<li{classe}>{_negrito(texto)}{refiz}</li>")
     return "<ul>" + "".join(linhas) + "</ul>"
 
@@ -420,7 +420,7 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     tem_nota = bool(node.get("notas") or node.get("nota"))
 
     if not (tem_decore or tem_explicacao or tem_incidencias or tem_questoes or tem_fora_resumo or tem_fontes or tem_pegadinhas or tem_nota):
-        return '<div class="cartao-vazio">Nenhum conteúdo registrado para este assunto ainda.</div>'
+        return '<div class="cartao-vazio">Nenhum conteúdo registrado para este assunto ainda. não mapeado; nada foi inventado.</div>'
 
     cabecalho = ""
     decore = node.get("decore")
@@ -632,7 +632,7 @@ button,input{font:inherit}
 .revisao-btn.ligado{background:#be185d;color:#fff}
 .erro-btn{border-color:#b91c1c;color:#b91c1c}
 .erro-btn.ligado{background:#b91c1c;color:#fff}
-.questao-erro{color:#b91c1c;font-weight:600;background:rgba(220,38,38,.08);border-left:3px solid #b91c1c;padding:.15rem .45rem;border-radius:4px}
+.questao-erro{color:#b91c1c;font-weight:600;background:rgba(220,38,38,.08);border:1px solid rgba(185,28,28,.25);padding:.15rem .45rem;border-radius:4px}
 .legenda{font-size:.72rem;color:var(--muted);margin:.85rem 0 0;line-height:1.5}
 .nav-titulo{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:1rem 0 .45rem}
 .nav-item{display:grid;grid-template-columns:20px 1fr auto;grid-template-rows:auto auto;gap:.1rem .5rem;text-decoration:none;color:var(--ink);padding:.5rem .35rem;border-radius:9px}
@@ -649,7 +649,7 @@ button,input{font:inherit}
 .disciplina[open]{border-color:var(--accent)}
 .disciplina[open]>summary{border-bottom:1px solid var(--line)}
 .disciplina>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.disc-head{display:flex;gap:.85rem;align-items:center;padding:1rem 1.2rem;background:var(--soft);border-left:5px solid var(--accent);min-width:0;flex-wrap:wrap}
+.disc-head{display:flex;gap:.85rem;align-items:center;padding:1rem 1.2rem;background:var(--soft);border-bottom:1px solid var(--line);border-top:3px solid var(--accent);min-width:0;flex-wrap:wrap}
 .disc-info p{overflow-wrap:anywhere}
 .disc-num{font-size:1.6rem;font-weight:800;color:var(--accent);line-height:1}
 .disc-info{flex:1;min-width:0}
@@ -662,7 +662,7 @@ button,input{font:inherit}
 .grupo{margin:.8rem 0}
 .grupo-head{display:flex;align-items:baseline;gap:.5rem;padding:.35rem 0;border-bottom:1px solid var(--line);margin-bottom:.35rem}
 .grupo-head h4{margin:0;font-size:.9rem;flex:1}
-.grupo .topicos{padding-left:.9rem;border-left:2px solid var(--soft)}
+.grupo .topicos{padding-left:.9rem;border-top:1px solid var(--soft)}
 .topicos{display:grid;gap:.35rem}
 .topico{border:1px solid var(--line);border-radius:9px;background:var(--card);max-width:100%;min-width:0}
 .topico[open]{border-color:var(--accent);box-shadow:0 4px 14px rgba(20,30,50,.06)}
@@ -725,7 +725,7 @@ button,input{font:inherit}
 .incidencias{list-style:none;padding:0;margin:0}
 .incidencias li{display:flex;gap:.5rem;align-items:flex-start;padding:.3rem 0;border-bottom:1px solid var(--line)}
 .incidencias li:last-child{border-bottom:0}
-.incidencias-item.prioritaria{border-left:3px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.05);transition:box-shadow .2s}
+.incidencias-item.prioritaria{border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.05);transition:box-shadow .2s}
 .incidencias-item.prioritaria:hover{box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .vezes{font-size:.72rem;font-weight:800;border-radius:6px;padding:.1rem .35rem;flex:none;background:#eef1f5;color:#526071}
 .vezes-media{background:#fef3c7;color:#b45309}
@@ -762,6 +762,24 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #25
 .onboarding-start{background:#2563eb;color:#fff;border-color:#2563eb!important}
 .onboarding-actions button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 @media(max-width:900px){.onboarding{padding:.85rem 1rem}.onboarding-actions{align-items:stretch}.onboarding-actions button{width:100%}}
+/* Polish: contraste, mínimos legíveis, hierarquia; sem side-tab */
+html.modo-escuro{--muted:#c1cad8;--text2:#cbd5e1}
+@media(prefers-color-scheme:dark){html:not(.modo-claro){--muted:#c1cad8;--text2:#cbd5e1}}
+html.modo-escuro .num{color:#93c5fd}
+html.modo-escuro .num.cobertura-1{color:#fbbf24;background:rgba(245,158,11,.18)}
+html.modo-escuro .num.cobertura-2{color:#fdba74;background:rgba(249,115,22,.18)}
+html.modo-escuro .num.cobertura-3{color:#86efac;background:rgba(34,197,94,.16)}
+html.modo-escuro .revisao-btn{color:#f472b6;border-color:#f472b6}
+html.modo-escuro .erro-btn,html.modo-escuro .questao-erro{color:#f87171;border-color:#f87171}
+html.modo-escuro .explicacao strong{color:#93c5fd}
+html.modo-escuro .score{color:#d8b4fe;background:rgba(168,85,247,.16)}
+.bloco h5{font-size:.8rem!important}
+.grupo-head h4{font-size:1rem!important}
+.disc-info h3{font-size:1.25rem!important}
+.onboarding h2{font-size:1.25rem!important}
+.freq,.score,.num,.vezes,.revisado,.nav-conta,.legenda,.resultado,.explic-par::before,.chip span,.refiz{font-size:.75rem!important}
+.donut{font-size:.75rem!important}
+.bloco strong{font-weight:800}.num,.freq,.revisado,.score,.vezes{padding:.18rem .42rem}.bloco-dobra{padding-top:.65rem}.onboarding-steps li{margin:.35rem 0}
 .nav-filtros>summary{list-style:none;cursor:pointer;font-weight:700;font-size:.85rem;color:var(--text2);padding:.7rem 0 .1rem}
 .nav-filtros>summary::-webkit-details-marker{display:none}
 .nav-filtros>summary::after{content:" ▾"}
@@ -837,10 +855,10 @@ function marcar(botoes, ativo) {
   });
 }
 
-function atualizarVazioGeral() {
+function atualizarVazioGeral(temFiltro = false) {
   const visiveis = [...document.querySelectorAll('.topico')].filter(t => !t.hidden).length;
-  const temFiltro = q || filtro !== 'todos' || freq !== 'todas' || scoreFiltro !== 'todos' || soErros || soHoje;
-  if (vazioGeral) vazioGeral.hidden = !(temFiltro && visiveis === 0);
+  const temFiltroAtivo = temFiltro || filtro !== 'todos' || freq !== 'todas' || scoreFiltro !== 'todos' || soErros || soHoje;
+  if (vazioGeral) vazioGeral.hidden = !(temFiltroAtivo && visiveis === 0);
 }
 
 function aplicar() {
@@ -865,10 +883,10 @@ function aplicar() {
     d.hidden = ![...d.querySelectorAll('.topico')].some(t => !t.hidden);
   });
   const visiveis = [...document.querySelectorAll('.topico')].filter(t => !t.hidden).length;
-  const temFiltro = q || filtro !== 'todos' || freq !== 'todas' || scoreFiltro !== 'todos' || soErros || soHoje;
-  document.getElementById('resultado').textContent =
-    temFiltro ? visiveis + ' assunto(s) encontrado(s)' : '';
-  atualizarVazioGeral();
+  const temFiltro = !!q || filtro !== 'todos' || freq !== 'todas' || scoreFiltro !== 'todos' || soErros || soHoje;
+  const resultado = document.getElementById('resultado');
+  if (resultado) resultado.textContent = temFiltro ? visiveis + ' assunto(s) encontrado(s)' : '';
+  atualizarVazioGeral(temFiltro);
 }
 busca.addEventListener('input', aplicar);
 botoesStatus.forEach(b => b.addEventListener('click', () => {
@@ -923,16 +941,18 @@ btnHoje.addEventListener('click', () => {
   });
 });
 
-btnLimpar?.addEventListener('click', () => {
+function limparFiltros() {
   filtro = 'todos'; freq = 'todas'; scoreFiltro = 'todos'; soErros = false; soHoje = false;
   btnErros.classList.remove('ligado'); btnErros.setAttribute('aria-pressed', 'false');
-  btnHoje.classList.remove('ligado'); btnHoje.setAttribute('aria-pressed', 'false');
-  buscar.value = '';
+  if (btnHoje) { btnHoje.classList.remove('ligado'); btnHoje.setAttribute('aria-pressed', 'false'); }
+  if (busca) busca.value = '';
   marcar(botoesStatus, b => b.dataset.filtro === 'todos');
   marcar(botoesFreq, b => b.dataset.freq === 'todas');
   marcar(botoesScore, b => b.dataset.scoreFiltro === 'todos');
   aplicar();
-});
+}
+btnLimpar?.addEventListener('click', limparFiltros);
+document.getElementById('limpar-filtros-2')?.addEventListener('click', limparFiltros);
 
 btnExpandir?.addEventListener('click', () => {
   document.querySelectorAll('.topico:not([hidden])').forEach(t => t.open = true);
@@ -1092,7 +1112,7 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<p class="nav-titulo">Status</p>'
         '<div class="filtros">'
         '<button data-filtro="todos" class="ativo">Todos</button>'
-        '<button data-filtro="mapeado" title="Assuntos com 3 ou mais questões">Mapeados</button>'
+        '<button data-filtro="mapeado" title="Assuntos com status mapeado">Mapeados</button>'
         '<button data-filtro="pendente">Pendentes</button></div>'
         '<p class="nav-titulo">Filtrar por incidência</p>'
         '<div class="filtros">'
@@ -1110,13 +1130,14 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<button data-score-filtro="alto">Alta (9+)</button></div>'
         '<p class="legenda">Cobertura: <b>cinza</b> = 0 questão · '
         '<b>âmbar</b> = 1–2 · <b>verde</b> = 3+</p>'
+        '<p class="legenda"><b>Estados</b>: não mapeado = sem conteúdo registrado; vazio = sem questão/filtro sem resultado; novo = sem revisão. `não mapeado` não tem questão mapeada. <b>P</b> = incidência × peso; <b>1x/2x/3+</b>; <b>Alta (9+)</b>. <b>Começar aqui</b> reabre ajuda.</p>'
         f'{_nav(dados)}'
         '<div class="acoes">'
         '<button id="limpar-filtros" title="Limpar todos os filtros e busca">Limpar filtros</button>'
         '<button id="expandir-todos" title="Expandir todos os tópicos visíveis">Expandir todos</button>'
         '<button id="onboarding-replay" title="Abrir ajuda de início">Começar aqui</button>'
         '</div>'
-        '<p class="resultado" id="resultado"></p>'
+        '<p class="resultado" id="resultado" role="status" aria-live="polite"></p>'
         '</details></aside>'
         '<main id="conteudo" tabindex="-1">'
         '<section class="onboarding" id="onboarding" hidden aria-labelledby="onboarding-title">'
@@ -1132,8 +1153,8 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<button class="onboarding-start" id="onboarding-start">Começar por Revisão rápida</button>'
         '<button class="onboarding-dismiss" id="onboarding-dismiss">Entendi, fechar</button>'
         '</div></div></section>'
-        '<div id="vazio-geral" class="vazio-geral" hidden>'
-        'Nenhum assunto encontrado com os filtros atuais.'
+        '<div id="vazio-geral" class="vazio-geral" hidden role="status" aria-live="polite">'
+        'Nenhum assunto encontrado com os filtros atuais. Limpe a busca/filtros para voltar.'
         '<div class="acoes"><button id="limpar-filtros-2">Limpar filtros</button></div>'
         '</div>'
         + conteudo + '</main></div>'
