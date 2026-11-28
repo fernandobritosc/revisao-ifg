@@ -564,13 +564,13 @@ def _disciplina(
         f'<details class="disciplina" id="disc-{esc(disc_id)}" '
         f'style="--accent:{CORES[disc_id][0]};--soft:{CORES[disc_id][1]}">'
         '<summary class="disc-head">'
-        f'<div class="disc-num">{esc(disc_id.split("-")[-1])}</div>'
-        '<div class="disc-info">'
+        f'<span class="disc-num">{esc(disc_id.split("-")[-1])}</span>'
+        '<span class="disc-info">'
         f'<h3>{esc(disc["nome"])}</h3>'
-        f'<p>{disc["questoes"]} questões · peso {disc["peso"]} · '
-        f'mín {disc["minimo"]:.1f} / máx {disc["maximo"]:.1f} pts</p></div>'
-        f'<div class="donut" style="--p:{pct}%" title="{feitos} de {total} com mapeamento iniciado">'
-        f'<span>{feitos}/{total}</span></div></div></summary>'
+        f'<span class="disc-meta">{disc["questoes"]} questões · peso {disc["peso"]} · '
+        f'mín {disc["minimo"]:.1f} / máx {disc["maximo"]:.1f} pts</span></span>'
+        f'<span class="donut" style="--p:{pct}%" title="{feitos} de {total} com mapeamento iniciado">'
+        f'<span>{feitos}/{total}</span></span></summary>'
         f'<div class="grupos">{corpo}</div></details>'
     )
 
@@ -649,7 +649,7 @@ button,input{font:inherit}
 .disc-num{font-size:1.6rem;font-weight:800;color:var(--accent);line-height:1}
 .disc-info{flex:1;min-width:0}
 .disc-info h3{margin:0;font-size:1.05rem}
-.disc-info p{margin:.15rem 0 0;font-size:.78rem;color:var(--text2)}
+.disc-info p,.disc-info .disc-meta{display:block;margin:.15rem 0 0;font-size:.78rem;color:var(--text2)}
 .donut{width:52px;height:52px;border-radius:50%;flex:none;background:conic-gradient(var(--accent) var(--p),rgba(127,127,127,.14) 0);display:grid;place-items:center;position:relative}
 .donut::before{content:"";position:absolute;width:40px;height:40px;border-radius:50%;background:var(--card)}
 .donut span{position:relative;z-index:1;font-size:.72rem;font-weight:700;color:var(--text2)}
@@ -919,6 +919,13 @@ btnLimpar?.addEventListener('click', () => {
 
 btnExpandir?.addEventListener('click', () => {
   document.querySelectorAll('.topico:not([hidden])').forEach(t => t.open = true);
+});
+
+// Matérias responsivas: ao abrir/fechar a disciplina, assuntos internos voltam a fechar.
+document.querySelectorAll('details.disciplina').forEach(d => {
+  d.addEventListener('toggle', () => {
+    d.querySelectorAll('details.topico').forEach(t => { t.open = false; });
+  });
 });
 
 // Erros refeitos: click no label "Refazer" alterna classe e salva
