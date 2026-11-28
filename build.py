@@ -309,6 +309,7 @@ def _lista(itens: Any, vazio: str) -> str:
 def _inc_linha(item: dict[str, Any]) -> str:
     vezes = int(item.get("vezes", 0))
     classe = "alta" if vezes >= 3 else ("media" if vezes == 2 else "baixa")
+    prioritaria = " prioritaria" if vezes >= 3 else ""
     questoes = [str(q) for q in item.get("questoes", [])]
     ids_html = ""
     if questoes:
@@ -318,7 +319,7 @@ def _inc_linha(item: dict[str, Any]) -> str:
             f'<small>{", ".join(esc(q) for q in limpos)}</small></details>'
         )
     return (
-        f'<li><span class="vezes vezes-{classe}">{vezes}x</span>'
+        f'<li class="incidencias-item{prioritaria}"><span class="vezes vezes-{classe}">{vezes}x</span>'
         f'<span class="inc-texto">{_negrito(item.get("texto", ""))}{ids_html}</span></li>'
     )
 
@@ -427,7 +428,12 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
             )
             if decore.get(chave)
         )
-        cabecalho = f'<div class="decore keep">{linhas}</div>'
+    else:
+        linhas = ""
+    # Badge de vezes máximas do tópico
+    vezes_max = _max_incidencia(node)
+    badge = f'<span class="vezes-badge">{vezes_max}x</span>' if vezes_max >= 2 else ""
+    cabecalho = f'<div class="decore keep">{linhas}</div>{badge}'
 
     blocos: list[tuple[str, str, bool]] = []
     explicacao = [p for p in (node.get("explicacao") or []) if str(p).strip()]
@@ -555,17 +561,17 @@ def _disciplina(
             corpo_parts.append(_topico(f, peso, bruto, tid))
     corpo = "".join(corpo_parts)
     return (
-        f'<section class="disciplina" id="disc-{esc(disc_id)}" '
+        f'<details class="disciplina" id="disc-{esc(disc_id)}" '
         f'style="--accent:{CORES[disc_id][0]};--soft:{CORES[disc_id][1]}">'
-        '<div class="disc-head">'
+        '<summary class="disc-head">'
         f'<div class="disc-num">{esc(disc_id.split("-")[-1])}</div>'
         '<div class="disc-info">'
         f'<h3>{esc(disc["nome"])}</h3>'
         f'<p>{disc["questoes"]} questões · peso {disc["peso"]} · '
         f'mín {disc["minimo"]:.1f} / máx {disc["maximo"]:.1f} pts</p></div>'
         f'<div class="donut" style="--p:{pct}%" title="{feitos} de {total} com mapeamento iniciado">'
-        f'<span>{feitos}/{total}</span></div></div>'
-        f'<div class="grupos">{corpo}</div></section>'
+        f'<span>{feitos}/{total}</span></div></div></summary>'
+        f'<div class="grupos">{corpo}</div></details>'
     )
 
 
@@ -610,7 +616,7 @@ button,input{font:inherit}
 .chip b{display:block;font-size:1.35rem;line-height:1}
 .chip span{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
 .layout{max-width:1400px;margin:0 auto;padding:1.4rem 1.5rem 4rem;display:grid;grid-template-columns:250px minmax(0,1fr);gap:1.5rem;align-items:start}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.nav{position:static!important;max-height:none!important}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.nav{position:static!important;max-height:none!important}.disciplina{margin-bottom:1rem}.disc-head{gap:.6rem;padding:.85rem 1rem}.donut{width:46px;height:46px;font-size:.72rem}.grupos{padding:.55rem .75rem 1rem}}
 .nav{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem;box-shadow:var(--shadow)}
 .busca{width:100%;padding:.65rem .8rem;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);outline:none}
 .busca:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
@@ -632,8 +638,14 @@ button,input{font:inherit}
 .nav-bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
 .nav-conta{font-size:.72rem;color:var(--muted);grid-column:3}
 .resultado{font-size:.75rem;color:var(--muted);margin:.8rem 0 0}
-.disciplina{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin:0 0 1.4rem;overflow:hidden;scroll-margin-top:1rem}
-.disc-head{display:flex;gap:.85rem;align-items:center;padding:1rem 1.2rem;background:var(--soft);border-left:5px solid var(--accent)}
+.disciplina{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin:0 0 1.4rem;overflow:hidden;scroll-margin-top:1rem;max-width:100%;min-width:0}
+.disciplina>summary{list-style:none;cursor:pointer;min-width:0}
+.disciplina>summary::-webkit-details-marker{display:none}
+.disciplina[open]{border-color:var(--accent)}
+.disciplina[open]>summary{border-bottom:1px solid var(--line)}
+.disciplina>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.disc-head{display:flex;gap:.85rem;align-items:center;padding:1rem 1.2rem;background:var(--soft);border-left:5px solid var(--accent);min-width:0;flex-wrap:wrap}
+.disc-info p{overflow-wrap:anywhere}
 .disc-num{font-size:1.6rem;font-weight:800;color:var(--accent);line-height:1}
 .disc-info{flex:1;min-width:0}
 .disc-info h3{margin:0;font-size:1.05rem}
@@ -647,11 +659,12 @@ button,input{font:inherit}
 .grupo-head h4{margin:0;font-size:.9rem;flex:1}
 .grupo .topicos{padding-left:.9rem;border-left:2px solid var(--soft)}
 .topicos{display:grid;gap:.35rem}
-.topico{border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.topico{border:1px solid var(--line);border-radius:9px;background:var(--card);max-width:100%;min-width:0}
 .topico[open]{border-color:var(--accent);box-shadow:0 4px 14px rgba(20,30,50,.06)}
-.topico summary{list-style:none;cursor:pointer;padding:.6rem .75rem;display:flex;align-items:center;gap:.55rem;font-size:.88rem}
+.topico summary{list-style:none;cursor:pointer;padding:.6rem .75rem;display:flex;align-items:center;gap:.55rem;font-size:.88rem;min-width:0;flex-wrap:wrap}
 .topico summary::-webkit-details-marker{display:none}
 .topico summary:hover{background:var(--soft)}
+.topico summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .num{font-size:.72rem;font-weight:700;color:var(--accent);background:var(--soft);border-radius:5px;padding:.1rem .35rem;flex:none}
 .num.cobertura-0{background:rgba(127,127,127,.13);color:var(--muted)}
 .num.cobertura-1{background:#fef3c7;color:#b45309}
@@ -706,9 +719,12 @@ button,input{font:inherit}
 .incidencias{list-style:none;padding:0;margin:0}
 .incidencias li{display:flex;gap:.5rem;align-items:flex-start;padding:.3rem 0;border-bottom:1px solid var(--line)}
 .incidencias li:last-child{border-bottom:0}
+.incidencias-item.prioritaria{border-left:3px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.05);transition:box-shadow .2s}
+.incidencias-item.prioritaria:hover{box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .vezes{font-size:.72rem;font-weight:800;border-radius:6px;padding:.1rem .35rem;flex:none;background:#eef1f5;color:#526071}
 .vezes-media{background:#fef3c7;color:#b45309}
 .vezes-alta{background:#fee2e2;color:#b91c1c}
+.vezes-badge{display:inline-block;padding:2px 6px;margin-left:.5rem;font-size:.65rem;font-weight:600;border-radius:4px;background:#eab308;color:white;min-width:18px;text-align:center}
 .inc-texto{font-size:.85rem}
 .inc-texto small{display:block;font-size:.72rem;color:var(--muted);margin-top:.1rem}
 .ids-linha{display:inline-block;margin-left:.4rem}
@@ -755,6 +771,13 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #25
 
 
 JS = """
+// Garantir que todos os tópicos começam fechados ao carregar a página
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.topico').forEach(t => {
+    if (t.hasAttribute('open')) t.removeAttribute('open');
+  });
+});
+
 const busca = document.getElementById('busca');
 const botoesStatus = document.querySelectorAll('[data-filtro]');
 const botoesFreq = document.querySelectorAll('[data-freq]');
