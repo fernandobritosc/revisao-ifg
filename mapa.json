@@ -153,7 +153,7 @@
           "id": "CC-1.9",
           "titulo": "Morfologia: classes de palavras variáveis e invariáveis e seus empregos no texto",
           "status": "em-mapeamento",
-          "questoes": 1,
+          "questoes": 2,
           "erros": 1,
           "decore": {
             "chave": "ARTIGO INDEFINIDO `um` introduz referente; `o/os` referencia",
@@ -165,7 +165,8 @@
             "Nem todos os `o` em destaque são artigos definidores. Em `para o engolir`, o termo `o` é pronome demonstrativo e retoma `ratinho`.",
             "Os artigos definidos não introduzem referente novo. São os artigos indefinidos que introduzem.",
             "Não é critério apenas semântico. Artigo pode antepor qualquer classe de palavra; não é só antepor aos substantivos.",
-            "Artigos indicam gênero e número, não só gênero. `o ônibus` singular; `os ônibus` plural."
+            "Artigos indicam gênero e número, não só gênero. `o ônibus` singular; `os ônibus` plural.",
+            "Artigos definidos `o/a/os/as` + número. `as galinhas`, `os homens`: definidos + plural. `as`/`os` não são artigos indefinidos. Artigo indefinido = `um/uma/uns/umas`."
           ],
           "incidencias": [
             {
@@ -174,20 +175,32 @@
               "questoes": [
                 "#1770925"
               ]
+            },
+            {
+              "texto": "Artigos definidos `o/a/os/as` + número: `as galinhas`, `os homens` são definidos e plurais; não são indefinidos nem só gênero",
+              "vezes": 1,
+              "questoes": [
+                "#2191803"
+              ]
             }
           ],
           "pegadinhas": [
             "Dizer que todos os `o` em destaque são artigos que definem substantivos — `para o engolir` tem `o` como pronome demonstrativo.",
             "Dizer que artigos definidos introduzem referente novo — `um` introduz; `o/os` referencia.",
             "Dizer que artigo é definido apenas por critério semântico / só antes de substantivos.",
-            "Dizer que artigo indica só gênero — indica gênero e número."
+            "Dizer que artigo indica só gênero — indica gênero e número.",
+            "Dizer que `as` e `os` são artigos indefinidos — são artigos definidos.",
+            "Dizer que `as galinhas` e `os homens` são singulares — são plurais; artigo indica número."
           ],
           "questoes_lista": [
-            "#1770925 · AOCP 2021 · Professor (Pref Teresópolis)/Língua Portuguesa — ERRO (marquei D, gabarito A)"
+            "#1770925 · AOCP 2021 · Professor (Pref Teresópolis)/Língua Portuguesa — ERRO (marquei D, gabarito A)",
+            "#2191803 · AOCP 2017 · Auxiliar (UFBA)/Administração — acerto (Errado); sem gabarito formal"
           ],
           "fontes": [
             "Questão #1770925 — AOCP 2021 — classe gramatical artigo + frase da resolução",
-            "Definição de artigo citada na resolução da questão"
+            "Definição de artigo citada na resolução da questão",
+            "Questão #2191803 — AOCP 2017 — sem gabarito formal; julgamento Errado",
+            "O Pequeno Príncipe — excerto citado: “Eu caço as galinhas e os homens me caçam.”"
           ]
         },
         {
