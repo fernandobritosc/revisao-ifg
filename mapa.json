@@ -153,7 +153,7 @@
           "id": "CC-1.9",
           "titulo": "Morfologia: classes de palavras variáveis e invariáveis e seus empregos no texto",
           "status": "em-mapeamento",
-          "questoes": 8,
+          "questoes": 9,
           "erros": 3,
           "decore": {
             "chave": "ARTIGO INDEFINIDO `um` introduz referente; `o/os` referencia",
@@ -201,6 +201,13 @@
               "questoes": [
                 "#4006033"
               ]
+            },
+            {
+              "texto": "Substantivo vs artigo/pronome/verbo: `esponja` = substantivo, nomeia; `a` = artigo definido; `com` preposição; `já` advérbio; `tô indo` locução verbal; `sim` advérbio; `hehe` onomatopeia",
+              "vezes": 1,
+              "questoes": [
+                "#3099010"
+              ]
             }
           ],
           "pegadinhas": [
@@ -217,7 +224,8 @@
             "Escolher `a` antes de indefinido (`algumas`, `voluntários`) como artigo — é preposição.",
             "Em `a qualquer momento`, `a` é preposição + `qualquer` pronome indefinido; `a qualquer momento` é locução adverbial temporal, não artigo; distrator: `Acabou a graça`, `A filha`, `tornar a vida`, `transgredir a lista` usam artigo.",
             "Esquecer `a língua`: `a` artigo definido + `língua`.",
-            "`substantivo` quanto ao `gênero`: `IV` errada; `filho/filha` NÃO `dois gêneros sem flexão`, há `flexão`; `artista` = dois gêneros sem flexão; `I/II/III` certas; `gabarito=E`."
+            "`substantivo` quanto ao `gênero`: `IV` errada; `filho/filha` NÃO `dois gêneros sem flexão`, há `flexão`; `artista` = dois gêneros sem flexão; `I/II/III` certas; `gabarito=E`.",
+            "`esponja` NÃO `artigo`/`pronome`/`verbo`; `a` `artigo definido`; `esponja` `substantivo`; `gabarito=D`."
           ],
           "questoes_lista": [
             "#1770925 · AOCP 2021 · Professor (Pref Teresópolis)/Língua Portuguesa — ERRO (marquei D, gabarito A)",
@@ -235,6 +243,7 @@
             "Questão #1434168 — Instituto AOCP 2014 — `os de seus familiares` `ANULADA`; gabarito D; `os` artigo definido com `direitos` elíptico OU pronome demonstrativo `aqueles`; usuário A `acerto=false`; `Mônica Tarantino`, `http://www.istoe.com.br/colunas-e-blogs/coluna/327091_CULTU-RAL+PARA+CONTROLAR+A+DIABETES`; `(e mais 3 concursos)` ignorado",
             "Questão #1428891 — Instituto AOCP 2014 — `Para os que prestam mais atenção aos céus` `os` pronome demonstrativo `aqueles`; não artigo; gabarito C; `Marcelo Gleiser`, `http://www1.folha.uol.com.br/colunas/marcelogleiser/2013/12/1390952-o-fim-e-o-comeco.shtml`",
             "Questão #4006033 — Instituto AOCP 2026 — `substantivo` quanto ao `gênero`, `NGB`, `Mattoso Câmara`, `sobrecomum`, `epiceno`, `gênero único`, `filho/filha`, `artista`; gabarito E; `I/II/III`.",
+            "Questão #3099010 — Instituto AOCP 2024 — `esponja` `substantivo`; `a` `artigo definido`; `com` preposição; `já` advérbio; `tô indo` locução verbal; `sim` advérbio; `hehe` onomatopeia; gabarito D; `https://www.riocontraoaedes.rj.gov.br/material-para-baixar`; `(e mais 2 concursos)` ignorado",
             "Carol Castro — 5 dicas da ciência para você tomar boas decisões",
             "Adaptado de http://super.abril.com.br/blogs/cienciamaluca/5-dicas-daciencia-para-voce-tomar-boas-decisoes/"
           ]
