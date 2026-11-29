@@ -857,8 +857,14 @@ function marcar(botoes, ativo) {
 
 function atualizarVazioGeral(temFiltro = false) {
   const visiveis = [...document.querySelectorAll('.topico')].filter(t => !t.hidden).length;
-  const temFiltroAtivo = temFiltro || filtro !== 'todos' || freq !== 'todas' || scoreFiltro !== 'todos' || soErros || soHoje;
-  if (vazioGeral) vazioGeral.hidden = !(temFiltroAtivo && visiveis === 0);
+  const temFiltroAtivo = temFiltro || filtro !== 'todos' || freq !== 'todas' || scoreFiltro !== 'todos' || soErros || soHoje || document.body.classList.contains('modo-revisao');
+  if (vazioGeral) {
+    vazioGeral.hidden = !(temFiltroAtivo && visiveis === 0);
+    const msg = document.getElementById('vazio-geral-texto');
+    if (msg) msg.textContent = freq === '3+' || document.body.classList.contains('modo-revisao')
+      ? 'Nenhum assunto com 3+ vezes no filtro atual. Limpe filtros ou use assuntos com incidência menor.'
+      : 'Nenhum assunto encontrado com os filtros atuais. Limpe a busca/filtros para voltar.';
+  }
 }
 
 function aplicar() {
@@ -1130,7 +1136,7 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<button data-score-filtro="alto">Alta (9+)</button></div>'
         '<p class="legenda">Cobertura: <b>cinza</b> = 0 questão · '
         '<b>âmbar</b> = 1–2 · <b>verde</b> = 3+</p>'
-        '<p class="legenda"><b>Estados</b>: não mapeado = sem conteúdo registrado; vazio = sem questão/filtro sem resultado; novo = sem revisão. `não mapeado` não tem questão mapeada. <b>P</b> = incidência × peso; <b>1x/2x/3+</b>; <b>Alta (9+)</b>. <b>Começar aqui</b> reabre ajuda.</p>'
+        '<p class="legenda"><b>Estados</b>: não mapeado = sem conteúdo registrado; vazio = sem questão/filtro sem resultado; novo = sem revisão. `não mapeado` não tem questão mapeada. <b>CC-1..CC-4</b> conhecimentos comuns; <b>CE</b> específicos; `CC-1.1` assunto. <b>P</b> = incidência × peso; <b>1x/2x/3+</b>; `P3+`; <b>Alta (9+)</b>. <b>PARTE</b>; `CHAVE/TRUQUE`; `Pegadinhas`; `Fontes`; `Fora do resumo`. <b>Começar aqui</b> reabre ajuda.</p>'
         f'{_nav(dados)}'
         '<div class="acoes">'
         '<button id="limpar-filtros" title="Limpar todos os filtros e busca">Limpar filtros</button>'
@@ -1154,7 +1160,7 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<button class="onboarding-dismiss" id="onboarding-dismiss">Entendi, fechar</button>'
         '</div></div></section>'
         '<div id="vazio-geral" class="vazio-geral" hidden role="status" aria-live="polite">'
-        'Nenhum assunto encontrado com os filtros atuais. Limpe a busca/filtros para voltar.'
+        '<span id="vazio-geral-texto">Nenhum assunto encontrado com os filtros atuais. Limpe a busca/filtros para voltar.</span>'
         '<div class="acoes"><button id="limpar-filtros-2">Limpar filtros</button></div>'
         '</div>'
         + conteudo + '</main></div>'
