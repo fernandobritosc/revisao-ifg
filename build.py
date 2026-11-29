@@ -949,6 +949,9 @@ btnHoje.addEventListener('click', () => {
 
 function limparFiltros() {
   filtro = 'todos'; freq = 'todas'; scoreFiltro = 'todos'; soErros = false; soHoje = false;
+  document.body.classList.remove('modo-revisao');
+  const btnRevisaoAtual = document.getElementById('revisao-rapida');
+  if (btnRevisaoAtual) { btnRevisaoAtual.classList.remove('ligado'); btnRevisaoAtual.setAttribute('aria-pressed', 'false'); }
   btnErros.classList.remove('ligado'); btnErros.setAttribute('aria-pressed', 'false');
   if (btnHoje) { btnHoje.classList.remove('ligado'); btnHoje.setAttribute('aria-pressed', 'false'); }
   if (busca) busca.value = '';
@@ -1038,17 +1041,27 @@ function closeOnboarding(remember) {
   onboarding.hidden = true;
   if (remember) { try { localStorage.setItem(ONBOARDING_KEY, '1'); } catch {} }
 }
-onboardingDismiss?.addEventListener('click', () => closeOnboarding(true));
+onboardingDismiss?.addEventListener('click', () => {
+  closeOnboarding(true);
+  onboardingReplay?.focus();
+});
 onboardingStart?.addEventListener('click', () => {
   closeOnboarding(true);
-  document.getElementById('revisao-rapida')?.click();
+  const btnRevisaoAtual = document.getElementById('revisao-rapida');
+  const buscaAtual = document.getElementById('busca');
+  if (buscaAtual) buscaAtual.value = '';
+  filtro = 'todos'; scoreFiltro = 'todos'; soErros = false; soHoje = false;
+  if (!document.body.classList.contains('modo-revisao')) btnRevisaoAtual?.click();
+  btnRevisaoAtual?.focus();
 });
 onboardingReplay?.addEventListener('click', () => {
   if (!onboarding) return;
   onboarding.hidden = false;
   try { localStorage.removeItem(ONBOARDING_KEY); } catch {}
+  const navFiltros = document.getElementById('nav-filtros');
+  if (navFiltros && 'open' in navFiltros) navFiltros.open = true;
   onboarding.scrollIntoView({ block: 'start' });
-  onboarding.querySelector('h2')?.focus?.();
+  onboarding.querySelector('h2')?.focus?.({ preventScroll: true });
 });
 
 const botoesModo = document.querySelectorAll('[data-modo]');
@@ -1146,14 +1159,14 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<p class="resultado" id="resultado" role="status" aria-live="polite"></p>'
         '</details></aside>'
         '<main id="conteudo" tabindex="-1">'
-        '<section class="onboarding" id="onboarding" hidden aria-labelledby="onboarding-title">'
+        '<section class="onboarding" id="onboarding" hidden aria-labelledby="onboarding-title" role="status" aria-live="polite">'
         '<div class="onboarding-copy">'
-        '<h2 id="onboarding-title">Mapa de incidência, não caderno de resumo.</h2>'
-        '<p><strong>Veja o que a banca cobra</strong>, quantas vezes, sob qual pegadinha e com qual fonte. <strong>Não inventar</strong>: `não mapeado` é diferente de `vazio`; `não mapeado` = sem conteúdo registrado; `vazio` = filtro sem resultado; `novo` = sem revisão. Assuntos `75/83 vazios` são honestos.</p>'
+        '<h2 id="onboarding-title" tabindex="-1">Mapa de incidência, não caderno de resumo.</h2>'
+        f'<p><strong>Veja o que a banca cobra</strong>, quantas vezes, sob qual pegadinha e com qual fonte. <strong>Não inventar</strong>: <code>não mapeado</code> é diferente de <code>vazio</code>; <code>não mapeado</code> = sem conteúdo registrado; <code>vazio</code> = filtro sem resultado; <code>novo</code> = sem revisão. Assuntos <code>{stats["vazios"]}/{stats["assuntos"]} vazios</code> são honestos.</p>'
         '<ol class="onboarding-steps">'
         '<li>Clique numa <strong>matéria</strong>, depois num <strong>assunto</strong>.</li>'
-        '<li>Leia <strong>CHAVE</strong>, <strong>TRUQUE</strong>, <strong>ERRO CLÁSSICO</strong>, `PARTE N`, `Onde já caiu`, `Pegadinhas`, `Fontes`.</li>'
-        '<li>Comece por <strong>Revisão rápida</strong>; revise seus `Meus erros`. `não mapeado` não tem questão mapeada.</li>'
+        '<li>Leia <strong>CHAVE</strong>, <strong>TRUQUE</strong>, <strong>ERRO CLÁSSICO</strong>, <code>PARTE N</code>, <code>Onde já caiu</code>, <code>Pegadinhas</code>, <code>Fontes</code>; ver todo contexto antes de <strong>Revisão rápida</strong>.</li>'
+        '<li><strong>Revisão rápida</strong> (<code>3+ vezes</code>) filtra e esconde <code>Pegadinhas</code>, <code>Fontes</code>, <code>Questões</code>, <code>cauda</code>; sair com <strong>Revisão rápida</strong> ou <strong>Limpar filtros</strong>. <code>não mapeado</code> não tem questão mapeada.</li>'
         '</ol>'
         '<div class="onboarding-actions">'
         '<button class="onboarding-start" id="onboarding-start">Começar por Revisão rápida</button>'
