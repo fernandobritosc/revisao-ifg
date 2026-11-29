@@ -1045,13 +1045,33 @@ onboardingDismiss?.addEventListener('click', () => {
   closeOnboarding(true);
   onboardingReplay?.focus();
 });
+onboarding?.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    closeOnboarding(true);
+    onboardingReplay?.focus();
+  }
+});
 onboardingStart?.addEventListener('click', () => {
   closeOnboarding(true);
   const btnRevisaoAtual = document.getElementById('revisao-rapida');
   const buscaAtual = document.getElementById('busca');
   if (buscaAtual) buscaAtual.value = '';
-  filtro = 'todos'; scoreFiltro = 'todos'; soErros = false; soHoje = false;
-  if (!document.body.classList.contains('modo-revisao')) btnRevisaoAtual?.click();
+  filtro = 'todos';
+  freq = '3+';
+  scoreFiltro = 'todos';
+  soErros = false;
+  soHoje = false;
+  document.body.classList.add('modo-revisao');
+  btnRevisaoAtual?.classList.add('ligado');
+  btnRevisaoAtual?.setAttribute('aria-pressed', 'true');
+  btnErros.classList.remove('ligado'); btnErros.setAttribute('aria-pressed', 'false');
+  btnHoje.classList.remove('ligado'); btnHoje.setAttribute('aria-pressed', 'false');
+  marcar(botoesStatus, b => b.dataset.filtro === 'todos');
+  marcar(botoesFreq, b => b.dataset.freq === '3+');
+  marcar(botoesScore, b => b.dataset.scoreFiltro === 'todos');
+  aplicar();
+  document.querySelectorAll('.topico').forEach(t => { if (!t.hidden) t.open = true; });
   btnRevisaoAtual?.focus();
 });
 onboardingReplay?.addEventListener('click', () => {
@@ -1149,30 +1169,33 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<button data-score-filtro="alto">Alta (9+)</button></div>'
         '<p class="legenda">Cobertura: <b>cinza</b> = 0 questão · '
         '<b>âmbar</b> = 1–2 · <b>verde</b> = 3+</p>'
-        '<p class="legenda"><b>Estados</b>: não mapeado = sem conteúdo registrado; vazio = sem questão/filtro sem resultado; novo = sem revisão. `não mapeado` não tem questão mapeada. <b>CC-1..CC-4</b> conhecimentos comuns; <b>CE</b> específicos; `CC-1.1` assunto. <b>P</b> = incidência × peso; <b>1x/2x/3+</b>; `P3+`; <b>Alta (9+)</b>. <b>PARTE</b>; `CHAVE/TRUQUE`; `Pegadinhas`; `Fontes`; `Fora do resumo`. <b>Começar aqui</b> reabre ajuda.</p>'
+        '<details class="legenda"><summary><b>Estados e termos</b></summary>'
+        '<p><code>não mapeado</code> = sem conteúdo registrado; <code>vazio</code> = filtro sem resultado; <code>novo</code> = sem revisão. <code>não mapeado</code> não tem questão mapeada.</p>'
+        '<p><b>CC-1..CC-4</b> conhecimentos comuns; <b>CE</b> específicos; <code>CC-1.1</code> assunto. <b>P</b> = incidência × peso; <b>1x/2x/3+</b>; <code>P3+</code>; <b>Alta (9+)</b>. <b>PARTE</b>; <code>CHAVE/TRUQUE</code>; <code>Pegadinhas</code>; <code>Fontes</code>; <code>Fora do resumo</code>.</p>'
+        '</details>'
         f'{_nav(dados)}'
         '<div class="acoes">'
         '<button id="limpar-filtros" title="Limpar todos os filtros e busca">Limpar filtros</button>'
         '<button id="expandir-todos" title="Expandir todos os tópicos visíveis">Expandir todos</button>'
         '<button id="onboarding-replay" title="Abrir ajuda de início">Começar aqui</button>'
         '</div>'
-        '<p class="resultado" id="resultado" role="status" aria-live="polite"></p>'
+        '<p class="resultado" id="resultado" role="status"></p>'
         '</details></aside>'
         '<main id="conteudo" tabindex="-1">'
-        '<section class="onboarding" id="onboarding" hidden aria-labelledby="onboarding-title" role="status" aria-live="polite">'
+        '<section class="onboarding" id="onboarding" hidden aria-labelledby="onboarding-title" role="region">'
         '<div class="onboarding-copy">'
         '<h2 id="onboarding-title" tabindex="-1">Mapa de incidência, não caderno de resumo.</h2>'
-        f'<p><strong>Veja o que a banca cobra</strong>, quantas vezes, sob qual pegadinha e com qual fonte. <strong>Não inventar</strong>: <code>não mapeado</code> é diferente de <code>vazio</code>; <code>não mapeado</code> = sem conteúdo registrado; <code>vazio</code> = filtro sem resultado; <code>novo</code> = sem revisão. Assuntos <code>{stats["vazios"]}/{stats["assuntos"]} vazios</code> são honestos.</p>'
+        f'<p><strong>Veja o que a banca cobra</strong>, quantas vezes, sob qual pegadinha e com qual fonte. <strong>Não inventar</strong>: <code>não mapeado</code> = sem conteúdo registrado; <code>vazio</code> = filtro sem resultado; <code>novo</code> = sem revisão. <code>não mapeado</code> não tem questão mapeada. Assuntos <code>{stats["vazios"]}/{stats["assuntos"]} vazios</code> são honestos.</p>'
         '<ol class="onboarding-steps">'
         '<li>Clique numa <strong>matéria</strong>, depois num <strong>assunto</strong>.</li>'
-        '<li>Leia <strong>CHAVE</strong>, <strong>TRUQUE</strong>, <strong>ERRO CLÁSSICO</strong>, <code>PARTE N</code>, <code>Onde já caiu</code>, <code>Pegadinhas</code>, <code>Fontes</code>; ver todo contexto antes de <strong>Revisão rápida</strong>.</li>'
-        '<li><strong>Revisão rápida</strong> (<code>3+ vezes</code>) filtra e esconde <code>Pegadinhas</code>, <code>Fontes</code>, <code>Questões</code>, <code>cauda</code>; sair com <strong>Revisão rápida</strong> ou <strong>Limpar filtros</strong>. <code>não mapeado</code> não tem questão mapeada.</li>'
+        '<li>Leia <strong>CHAVE</strong>, <strong>TRUQUE</strong>, <strong>ERRO CLÁSSICO</strong>, <code>PARTE N</code>, <code>Onde já caiu</code>, <code>Pegadinhas</code>, <code>Fontes</code>. Para contexto completo, não ative <strong>Revisão rápida</strong> ainda.</li>'
+        '<li>Acelerador opcional: <strong>Revisão rápida</strong> (<code>3+ vezes</code>) filtra e esconde <code>Pegadinhas</code>, <code>Fontes</code>, <code>Questões</code>, <code>cauda</code>; sair com <strong>Revisão rápida</strong> ou <strong>Limpar filtros</strong>.</li>'
         '</ol>'
         '<div class="onboarding-actions">'
         '<button class="onboarding-start" id="onboarding-start">Começar por Revisão rápida</button>'
         '<button class="onboarding-dismiss" id="onboarding-dismiss">Entendi, fechar</button>'
         '</div></div></section>'
-        '<div id="vazio-geral" class="vazio-geral" hidden role="status" aria-live="polite">'
+        '<div id="vazio-geral" class="vazio-geral" hidden role="status">'
         '<span id="vazio-geral-texto">Nenhum assunto encontrado com os filtros atuais. Limpe a busca/filtros para voltar.</span>'
         '<div class="acoes"><button id="limpar-filtros-2">Limpar filtros</button></div>'
         '</div>'
