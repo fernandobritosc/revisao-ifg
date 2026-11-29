@@ -153,7 +153,7 @@
           "id": "CC-1.9",
           "titulo": "Morfologia: classes de palavras variáveis e invariáveis e seus empregos no texto",
           "status": "em-mapeamento",
-          "questoes": 3,
+          "questoes": 4,
           "erros": 2,
           "decore": {
             "chave": "ARTIGO INDEFINIDO `um` introduz referente; `o/os` referencia",
@@ -185,10 +185,11 @@
               ]
             },
             {
-              "texto": "`a` não é sempre preposição: `a língua` = artigo definido `a` + substantivo; `a + verbo`/`a + indefinido` = preposição",
-              "vezes": 1,
+              "texto": "`a` não é sempre preposição: `a língua` = artigo definido `a` + substantivo; `a + verbo`/`a + indefinido` = preposição; `a qualquer momento` = preposição + pronome indefinido `qualquer`, locução adverbial temporal",
+              "vezes": 2,
               "questoes": [
-                "#1422334"
+                "#1422334",
+                "#1430996"
               ]
             }
           ],
@@ -201,6 +202,7 @@
             "Dizer que `as galinhas` e `os homens` são singulares — são plurais; artigo indica número.",
             "Escolher `a` antes de verbo (`ajudar`, `pedir`, `responder`, `tender`) como artigo — é preposição.",
             "Escolher `a` antes de indefinido (`algumas`, `voluntários`) como artigo — é preposição.",
+            "Em `a qualquer momento`, `a` é preposição + `qualquer` pronome indefinido; `a qualquer momento` é locução adverbial temporal, não artigo; distrator: `Acabou a graça`, `A filha`, `tornar a vida`, `transgredir a lista` usam artigo.",
             "Esquecer `a língua`: `a` artigo definido + `língua`."
           ],
           "questoes_lista": [
@@ -214,6 +216,7 @@
             "Questão #2191803 — AOCP 2017 — sem gabarito formal; julgamento Errado",
             "O Pequeno Príncipe — excerto citado: “Eu caço as galinhas e os homens me caçam.”",
             "Questão #1422334 — AOCP 2015 — `a` artigo em `a língua` vs preposição",
+            "Questão #1430996 — Instituto AOCP 2015 — `a qualquer momento` = preposição + pronome indefinido `qualquer`; locução adverbial temporal; gabarito B; `Rosely Sayao`, `http://www1.folha.uol.com.br/colunas/roselysayao/2014/07/1489356-a-lista-de-desejos.shtml`",
             "Carol Castro — 5 dicas da ciência para você tomar boas decisões",
             "Adaptado de http://super.abril.com.br/blogs/cienciamaluca/5-dicas-daciencia-para-voce-tomar-boas-decisoes/"
           ]
