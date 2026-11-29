@@ -34,7 +34,7 @@ Learn from questions, not transcribed PDF. Same nucleus with different words mer
 - `Como decorar`; `CHAVE`, `TRUQUE`, `ERRO CLÁSSICO`; `decore`; responsive collapsible matérias/assuntos; closed by default; click to open; assuntos internos close when matéria toggles.
 - `PARTE N`, negrito + cor, `_negrito` key terms; `não` not bolded; no false-positive inside word; `Pegadinhas` `<details>`; `Questões`/`Fontes`/`Pegadinhas`; `Ver mais`; `Revisão rápida`, `Meus erros`, `Revisar hoje`, filters; `revisado_em`; no `(N concursos)`; IDs only inside `▸ IDs`.
 - Not a PDF summarizer; no invented incidence; no `mapeado` unless user says `fechou <id>`; no auto-apply harness changes; no auto-merge.
-- `index (4).html`, untracked helper scripts, `.env`, secrets: preserve; don't delete; don't commit secrets. Base `python test_rapido.py` requires `index.html` generated first.
+- untracked helper scripts, `.env`, secrets: preserve; don't delete; don't commit secrets. `index (4).html` removed; base `python test_rapido.py` requires generated `index.html`.
 
 ## Brand Commitments
 
