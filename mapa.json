@@ -153,8 +153,8 @@
           "id": "CC-1.9",
           "titulo": "Morfologia: classes de palavras variáveis e invariáveis e seus empregos no texto",
           "status": "em-mapeamento",
-          "questoes": 5,
-          "erros": 2,
+          "questoes": 6,
+          "erros": 3,
           "decore": {
             "chave": "ARTIGO INDEFINIDO `um` introduz referente; `o/os` referencia",
             "truque": "um = novo referente indefinido; o = depois referencia o mesmo ser; `o` nem sempre é artigo",
@@ -171,11 +171,12 @@
           ],
           "incidencias": [
             {
-              "texto": "Artigo indefinido `um` introduz referente novo no texto; depois `o/os` referencia o mesmo ser (e nem todo `o`/`os` é artigo definidor; `os` + `que` pode ser pronome demonstrativo, `aqueles que...`)",
-              "vezes": 2,
+              "texto": "Artigo indefinido `um` introduz referente novo no texto; depois `o/os` referencia o mesmo ser (e nem todo `o`/`os` é artigo definidor; `os` + `que`/`os` de seus familiares pode ser pronome demonstrativo; `ANULADA` em `os de seus familiares` por `direitos` elíptico vs `aqueles`)",
+              "vezes": 3,
               "questoes": [
                 "#1770925",
-                "#1421915"
+                "#1421915",
+                "#1434168"
               ]
             },
             {
@@ -197,6 +198,7 @@
           "pegadinhas": [
             "Dizer que todos os `o` em destaque são artigos que definem substantivos — `para o engolir` tem `o` como pronome demonstrativo.",
             "Escolher `os` + `que` como artigo definido em `são os que tiveram que trabalhar` — `os` é pronome demonstrativo, substituível por `aqueles`; demais `os` da questão antecedem substantivo.",
+            "`os de seus familiares`: `gabarito=D`, mas `ANULADA`; `os` pode ser artigo definido com `direitos` elíptico OU pronome demonstrativo `aqueles`; demais `os` da questão = artigo definido; usuário `resposta_dada=A`, `acerto=false`.",
             "Dizer que artigos definidos introduzem referente novo — `um` introduz; `o/os` referencia.",
             "Dizer que artigo é definido apenas por critério semântico / só antes de substantivos.",
             "Dizer que artigo indica só gênero — indica gênero e número.",
@@ -220,6 +222,7 @@
             "Questão #1422334 — AOCP 2015 — `a` artigo em `a língua` vs preposição",
             "Questão #1430996 — Instituto AOCP 2015 — `a qualquer momento` = preposição + pronome indefinido `qualquer`; locução adverbial temporal; gabarito B; `Rosely Sayao`, `http://www1.folha.uol.com.br/colunas/roselysayao/2014/07/1489356-a-lista-de-desejos.shtml`",
             "Questão #1421915 — Instituto AOCP 2014 — `os` + `que` = pronome demonstrativo, substituível por `aqueles`; não artigo definido; gabarito C; `Marcelo Gleiser`, `http://www1.folha.uol.com.br/colunas/marcelogleiser/2013/12/1388789-homenagem-ao-fracasso.shtml`; `(e mais 20 concursos)` ignorado",
+            "Questão #1434168 — Instituto AOCP 2014 — `os de seus familiares` `ANULADA`; gabarito D; `os` artigo definido com `direitos` elíptico OU pronome demonstrativo `aqueles`; usuário A `acerto=false`; `Mônica Tarantino`, `http://www.istoe.com.br/colunas-e-blogs/coluna/327091_CULTU-RAL+PARA+CONTROLAR+A+DIABETES`; `(e mais 3 concursos)` ignorado",
             "Carol Castro — 5 dicas da ciência para você tomar boas decisões",
             "Adaptado de http://super.abril.com.br/blogs/cienciamaluca/5-dicas-daciencia-para-voce-tomar-boas-decisoes/"
           ]
