@@ -176,10 +176,12 @@ def _questao_linha(registro: dict[str, Any]) -> str:
     letra = _letra(registro)
     if registro.get("acerto") is True:
         return f"{cabeca} — acerto ({letra})"
-    gabarito = _letra(
-        {"gabarito": registro.get("gabarito"), "bruto": registro.get("bruto", "")}
-    )
-    return f"{cabeca} — ERRO (marquei {letra}, gabarito {gabarito})"
+    if registro.get("acerto") is False:
+        gabarito = _letra(
+            {"gabarito": registro.get("gabarito"), "bruto": registro.get("bruto", "")}
+        )
+        return f"{cabeca} — ERRO (marquei {letra}, gabarito {gabarito})"
+    return f"{cabeca} — resultado não informado"
 
 
 def _registros_do_assunto(
@@ -203,6 +205,33 @@ def _registros_do_assunto(
         if id_linha and id_linha not in ids_bruto:
             legado.append(texto)
     return derivadas + legado
+
+
+def _contagens_assunto(
+    node: dict[str, Any], bruto: list[dict[str, Any]]
+) -> tuple[int, int]:
+    """Retorna questões e erros a partir da mesma lista exibida no cartão."""
+    registros = _registros_do_assunto(node, bruto)
+    erros = sum(1 for linha in registros if " — ERRO (" in linha)
+    return len(registros), erros
+
+
+def _divergencias_contagens(
+    dados: dict[str, Any], bruto: list[dict[str, Any]]
+) -> list[str]:
+    """Aponta diferenças entre contagens legadas no mapa e as listas geradas."""
+    avisos: list[str] = []
+    for raiz in dados["arvore"].values():
+        for node in _folhas(_normalizar(raiz)):
+            questoes, erros = _contagens_assunto(node, bruto)
+            mapa_questoes = int(node.get("questoes", 0))
+            mapa_erros = int(node.get("erros", 0))
+            if (questoes, erros) != (mapa_questoes, mapa_erros):
+                avisos.append(
+                    f"{node.get('id', '?')}: mapa={mapa_questoes}q/{mapa_erros}e, "
+                    f"lista exibida={questoes}q/{erros}e"
+                )
+    return avisos
 
 
 def _filhos(node: dict[str, Any]) -> list[dict[str, Any]]:
@@ -237,12 +266,16 @@ def _folhas(node: dict[str, Any]) -> list[dict[str, Any]]:
     return [folha for filho in filhos for folha in _folhas(filho)]
 
 
-def _progresso(folhas: list[dict[str, Any]]) -> tuple[int, int]:
+def _progresso(
+    folhas: list[dict[str, Any]], bruto: list[dict[str, Any]] | None = None
+) -> tuple[int, int]:
     """Conta assuntos com mapeamento iniciado, não só os fechados."""
+    bruto = bruto or []
     total = len(folhas)
     iniciados = sum(
         1 for n in folhas
-        if n.get("status") != "nao-mapeado"
+        if _contagens_assunto(n, bruto)[0] > 0
+        or n.get("status") != "nao-mapeado"
         or int(n.get("questoes", 0)) > 0
         or bool(n.get("incidencias"))
     )
@@ -278,13 +311,18 @@ def _max_incidencia(node: dict[str, Any]) -> int:
     )
 
 
-def estatisticas(dados: dict[str, Any]) -> dict[str, int]:
+def estatisticas(
+    dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None
+) -> dict[str, int]:
+    bruto = bruto or []
     todas: list[dict[str, Any]] = []
     for disciplina in dados["arvore"].values():
         todas.extend(_folhas(_normalizar(disciplina)))
+    contagens = [_contagens_assunto(n, bruto) for n in todas]
     tocados = sum(
         1 for n in todas
-        if int(n.get("questoes", 0)) > 0
+        if _contagens_assunto(n, bruto)[0] > 0
+        or int(n.get("questoes", 0)) > 0
         or n.get("status") != "nao-mapeado"
         or bool(n.get("incidencias"))
     )
@@ -294,10 +332,10 @@ def estatisticas(dados: dict[str, Any]) -> dict[str, int]:
         "vazios": len(todas) - tocados,
         "mapeados": sum(1 for n in todas if n["status"] == "mapeado"),
         "em_mapeamento": sum(1 for n in todas if n["status"] == "em-mapeamento"),
-        "questoes": sum(int(n.get("questoes", 0)) for n in todas),
-        "erros": sum(int(n.get("erros", 0)) for n in todas),
-        "assuntos_com_erros": sum(1 for n in todas if int(n.get("erros", 0)) > 0),
-        "com_incidencia": sum(1 for n in todas if _max_incidencia(n) >= 2),
+        "questoes": sum(q for q, _ in contagens),
+        "erros": sum(e for _, e in contagens),
+        "assuntos_com_erros": sum(1 for _, e in contagens if e > 0),
+        "com_incidencia": sum(1 for n in todas if _max_incidencia(n) >= 1),
     }
 
 
@@ -352,18 +390,16 @@ def _incidencias_html(incidencias: list[dict[str, Any]]) -> str:
 
 
 def _lista_marcada(itens: list[Any], vazio: str) -> str:
-    """Lista que marca em vermelho as questões registradas como erro, com checkbox Refazer."""
+    """Lista que marca somente erros conhecidos, com checkbox Refazer."""
     if not itens:
         return f'<p class="vazio">{esc(vazio)}</p>'
     linhas = []
     for item in itens:
         texto = str(item)
-        is_erro = "ERRO" in texto
+        is_erro = " — ERRO (" in texto
         classe = ' class="questao-erro"' if is_erro else ""
         refiz = ''
         if is_erro:
-            # Extrair ID da questão para o checkbox
-            id_match = texto.split(" · ")[0].lstrip("#").strip()
             refiz = f' <label class="refiz"><input type="checkbox" aria-label="Marcar como refeito"> Refazer</label>'
         linhas.append(f"<li{classe}>{_negrito(texto)}{refiz}</li>")
     return "<ul>" + "".join(linhas) + "</ul>"
@@ -437,7 +473,7 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     # Badge de vezes máximas do tópico
     vezes_max = _max_incidencia(node)
     badge = f'<span class="vezes-badge">{vezes_max}x</span>' if vezes_max >= 2 else ""
-    cabecalho = f'<div class="decore keep">{linhas}</div>{badge}'
+    cabecalho = (f'<div class="decore keep">{linhas}</div>' if linhas else "") + badge
 
     blocos: list[tuple[str, str, bool]] = []
     explicacao = [p for p in (node.get("explicacao") or []) if str(p).strip()]
@@ -493,25 +529,29 @@ def _topico(
         freq = f'<span class="freq freq-{classe}">{vezes}x</span>'
         freq += f'<span class="score" title="incidência × peso da disciplina">P{score}</span>'
     extra = ""
-    questoes_count = int(node.get("questoes", 0))
-    erros_count = int(node.get("erros", 0))
+    questoes_count, erros_count = _contagens_assunto(node, bruto or [])
     if questoes_count or erros_count:
         extra = f'<span class="conta">{questoes_count} q · {erros_count} e</span>'
     cobertura = min(questoes_count, 3)
     revisado = _revisado_info(node)
     if revisado:
-        revisado_html = f'<span class="revisado revisado-{revisado[1]}">{esc(revisado[0])}</span>'
+        revisado_html = f'<span class="revisado revisado-{revisado[1]}" data-revisao-badge>{esc(revisado[0])}</span>'
     else:
         # Badge "novo" para tópicos nunca revisados
-        revisado_html = '<span class="revisado revisado-novo">novo</span>'
+        revisado_html = '<span class="revisado revisado-novo" data-revisao-badge>novo</span>'
+    revisado_em = esc(node.get("revisado_em") or "")
+    assunto_id = esc(node.get("id") or f"t{tid}")
     return (
         f'<details class="topico" data-status="{esc(status)}" data-inc="{vezes}" '
         f'data-score="{score}" data-erros="{erros_count}" data-questoes="{questoes_count}" '
-        f'data-busca="{esc(busca)}" data-tid="t{tid}">'
+        f'data-busca="{esc(busca)}" data-tid="t{tid}" data-assunto="{assunto_id}" '
+        f'data-revisado-em="{revisado_em}">'
         f'<summary><span class="num cobertura-{cobertura}">{esc(numero)}</span>'
         f'<span class="titulo">{esc(titulo)}</span>{freq}{revisado_html}'
         f'<span class="ponto ponto-{esc(status)}" title="{esc(STATUS_LABEL.get(status, status))}"></span>'
-        f'{extra}</summary>{_cartao(node, bruto or [])}</details>'
+        f'{extra}</summary>{_cartao(node, bruto or [])}'
+        '<div class="rev-barra"><button class="marcar-revisado" type="button">'
+        'Marcar revisado hoje</button></div></details>'
     )
 
 
@@ -551,7 +591,7 @@ def _disciplina(
     raiz.setdefault("numero", "" if disc_id == "CE" else disc_id.split("-")[-1])
     _normalizar(raiz)
     folhas = _folhas(raiz)
-    feitos, total = _progresso(folhas)
+    feitos, total = _progresso(folhas, bruto)
     pct = round(100 * feitos / total) if total else 0
     peso = int(disc["peso"])
     tid_counter = [0]
@@ -579,14 +619,15 @@ def _disciplina(
     )
 
 
-def _nav(dados: dict[str, Any]) -> str:
+def _nav(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None) -> str:
+    bruto = bruto or []
     partes: list[str] = []
     for area in dados["areas"]:
         itens = []
         for did in area["disciplinas"]:
             disc = next(d for d in dados["disciplinas"] if d["id"] == did)
             folhas = _folhas(_normalizar(dados["arvore"][did]))
-            feitos, total = _progresso(folhas)
+            feitos, total = _progresso(folhas, bruto)
             itens.append(
                 f'<a class="nav-item" href="#disc-{esc(did)}" style="--accent:{CORES[did][0]}">'
                 f'<span class="nav-num">{esc(did.split("-")[-1])}</span>'
@@ -831,14 +872,65 @@ let soHoje = false;
 // Dados de revisão e erros refeitos (localStorage)
 function vazioDados() { return { revs: Object.create(null), refeitos: Object.create(null) }; }
 let dados = vazioDados();
-try { const s = localStorage.getItem('mapa-dados'); if (s) dados = JSON.parse(s); } catch (e) { /* navegação restrita */ }
+try {
+  const s = localStorage.getItem('mapa-dados');
+  if (s) {
+    const salvo = JSON.parse(s);
+    if (salvo && typeof salvo === 'object' && !Array.isArray(salvo)) dados = { ...vazioDados(), ...salvo };
+  }
+} catch (e) { /* navegação restrita */ }
+if (!dados.revs || typeof dados.revs !== 'object') dados.revs = Object.create(null);
+if (!dados.refeitos || typeof dados.refeitos !== 'object') dados.refeitos = Object.create(null);
 function salvar() { try { localStorage.setItem('mapa-dados', JSON.stringify(dados)); } catch (e) { /* navegação restrita */ } }
+function dataLocalHoje() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function diasDesde(dataISO) {
+  const m = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(String(dataISO || ''));
+  if (!m) return null;
+  const [ano, mes, dia] = m.slice(1).map(Number);
+  const revisao = Date.UTC(ano, mes - 1, dia);
+  const hoje = dataLocalHoje().split('-').map(Number);
+  const atual = Date.UTC(hoje[0], hoje[1] - 1, hoje[2]);
+  const validada = new Date(revisao);
+  if (!Number.isFinite(revisao) || validada.getUTCFullYear() !== ano ||
+      validada.getUTCMonth() !== mes - 1 || validada.getUTCDate() !== dia) return null;
+  return Math.floor((atual - revisao) / 86400000);
+}
+function atualizarSeloRevisao(t) {
+  const data = dados.revs[t.dataset.assunto] || dados.revs[t._tid] || t.dataset.revisadoEm || '';
+  const badge = t.querySelector('[data-revisao-badge]');
+  const botao = t.querySelector('.marcar-revisado');
+  const dias = diasDesde(data);
+  if (badge) {
+    let texto = 'novo';
+    let classe = 'revisado-novo';
+    if (data && dias === null) texto = 'data inválida';
+    else if (dias !== null && dias < 0) texto = 'data futura';
+    else if (dias !== null) {
+      classe = dias <= 3 ? 'revisado-recente' : (dias <= 7 ? 'revisado-atencao' : 'revisado-atrasado');
+      texto = dias === 0 ? 'revisado hoje' : `há ${dias} dia(s)`;
+    }
+    badge.className = `revisado ${classe}`;
+    badge.textContent = texto;
+  }
+  if (botao) {
+    const feitoHoje = data === dataLocalHoje();
+    botao.textContent = feitoHoje ? 'Revisado hoje' : 'Marcar revisado hoje';
+    botao.disabled = feitoHoje;
+  }
+}
+function normalizarBusca(texto) {
+  return String(texto || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR');
+}
 
 // IDs estáveis para cada tópico
 document.querySelectorAll('.topico').forEach((t, i) => {
   t._tid = t.dataset.tid || `t${i}`;
   t._errosTotal = Number(t.dataset.erros || 0);
   t._temConteudo = !t.querySelector(':scope > .cartao-vazio');
+  atualizarSeloRevisao(t);
   // Marcar erros refeitos salvos
   const mapa = dados.refeitos[t._tid] || {};
   t.querySelectorAll('li.questao-erro').forEach(li => {
@@ -868,18 +960,19 @@ function atualizarVazioGeral(temFiltro = false) {
 }
 
 function aplicar() {
-  const q = busca.value.toLowerCase().trim();
-  const hoje = new Date().toISOString().slice(0, 10);
+  const q = normalizarBusca(busca.value.trim());
   document.querySelectorAll('.topico').forEach(el => {
-    const okBusca = !q || (el.dataset.busca || '').includes(q);
+    const conteudo = el.querySelector('.cartao')?.textContent || '';
+    const textoBusca = normalizarBusca(`${el.dataset.busca || ''} ${conteudo}`);
+    const okBusca = !q || textoBusca.includes(q);
     const okStatus = filtro === 'todos' ||
       (filtro === 'pendente' ? el.dataset.status !== 'mapeado' : el.dataset.status === filtro);
     const n = Number(el.dataset.inc || 0);
     const okFreq = freq === 'todas' || (freq === '3+' ? n >= 3 : n === Number(freq.replace('x','')));
     const okScore = scoreFiltro === 'todos' || Number(el.dataset.score || 0) >= 9;
     const okErro = !soErros || Number(el.dataset.erros || 0) > 0;
-    const rev = dados.revs[el._tid];
-    const okHoje = !soHoje || (rev && rev === hoje);
+    const rev = dados.revs[el.dataset.assunto] || dados.revs[el._tid] || el.dataset.revisadoEm;
+    const okHoje = !soHoje || rev === dataLocalHoje();
     el.hidden = !(okBusca && okStatus && okFreq && okScore && okErro && okHoje);
   });
   document.querySelectorAll('.grupo').forEach(g => {
@@ -895,6 +988,16 @@ function aplicar() {
   atualizarVazioGeral(temFiltro);
 }
 busca.addEventListener('input', aplicar);
+document.querySelectorAll('.marcar-revisado').forEach(botao => {
+  botao.addEventListener('click', () => {
+    const t = botao.closest('.topico');
+    if (!t) return;
+    dados.revs[t.dataset.assunto || t._tid] = dataLocalHoje();
+    salvar();
+    atualizarSeloRevisao(t);
+    if (soHoje) aplicar();
+  });
+});
 botoesStatus.forEach(b => b.addEventListener('click', () => {
   filtro = b.dataset.filtro;
   marcar(botoesStatus, b);
@@ -1112,7 +1215,7 @@ btnHoje?.setAttribute('aria-pressed', 'false');
 def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None) -> str:
     bruto = bruto or []
     concurso = dados["concurso"]
-    stats = estatisticas(dados)
+    stats = estatisticas(dados, bruto)
     conteudo = "".join(
         '<div class="area-bloco">'
         + "".join(_disciplina(dados, did, bruto) for did in a["disciplinas"])
@@ -1162,7 +1265,7 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<button class="revisao-btn" id="revisao-rapida">⚡ Revisão rápida (3+ vezes)</button>'
         '<button class="revisao-btn erro-btn" id="meus-erros">'
         f'⚠ Meus erros · {stats["erros"]} em {stats["assuntos_com_erros"]} assunto(s)</button>'
-        '<button class="revisao-btn hoje-btn" id="revisar-hoje" hidden>📅 Revisar hoje</button>'
+        '<button class="revisao-btn hoje-btn" id="revisar-hoje" aria-pressed="false">📅 Revisar hoje</button>'
         '<p class="nav-titulo">Prioridade (incidência × peso)</p>'
         '<div class="filtros">'
         '<button data-score-filtro="todos" class="ativo">Todas</button>'
@@ -1173,7 +1276,7 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<p><code>não mapeado</code> = sem conteúdo registrado; <code>vazio</code> = filtro sem resultado; <code>novo</code> = sem revisão. <code>não mapeado</code> não tem questão mapeada.</p>'
         '<p><b>CC-1..CC-4</b> conhecimentos comuns; <b>CE</b> específicos; <code>CC-1.1</code> assunto. <b>P</b> = incidência × peso; <b>1x/2x/3+</b>; <code>P3+</code>; <b>Alta (9+)</b>. <b>PARTE</b>; <code>CHAVE/TRUQUE</code>; <code>Pegadinhas</code>; <code>Fontes</code>; <code>Fora do resumo</code>.</p>'
         '</details>'
-        f'{_nav(dados)}'
+        f'{_nav(dados, bruto)}'
         '<div class="acoes">'
         '<button id="limpar-filtros" title="Limpar todos os filtros e busca">Limpar filtros</button>'
         '<button id="expandir-todos" title="Expandir todos os tópicos visíveis">Expandir todos</button>'
@@ -1218,12 +1321,19 @@ def main() -> int:
     dados = carregar(args.mapa)
     bruto = carregar_bruto(args.bruto)
     args.out.write_text(renderizar(dados, bruto), encoding="utf-8")
-    stats = estatisticas(dados)
+    stats = estatisticas(dados, bruto)
+    divergencias = _divergencias_contagens(dados, bruto)
     print(
         f"OK  {args.out} — {stats['assuntos']} assuntos, "
         f"{stats['com_incidencia']} com incidência, {stats['questoes']} questões, "
         f"{stats['erros']} erros, {len(bruto)} no bruto."
     )
+    if divergencias:
+        print(f"AVISO: {len(divergencias)} assunto(s) com contagens diferentes no mapa.json:")
+        for aviso in divergencias[:10]:
+            print(f"  - {aviso}")
+        if len(divergencias) > 10:
+            print(f"  - ... e mais {len(divergencias) - 10} divergência(s)")
     return 0
 
 

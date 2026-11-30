@@ -369,6 +369,52 @@ def teste_filtros(html_gerado: str) -> None:
                f"CE-1.1 tem data-score={esperado} (incidência × peso {peso})")
 
 
+# ---------------------------------------------------------------- 8. regressões
+
+
+def teste_regressoes_build(html_gerado: str) -> None:
+    print("\n[8] regressões: busca, revisão, resultado desconhecido e contagens")
+
+    registro = {
+        "id": "999", "banca": "AOCP", "ano": 2024, "cargo": "Cargo de teste",
+        "acerto": None,
+    }
+    linha = build._questao_linha(registro)
+    checar(linha.endswith("— resultado não informado"),
+           "resultado ausente não é apresentado como erro")
+    checar("questao-erro" not in build._lista_marcada([linha], "vazio"),
+           "resultado desconhecido não recebe marcação visual de erro")
+    registro["acerto"] = False
+    checar("— ERRO (" in build._questao_linha(registro),
+           "erro explicitamente registrado continua identificado")
+
+    node = {
+        "id": "CC-1.1", "status": "em-mapeamento", "questoes": 0, "erros": 0,
+        "decore": {"chave": "", "truque": "", "erro": ""},
+        "explicacao": ["Texto de teste"], "incidencias": [], "pegadinhas": [],
+        "fora_do_resumo": [], "fontes": [], "questoes_lista": [],
+    }
+    card = build._cartao(node, [])
+    checar('class="decore keep"' not in card,
+           "bloco decore vazio não deixa faixa decorativa em branco")
+
+    mapa_minimo = {"arvore": {"CC-1": {"id": "CC-1", "filhos": [
+        {"id": "CC-1.1", "status": "em-mapeamento", "questoes": 0, "erros": 0,
+         "incidencias": [{"texto": "ponto", "vezes": 1}]}
+    ]}}}
+    checar(build.estatisticas(mapa_minimo, [])['com_incidencia'] == 1,
+           "contagem inclui assunto com incidência 1x")
+
+    checar('id="revisar-hoje" hidden' not in html_gerado,
+           "filtro Revisar hoje não fica oculto")
+    checar('class="marcar-revisado"' in html_gerado and 'data-assunto="CC-1.1"' in html_gerado,
+           "cada tópico oferece ação de revisão associada a ID estável")
+    checar("el.querySelector('.cartao')?.textContent" in build.JS,
+           "busca inclui o texto renderizado do cartão")
+    checar("normalizarBusca" in build.JS and "dados.revs[t.dataset.assunto]" in build.JS,
+           "busca ignora acentos e revisão usa ID estável do assunto")
+
+
 # ---------------------------------------------------------------- extra
 
 
@@ -438,6 +484,7 @@ def main() -> int:
     teste_tetos(mapa, html_gerado)
     teste_html(html_gerado)
     teste_filtros(html_gerado)
+    teste_regressoes_build(html_gerado)
     teste_normalizador()
 
     print("\n" + "=" * 62)
