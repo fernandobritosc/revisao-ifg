@@ -14,6 +14,7 @@ A teoria do PDF (Estratégia, cursinhos) **não é transcrita**. Ela fica como c
 | `mapa.json` | Árvore de assuntos + cards (explicação, incidência, pegadinhas) |
 | `questoes.jsonl` | Arquivo bruto: uma linha por questão, com texto completo. Cresce livre, nunca é podado |
 | `build.py` | Gera `index.html` a partir do `mapa.json` |
+| `PENDENCIAS-VALIDACAO.md` | Fila incremental de validações; não bloqueia o estudo dos assuntos já mapeados |
 | `index.html` | Página principal: painel de status, navegação lateral com busca/filtros e cartões por disciplina |
 
 A hierarquia espelha o **Anexo III** do edital: `1`, `1.1`, `1.1.1`. O edital pulou o número 6 dos conhecimentos específicos; aqui ele virou `CE-6` com uma nota explicando.
