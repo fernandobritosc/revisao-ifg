@@ -1306,6 +1306,10 @@ body{background:var(--bg);font-size:15px;line-height:1.6}
 .breadcrumb .crumb-link:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .breadcrumb .sep{margin:0 .4rem;color:#b6c0cb}
 .breadcrumb .atual{color:var(--teal);font-weight:800}
+/* Na visão geral só o primeiro nível faz sentido: sem separadores pendurados. */
+.breadcrumb .crumb-extra{display:none}
+body.tem-selecao .breadcrumb .crumb-extra{display:inline}
+body.tem-selecao .breadcrumb button.crumb-extra{display:inline-block}
 .topic-hero{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
   padding:1.4rem 1.5rem;margin:0 0 1.1rem}
 .hero-top{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.55rem}
@@ -2184,10 +2188,10 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<main id="conteudo" tabindex="-1">'
         '<nav class="breadcrumb" aria-label="Localização no mapa">'
         '<button type="button" class="crumb-link" id="crumb-root">Mapa de revisão</button>'
-        '<span class="sep">/</span>'
-        '<button type="button" class="crumb-link" id="crumb-area">Conhecimentos específicos</button>'
-        '<span class="sep">/</span>'
-        '<span class="atual" id="crumb-atual" aria-current="page">CC-2.1</span></nav>'
+        '<span class="sep crumb-extra">/</span>'
+        '<button type="button" class="crumb-link crumb-extra" id="crumb-area">Conhecimentos específicos</button>'
+        '<span class="sep crumb-extra">/</span>'
+        '<span class="atual crumb-extra" id="crumb-atual" aria-current="page">CC-2.1</span></nav>'
         '<header class="topo"><div class="topo-inner">'
         f'<div><p class="eyebrow">{esc(concurso["edital"])} · {esc(concurso["banca"])}</p>'
         f'<h1>Mapa de revisão <span>— {esc(concurso["cargo"])}</span></h1>'
