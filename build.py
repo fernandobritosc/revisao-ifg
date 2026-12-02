@@ -624,23 +624,14 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     lesson_list += "</div>"
 
     # --- Seções do protótipo: uma pergunta por vista ---
-    # Matéria: trechos numerados (roteiro + cards), sem duplicar o texto.
+    # Matéria: trechos numerados (roteiro + cards). Os cards cobrem todos os
+    # parágrafos, então não há uma segunda lista plana com visual antigo.
     if explicacao:
-        texto_parte = "".join(f'<p class="explic-par">{_negrito(p)}</p>' for p in explicacao[:6])
-        if len(explicacao) > 6:
-            resto = "".join(f'<p class="explic-par">{_negrito(p)}</p>' for p in explicacao[6:])
-            texto_parte += (
-                f'<details class="cauda"><summary>Ver mais {len(explicacao) - 6} parágrafo(s)</summary>'
-                f'<div class="explicacao">{resto}</div></details>'
-            )
         materia_corpo = (
             '<div class="lesson-layout">'
-            f'{outline}<div class="lesson-list">{lesson_list}</div>'
+            f'{outline}{lesson_list}'
             '</div>'
         )
-        # O roteiro e os cards cobrem todos os parágrafos; a lista plana fica recolhida
-        # como rota de leitura linear para quem prefere rolar em vez de saltar.
-        materia_corpo += f'<details class="cauda"><summary>Ver os {len(explicacao)} trechos em sequência</summary><div class="explicacao">{texto_parte}</div></details>'
     else:
         materia_corpo = '<p class="vazio">Sem explicações cadastradas para este assunto.</p>'
 
@@ -1403,7 +1394,9 @@ body.tem-selecao .breadcrumb button.crumb-extra{display:inline-block}
 
 /* Roteiro de estudo + trechos */
 .lesson-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:1rem;align-items:start}
-.lesson-outline{position:sticky;top:8rem;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:.7rem}
+.lesson-outline{position:sticky;top:8rem;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:.7rem;
+  scrollbar-width:none;-ms-overflow-style:none}
+.lesson-outline::-webkit-scrollbar{display:none}
 .lesson-outline a{display:grid;grid-template-columns:26px 1fr;gap:.45rem;align-items:baseline;
   padding:.42rem .35rem;border-radius:7px;text-decoration:none;color:var(--text2);font-size:.73rem;line-height:1.3}
 .lesson-outline a:hover{background:var(--bg);color:var(--ink)}
