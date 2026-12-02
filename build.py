@@ -1267,9 +1267,6 @@ body{background:var(--bg);font-size:15px;line-height:1.6}
   padding:.42rem .8rem;border-radius:8px;cursor:pointer;white-space:nowrap}
 .app-tab:hover{color:var(--ink)}
 .app-tab.ativo{background:var(--teal-soft);color:var(--teal)}
-.prototype-badge{flex:none;font-size:.62rem;font-weight:800;letter-spacing:.09em;color:#8a4a72;
-  background:#fbeef5;border:1px solid #f0d9e6;border-radius:99px;padding:.35rem .7rem}
-html.modo-escuro .prototype-badge{color:#f0a9cc;background:#39243a;border-color:#5a3556}
 
 /* Faixa de contexto do concurso (discreta, abaixo do cabeçalho) */
 .topo{background:transparent;padding:.85rem 0 .2rem;border-bottom:1px solid var(--line)}
@@ -1483,7 +1480,6 @@ body.tem-selecao .breadcrumb{margin-top:.15rem}
   .app-header{flex-wrap:wrap;padding:.55rem .8rem;gap:.5rem}
   .app-tabs{order:3;width:100%;justify-content:center}
   .app-tab{flex:1;padding:.4rem .3rem;font-size:.72rem}
-  .prototype-badge{font-size:.55rem}
   .layout{padding:.8rem;gap:1rem}
   .nav{position:static;top:auto}
   .memory-grid{grid-template-columns:1fr}
@@ -2111,7 +2107,6 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<button type="button" class="app-tab" data-app-view="materia">Matéria do tópico</button>'
         '<button type="button" class="app-tab" data-app-view="incidencias">Incidências</button>'
         '</nav>'
-        '<span class="prototype-badge">PROTÓTIPO · NÃO ALTERA O MAPA</span>'
         '</header>'
         '<div class="mobile-bar"><button id="menu-toggle" type="button" aria-expanded="false">☰ Matérias e assuntos</button><span class="mobile-title">Revisão IFG</span></div>'
         '<div class="layout"><aside class="nav">'

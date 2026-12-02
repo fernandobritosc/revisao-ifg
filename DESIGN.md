@@ -32,7 +32,7 @@ Redesign aprovado pelo usuário a partir de capturas de um protótipo. A página
 
 ## Componentes
 
-- `app-header`: marca TF, nome do produto, abas Estudar / Matéria do tópico / Incidências, badge PROTÓTIPO.
+- `app-header`: marca TF, nome do produto e abas Estudar / Matéria do tópico / Incidências.
 - `topic-pulse`: resumo do tópico na lateral (questões, erros, padrões, incidência máxima) e CTA "Fazer uma revisão rápida".
 - `topic-hero`: código, kicker, título serif, descrição e quatro stat chips.
 - `topic-mode`: abas "1 · Estudar tópico" e "2 · Analisar incidências".
@@ -45,7 +45,7 @@ Redesign aprovado pelo usuário a partir de capturas de um protótipo. A página
 
 ## Regras de conteúdo
 
-Os dados continuam vindo de `mapa.json` e `questoes.jsonl`. Nenhuma incidência, fonte ou pegadinha é inventada. O texto integral das questões fica no bruto; o cartão mostra apenas a referência curta. O badge PROTÓTIPO sinaliza que a mudança é apenas de apresentação.
+Os dados continuam vindo de `mapa.json` e `questoes.jsonl`. Nenhuma incidência, fonte ou pegadinha é inventada. O texto integral das questões fica no bruto; o cartão mostra apenas a referência curta. A mudança é apenas de apresentação.
 
 ## Arquivos
 
