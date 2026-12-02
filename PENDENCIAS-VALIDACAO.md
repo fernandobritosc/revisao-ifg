@@ -6,7 +6,7 @@
 
 ## Estado atual
 
-O lote de layout parte do commit `c269046`, confirmado sincronizado com `origin/main` antes das alterações. A árvore lateral de matérias/assuntos e a ficha central foram integradas em `build.py`; `index.html` foi regenerado, os testes de regressão foram ampliados e o README foi atualizado. O commit/push deste lote será registrado abaixo após a publicação. Nenhum dado do mapa ou das questões foi alterado.
+O lote de layout parte do commit `c269046`, confirmado sincronizado com `origin/main` antes das alterações. A árvore lateral de matérias/assuntos e a ficha central foram integradas em `build.py`; `index.html` foi regenerado, os testes de regressão foram ampliados e o README foi atualizado. O lote foi publicado em `origin/main`; o hash completo está registrado abaixo. Nenhum dado do mapa ou das questões foi alterado.
 
 Os oito objetos `no_atual` dos arquivos de consolidação disponíveis coincidem com os respectivos nós do `mapa.json` canônico; portanto, não há alteração desses cards a copiar para a produção. O snapshot de mapa incluído no pacote está desatualizado em CC-1.9 (10 questões/`mapeado` no snapshot versus 9/`em-mapeamento` no canônico). A cópia acessível da ficha CE-4.1, do `00-controle.json` e do `README-RETOMADA.md` ainda não foi conferida contra a nova versão relatada pelo usuário.
 
@@ -17,7 +17,7 @@ Os oito objetos `no_atual` dos arquivos de consolidação disponíveis coincidem
 - Validação funcional no navegador: fichas preenchida e vazia; seis seções; visão geral; busca sem acento e por `#3136680`; status, incidência, prioridade Alta (9+), erros, revisão rápida e revisar hoje em estados ligados/desligados. Em viewport móvel 390×844, 9/9 verificações passaram, inclusive menu e ausência de rolagem horizontal. O filtro `mapeado` retornou zero porque nenhum assunto está atualmente com esse status.
 - Validações finais: build passou (83 assuntos, 8 com incidência, 59 questões e 11 erros); suíte rápida passou (565 verificações); `normalizar_jsonl.py --check`, compilação Python, validação de JSON/JSONL (59 linhas), `node --check` do JavaScript gerado e `git diff --check` passaram.
 - Arquivos do lote: `build.py`, `index.html` (gerado), `test_rapido.py`, `README.md` e este registro.
-- Commit/push: a preencher após a publicação; as pendências 1–5 abaixo permanecem abertas e não bloqueiam este lote nem o estudo.
+- Commit/push: `85a11c40501264c85ff014ef1037e303465182b6` — `Integra layout aprovado ao gerador do Revisão-IFG`; publicado em `origin/main`. As pendências 1–5 abaixo permanecem abertas e não bloqueiam este lote nem o estudo.
 
 ## Pendências, em ordem de retomada
 
