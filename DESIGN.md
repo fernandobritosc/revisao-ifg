@@ -33,7 +33,8 @@ Redesign aprovado pelo usuário a partir de capturas de um protótipo. A página
 ## Componentes
 
 - `app-header`: marca TF, nome do produto e abas Estudar / Matéria do tópico / Incidências.
-- `breadcrumb`: navegável — "Mapa de revisão" abre a visão geral; o segundo nível abre a matéria do assunto atual na árvore; o último indica a página corrente. Na visão geral, só o primeiro nível aparece (sem separadores pendurados).
+- `breadcrumb`: navegável — "Mapa de revisão" abre a visão geral; o segundo nível abre a matéria do assunto atual no índice; o último indica a página corrente. Na visão geral, só o primeiro nível aparece (sem separadores pendurados).
+- `indice-assuntos`: a árvore de assuntos vive dentro da visão geral, centralizada abaixo dos cards. Não existe mais na lateral. Cada botão "Ver assuntos" abre somente a matéria clicada; as demais permanecem fechadas. Ao voltar à visão geral, tudo fecha de novo.
 - `topic-pulse`: resumo do tópico na lateral (questões, erros, padrões, incidência máxima) e CTA "Fazer uma revisão rápida".
 - `topic-hero`: código, kicker, título serif, descrição e quatro stat chips.
 - `topic-mode`: abas "1 · Estudar tópico" e "2 · Analisar incidências".

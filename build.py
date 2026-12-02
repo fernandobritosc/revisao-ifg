@@ -1476,6 +1476,25 @@ body.tem-selecao .disciplina.selected-path,
 body.tem-selecao .topico.selecionado{border-color:var(--line);box-shadow:none}
 body.tem-selecao .breadcrumb{margin-top:.15rem}
 
+/* Índice central: substitui a árvore estreita da lateral por cards largos.
+   Só a matéria clicada em "Ver assuntos" é aberta. */
+.indice-assuntos{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.indice-assuntos>h3{font:700 1.1rem/1.2 var(--serif);color:var(--ink);margin:0 0 .9rem}
+#visao-geral .tree{border:0;padding:0;background:transparent;max-height:none;overflow:visible;
+  display:grid;gap:1.1rem}
+#visao-geral .nav-area{margin:0}
+#visao-geral .nav-area>.nav-titulo{margin:0 0 .5rem;font-size:.68rem}
+#visao-geral .tree-group{border:1px solid var(--line);border-radius:12px;background:var(--card);
+  overflow:hidden;box-shadow:var(--shadow)}
+#visao-geral .tree-group.grupo-aberto{border-color:var(--teal)}
+#visao-geral .tree-group>summary{padding:.8rem 1rem;font-size:.85rem}
+#visao-geral .tree-group>summary:hover{background:var(--teal-soft)}
+#visao-geral .tree-children{border:0;margin:0;padding:.4rem .8rem .9rem;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.4rem}
+#visao-geral .topic-link{border:1px solid var(--line);background:var(--bg);padding:.55rem .7rem}
+#visao-geral .topic-link:hover{background:var(--teal-soft);border-color:var(--teal)}
+#visao-geral .topic-title{font-size:.8rem}
+
 @media(max-width:980px){
   .lesson-layout{grid-template-columns:1fr}
   .lesson-outline{position:static;display:flex;gap:.3rem;overflow:auto;padding:.4rem}
@@ -1629,13 +1648,6 @@ function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
     if (ativo) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
-  const botaoNav = [...document.querySelectorAll('[data-topic-target]')]
-    .find(b => b.dataset.topicTarget === assuntoSelecionado);
-  let navPai = botaoNav?.parentElement;
-  while (navPai) {
-    if (navPai.matches('details.tree-branch')) navPai.open = true;
-    navPai = navPai.parentElement;
-  }
   if (menuToggle && window.matchMedia('(max-width: 720px)').matches) {
     document.body.classList.remove('nav-open');
     menuToggle.setAttribute('aria-expanded', 'false');
@@ -1648,6 +1660,11 @@ function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
 function mostrarVisaoGeral() {
   visaoGeralAtiva = true;
   limparSelecao();
+  // Nenhuma matéria fica aberta de antemão: só depois de "Ver assuntos".
+  document.querySelectorAll('details[data-tree-group]').forEach(g => {
+    g.open = false;
+    g.classList.remove('grupo-aberto');
+  });
   if (overview) overview.hidden = false;
   history.replaceState(null, '', location.pathname + location.search);
   if (menuToggle && window.matchMedia('(max-width: 720px)').matches) {
@@ -1749,13 +1766,19 @@ document.querySelectorAll('.reveal').forEach(botao => {
     botao.textContent = aberto ? 'Ocultar resposta' : 'Revelar resposta';
   });
 });
+// "Ver assuntos" abre só a matéria clicada, dentro do índice central.
 document.querySelectorAll('[data-open-group]').forEach(botao => {
   botao.addEventListener('click', () => {
-    const grupo = [...document.querySelectorAll('[data-tree-group]')]
-      .find(el => el.dataset.treeGroup === botao.dataset.openGroup);
+    const did = botao.dataset.openGroup;
+    document.querySelectorAll('details[data-tree-group]').forEach(g => {
+      g.open = g.dataset.treeGroup === did;
+      g.classList.toggle('grupo-aberto', g.open);
+    });
+    const grupo = document.querySelector(`details[data-tree-group="${CSS.escape(did)}"]`);
     if (!grupo) return;
-    grupo.open = true;
-    grupo.querySelector('.topic-link:not([hidden])')?.focus();
+    const indice = grupo.closest('.indice-assuntos');
+    if (indice) indice.scrollIntoView({behavior: 'smooth', block: 'start'});
+    grupo.querySelector('.topic-link:not([hidden])')?.focus({preventScroll: true});
   });
 });
 
@@ -2177,7 +2200,6 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<p><code>não mapeado</code> = sem conteúdo registrado; <code>vazio</code> = filtro sem resultado; <code>novo</code> = sem revisão. <code>não mapeado</code> não tem questão mapeada.</p>'
         '<p><b>CC-1..CC-4</b> conhecimentos comuns; <b>CE</b> específicos; <code>CC-1.1</code> assunto. <b>P</b> = incidência × peso; <b>1x/2x/3+</b>; <code>P3+</code>; <b>Alta (9+)</b>. <b>PARTE</b>; <code>CHAVE/TRUQUE</code>; <code>Pegadinhas</code>; <code>Fontes</code>; <code>Fora do resumo</code>.</p>'
         '</details>'
-        f'{_nav(dados, bruto)}'
         '<div class="acoes">'
         '<button id="limpar-filtros" title="Limpar todos os filtros e busca">Limpar filtros</button>'
         '<button id="expandir-todos" title="Expandir as matérias e grupos visíveis">Expandir matérias</button>'
@@ -2213,8 +2235,10 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '</div></div></section>'
         f'<section class="mapa-overview" id="visao-geral" hidden aria-labelledby="overview-title">'
         '<h2 id="overview-title">Visão geral do mapa</h2>'
-        '<p>Escolha uma matéria na lateral para abrir um assunto. A página mostra apenas a ficha selecionada; busca, filtros e registros de revisão continuam valendo para todo o mapa.</p>'
-        f'<div class="overview-groups">{"".join(overview_cards)}</div></section>'
+        '<p>Escolha uma matéria e clique em <strong>Ver assuntos</strong>. Só a matéria selecionada abre — as demais ficam fechadas. Busca, filtros e registros de revisão continuam valendo para todo o mapa.</p>'
+        f'<div class="overview-groups">{"".join(overview_cards)}</div>'
+        '<div class="indice-assuntos"><h3>Índice de assuntos</h3>'
+        f'{_nav(dados, bruto)}</div></section>'
         '<div id="vazio-geral" class="vazio-geral" hidden role="status">'
         '<span id="vazio-geral-texto">Nenhum assunto encontrado com os filtros atuais. Limpe a busca/filtros para voltar.</span>'
         '<div class="acoes"><button id="limpar-filtros-2">Limpar filtros</button></div>'
