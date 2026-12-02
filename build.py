@@ -624,13 +624,28 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     lesson_list += "</div>"
 
     # --- Seções do protótipo: uma pergunta por vista ---
-    # Matéria: trechos numerados (roteiro + cards). Os cards cobrem todos os
-    # parágrafos, então não há uma segunda lista plana com visual antigo.
+    # Matéria: roteiro + cards agrupados. A leitura linear em sequência fica
+    # escondida, mas usa exatamente o mesmo card do padrão novo.
     if explicacao:
         materia_corpo = (
             '<div class="lesson-layout">'
             f'{outline}{lesson_list}'
             '</div>'
+        )
+        sequencia = []
+        for i, paragrafo in enumerate(explicacao):
+            titulo_seq = " ".join(paragrafo.split()[:7]).rstrip(".,;:") or "Trecho"
+            sequencia.append(
+                f'<article class="lesson-card" id="seq-{prefixo}-{str(i+1).zfill(2)}">'
+                '<div class="lesson-card-head">'
+                f'<span class="lesson-number">{str(i+1).zfill(2)}</span><div>'
+                f'<div class="lesson-ref">Trecho {str(i+1).zfill(2)}</div>'
+                f'<h3>{esc(titulo_seq)}</h3></div></div>'
+                f'<div class="lesson-copy"><p>{_negrito(paragrafo)}</p></div></article>'
+            )
+        materia_corpo += (
+            f'<details class="cauda"><summary>Ver os {len(explicacao)} trechos em sequência</summary>'
+            f'<div class="lesson-list lesson-list-sequencia">{"".join(sequencia)}</div></details>'
         )
     else:
         materia_corpo = '<p class="vazio">Sem explicações cadastradas para este assunto.</p>'
@@ -1402,6 +1417,7 @@ body.tem-selecao .breadcrumb button.crumb-extra{display:inline-block}
 .lesson-outline a:hover{background:var(--bg);color:var(--ink)}
 .outline-n{font-size:.68rem;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
 .lesson-list{display:grid;gap:.75rem}
+.lesson-list-sequencia{margin-top:.85rem}
 .lesson-card{scroll-margin-top:8rem;background:var(--card);border:1px solid var(--line);border-radius:12px;
   padding:1rem 1.15rem;box-shadow:var(--shadow)}
 .lesson-card-head{display:flex;gap:.7rem;align-items:flex-start}
