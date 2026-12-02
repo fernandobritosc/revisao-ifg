@@ -102,6 +102,30 @@ def _negrito(texto: Any) -> str:
     return _palavras.sub(lambda m: f"<strong>{m.group(0)}</strong>", esc(texto))
 
 
+def _titulo_trecho(paragrafo: Any) -> str:
+    """Rótulo curto e legível para um trecho sem roteiro editorial.
+
+    Prefere os conceitos-chave que o próprio _negrito já destaca. Só cai para
+    a primeira frase completa quando o parágrafo não tem termo importante.
+    """
+    texto = str(paragrafo or "")
+    if not texto.strip():
+        return "Trecho"
+    realcados = [m.group(1) for m in re.finditer(r"<strong>(.*?)</strong>", _negrito(texto))]
+    if len(realcados) >= 2:
+        segundo = realcados[1]
+        if len(segundo) > 3 and segundo[0].isupper() and segundo[1].islower():
+            segundo = segundo[0].lower() + segundo[1:]
+        titulo = f"{realcados[0]} e {segundo}"
+    elif realcados:
+        titulo = realcados[0]
+    else:
+        titulo = re.split(r"[.;:]", texto, maxsplit=1)[0].strip()
+        if len(titulo) > 56:
+            titulo = " ".join(titulo.split()[:8])
+    return titulo[:1].upper() + titulo[1:]
+
+
 def _data_pt(value: Any) -> str:
     """Converte AAAA-MM-DD em DD/MM/AAAA para exibição."""
     if not isinstance(value, str):
@@ -599,7 +623,7 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
         study_groups = []
         for inicio in range(0, len(explicacao), 2):
             fim = min(inicio + 2, len(explicacao))
-            titulo_auto = " ".join(explicacao[inicio].split()[:7]).rstrip(".,;:")
+            titulo_auto = _titulo_trecho(explicacao[inicio])
             study_groups.append({
                 "title": titulo_auto or "Trecho",
                 "ref": f"Trecho {inicio // 2 + 1:02d}",
@@ -634,7 +658,7 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
         )
         sequencia = []
         for i, paragrafo in enumerate(explicacao):
-            titulo_seq = " ".join(paragrafo.split()[:7]).rstrip(".,;:") or "Trecho"
+            titulo_seq = _titulo_trecho(paragrafo)
             sequencia.append(
                 f'<article class="lesson-card" id="seq-{prefixo}-{str(i+1).zfill(2)}">'
                 '<div class="lesson-card-head">'
@@ -1625,6 +1649,14 @@ function limparSelecao() {
   });
 }
 
+function definirPulse(questoes, erros, padroes, max) {
+  const p = (id, valor) => { const el = document.getElementById(id); if (el) el.textContent = valor; };
+  p('pulse-questoes', questoes);
+  p('pulse-erros', erros);
+  p('pulse-padroes', padroes);
+  p('pulse-max', max);
+}
+
 function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
   const alvo = assuntosPorId.get(String(id));
   if (!alvo || alvo.hidden) return false;
@@ -1638,11 +1670,12 @@ function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
   const crumbArea = document.getElementById('crumb-area');
   if (crumbArea) crumbArea.textContent = assuntoSelecionado.startsWith('CE-')
     ? 'Conhecimentos específicos' : 'Conhecimentos comuns';
-  const pulse = (id, valor) => { const el = document.getElementById(id); if (el) el.textContent = valor; };
-  pulse('pulse-questoes', alvo.dataset.questoes || '0');
-  pulse('pulse-erros', alvo.dataset.erros || '0');
-  pulse('pulse-padroes', String(alvo.querySelectorAll('.inc-card').length));
-  pulse('pulse-max', (alvo.dataset.inc || '0') + '×');
+  definirPulse(
+    alvo.dataset.questoes || '0',
+    alvo.dataset.erros || '0',
+    String(alvo.querySelectorAll('.inc-card').length),
+    (alvo.dataset.inc || '0') + '×'
+  );
   alvo.classList.add('selecionado');
   alvo.open = true;
   let pai = alvo.parentElement;
@@ -1669,6 +1702,7 @@ function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
 function mostrarVisaoGeral() {
   visaoGeralAtiva = true;
   limparSelecao();
+  definirPulse('—', '—', '—', '—');
   // Nenhuma matéria fica aberta de antemão: só depois de "Ver assuntos".
   document.querySelectorAll('details[data-tree-group]').forEach(g => {
     g.open = false;
