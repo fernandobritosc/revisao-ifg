@@ -439,8 +439,9 @@ def teste_layout_navegacao(html_gerado: str) -> None:
            "Matéria e Como decorar são seções distintas na ficha")
     checar("function selecionarAssunto" in build.JS and
            "function mostrarVisaoGeral" in build.JS and
-           "selecionarAssunto(assuntoInicial, false, false)" in build.JS,
-           "seleção, visão geral e assunto inicial estão conectados no JavaScript")
+           "mostrarVisaoGeral();" in build.JS and
+           "assuntoInicial" not in build.JS,
+           "seleção e visão geral conectadas; refresh abre sempre no mapa de revisão")
     checar("#conteudo .topico:not(.selecionado){display:none!important}" in build.CSS,
            "o painel central apresenta uma ficha selecionada por vez")
     checar(".topic-link[data-topic-target]" in build.JS and

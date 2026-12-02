@@ -1154,12 +1154,9 @@ marcar(botoesScore, b => b.classList.contains('ativo'));
 btnErros.setAttribute('aria-pressed', 'false');
 btnRevisao.setAttribute('aria-pressed', 'false');
 btnHoje?.setAttribute('aria-pressed', 'false');
-let assuntoInicial = '';
-try { assuntoInicial = decodeURIComponent(location.hash.slice(1)); } catch {}
-if (!assuntosPorId.has(assuntoInicial)) {
-  assuntoInicial = assuntosPorId.has('CC-2.1') ? 'CC-2.1' : (assuntos[0]?.dataset.assunto || '');
-}
-if (assuntoInicial) selecionarAssunto(assuntoInicial, false, false);
+// Um refresh sempre abre na visão geral — nunca "cai" dentro de um tópico.
+// O hash antigo é descartado por mostrarVisaoGeral().
+mostrarVisaoGeral();
 // Cada ficha abre na vista "Como decorar" — a matéria e a evidência ficam
 // acessíveis pelas abas, sem empilhar três conteúdos na mesma tela.
 document.querySelectorAll('.app-tab,.mode-tab').forEach(b => {
