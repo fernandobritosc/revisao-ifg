@@ -26,3 +26,16 @@ Thumbs.db
 *.log
 .env
 .env.local
+
+# Ruflo / Claude Flow / Swarm (gerenciamento de LLM)
+.agents/
+.claude-flow/
+.claude/agents/
+.claude/commands/
+.claude/helpers/
+.claude/skills/
+.swarm/
+.mcp.json
+
+# Backups e arquivos temporários
+.claude/settings.json.bak-*

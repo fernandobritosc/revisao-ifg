@@ -1,0 +1,52 @@
+# DESIGN.md — Mapa de revisão
+
+<!-- impeccable:design-schema 1 -->
+
+## Direção
+
+Redesign aprovado pelo usuário a partir de capturas de um protótipo. A página passa de um painel de filtros escuro para um **caderno de estudo aberto**: matéria primeiro, memorização depois, evidência por último. O tema claro é o padrão; o escuro é uma escolha explícita.
+
+## Tokens
+
+| Papel | Valor |
+|---|---|
+| Fundo | `#f7f6f2` (bege-quente) |
+| Superfície | `#ffffff` |
+| Tinta principal | `#123047` (azul-marinho) |
+| Texto de apoio | `#486073` |
+| Muted | `#718294` |
+| Borda | `#e5e7e4` |
+| Ação / seleção | `#1f6f69` (teal) |
+| Atenção / incidência alta | `#bd7618` (âmbar) |
+| Incidência média | `#3b6ea8` (azul) |
+| Incidência baixa | `#718294` (cinza) |
+| Placa de memorização | `#102b3f` (navy) |
+| Raio | `14px` (cartões), `8–10px` (botões) |
+| Sombra | `0 1px 2px rgba(18,48,71,.04), 0 10px 26px rgba(18,48,71,.06)` |
+
+## Tipografia
+
+- **Display e títulos de seção:** Georgia, com fallback de serif do sistema. Tamanho `clamp(1.25rem, 2vw, 2.15rem)`; tracking `-.02em`.
+- **Corpo e interface:** system-ui / -apple-system / Segoe UI. Body `15px/1.6`.
+- **Rótulos:** caixa alta, `letter-spacing .08–.13em`, tamanho `.6–.72rem`, cor teal ou muted. Fazem parte do protótipo aprovado — não elevar sem pedido.
+
+## Componentes
+
+- `app-header`: marca TF, nome do produto, abas Estudar / Matéria do tópico / Incidências, badge PROTÓTIPO.
+- `topic-pulse`: resumo do tópico na lateral (questões, erros, padrões, incidência máxima) e CTA "Fazer uma revisão rápida".
+- `topic-hero`: código, kicker, título serif, descrição e quatro stat chips.
+- `topic-mode`: abas "1 · Estudar tópico" e "2 · Analisar incidências".
+- `topic-nav`: seis seções — Matéria, Como decorar, Questões, Pegadinhas, Onde já caiu, Fontes. Uma visível por vez.
+- `study-board`: placa navy com quatro `memory-card`; a primeira em teal-claro.
+- `notice`: aviso âmbar (armadilhas) e azul (rastreabilidade).
+- `recall`: pergunta com resposta oculta até "Revelar resposta".
+- `lesson-layout`: roteiro sticky à esquerda e `lesson-card` numeradas à direita.
+- `inc-card`: badge de frequência colorido + enunciado + IDs em `<details>`.
+
+## Regras de conteúdo
+
+Os dados continuam vindo de `mapa.json` e `questoes.jsonl`. Nenhuma incidência, fonte ou pegadinha é inventada. O texto integral das questões fica no bruto; o cartão mostra apenas a referência curta. O badge PROTÓTIPO sinaliza que a mudança é apenas de apresentação.
+
+## Arquivos
+
+`build.py` é a única fonte de HTML/CSS/JS. `index.html` é gerado e nunca editado à mão. Após qualquer mudança: `python build.py` e `python test_rapido.py`.

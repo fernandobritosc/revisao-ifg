@@ -520,9 +520,26 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
         freq2 = sum(1 for i in all_inc if int(i.get("vezes", 0)) == 2)
         freq1 = sum(1 for i in all_inc if int(i.get("vezes", 0)) == 1)
         total_inc = len(all_inc)
-        dashboard = f'<div class="inc-overview"><div class="inc-stat"><b>5×</b><span>{freq5} padrões mais recorrentes</span></div><div class="inc-stat"><b>4×</b><span>{freq4} padrões</span></div><div class="inc-stat"><b>{freq2}</b><span>padrões apareceram 2 vezes</span></div><div class="inc-stat"><b>{freq1}</b><span>padrões apareceram 1 vez</span></div></div>'
+
+        def _rotulo(alvo: int, sufixo: str) -> str:
+            itens = [i for i in all_inc if int(i.get("vezes", 0)) == alvo]
+            if not itens:
+                return "0 padrões" if sufixo == "padrões" else f"0 padrões {sufixo}"
+            texto = str(itens[0].get("texto", "")).split(":")[0].split("—")[0].strip()
+            if len(texto) > 42:
+                texto = texto[:39].rstrip() + "…"
+            return f"{texto} · {sufixo}" if texto else f"{len(itens)} padrões {sufixo}"
+
+        dashboard = (
+            '<div class="inc-overview">'
+            f'<div class="inc-stat"><b>5×</b><span>{esc(_rotulo(5, "mais recorrente"))}</span></div>'
+            f'<div class="inc-stat"><b>4×</b><span>{esc(_rotulo(4, "padrões"))}</span></div>'
+            f'<div class="inc-stat"><b>{freq2}</b><span>padrões apareceram 2 vezes</span></div>'
+            f'<div class="inc-stat"><b>{freq1}</b><span>padrões apareceram 1 vez</span></div>'
+            '</div>'
+        )
         # Filter buttons
-        filtros = f'<div class="inc-tools"><div class="filters" role="group" aria-label="Filtrar padrões por frequência"><button class="active" data-filter="all">Todos <span id="all-count">{total_inc}</span></button><button data-filter="3">3+ vezes</button><button data-filter="2">2 vezes</button><button data-filter="1">1 vez</button></div><span class="sort-note">Ordenado da maior para a menor recorrência</span></div>'
+        filtros = f'<div class="inc-tools"><div class="filters" role="group" aria-label="Filtrar padrões por frequência"><button class="active" data-filter="all">Todos <span id="all-count-{prefixo}">{total_inc}</span></button><button data-filter="3">3+ vezes</button><button data-filter="2">2 vezes</button><button data-filter="1">1 vez</button></div><span class="sort-note">Ordenado da maior para a menor recorrência</span></div>'
         # Incidence list
         def _inc_linha_prototipo(item: dict[str, Any]) -> str:
             vezes = int(item.get("vezes", 0))
@@ -531,11 +548,11 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
             ids_html = ""
             if limpos:
                 ids_html = '<details class="ids-linha"><summary>IDs</summary><small>' + ", ".join(esc(q) for q in limpos) + '</small></details>'
-            freq_class = "freq-high" if vezes >= 3 else ("freq-mid" if vezes == 2 else "")
-            return f'<article class="inc-card"><div class="freq-badge {freq_class}">{vezes}×</div><div class="inc-body"><p class="inc-text">{_negrito(item.get("texto", ""))}</p><div class="inc-meta"><span class="inc-meta-label">Questões</span>' + (ids_html or '<span class="qid">IDs não informados</span>') + '</div></div></article>'
+            freq_class = "freq-alta" if vezes >= 3 else ("freq-media" if vezes == 2 else "")
+            return f'<article class="inc-card" data-vezes="{vezes}"><div class="freq-badge {freq_class}">{vezes}×</div><div class="inc-body"><p class="inc-text">{_negrito(item.get("texto", ""))}</p><div class="inc-meta"><span class="inc-meta-label">Questões</span>' + (ids_html or '<span class="qid">IDs não informados</span>') + '</div></div></article>'
         ordenadas = all_inc
         lista_html = "".join(_inc_linha_prototipo(i) for i in ordenadas)
-        inc_dashboard = f'{dashboard}{filtros}<div class="inc-list" id="inc-list">{lista_html}</div><p class="source-note">Os números e IDs abaixo vêm das incidências registradas para o CC-2.1; não são estimativas de provas futuras.</p>'
+        inc_dashboard = f'{dashboard}{filtros}<div class="inc-list" id="inc-list-{prefixo}">{lista_html}</div><p class="source-note">Os números e IDs abaixo vêm das incidências registradas para {esc(node.get("id", "este assunto"))}; não são estimativas de provas futuras.</p>'
     else:
         inc_dashboard = '<p class="vazio">Nenhuma incidência registrada ainda.</p>'
 
@@ -565,62 +582,192 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
             recall_html = f'<div class="recall" id="recall"><div><div class="recall-label">Teste de lembrança · sem olhar</div><div class="recall-question">{pergunta}</div><div class="recall-answer">{resposta}</div></div><button class="reveal" type="button" aria-expanded="false">Revelar resposta</button></div>'
 
     # --- Lesson outline ---
-    study_groups = [
-        {'title':'Princípios expressos e implícitos','ref':'Art. 37, caput','paragraphs':[0]},
-        {'title':'Concurso, acesso e organização dos cargos','ref':'Art. 37, incisos II, III, V e XI','paragraphs':[7,8]},
-        {'title':'Servidor em mandato eletivo','ref':'Art. 38','paragraphs':[1]},
-        {'title':'Entidades da administração indireta','ref':'Art. 37, XIX · SV 37 do STF','paragraphs':[2]},
-        {'title':'Acumulação de cargos e exceções','ref':'Art. 37, XVI e XVII · EC 138/2025','paragraphs':[3,6,9]},
-        {'title':'Teto, remuneração, publicidade e vínculo','ref':'Art. 37, incisos XII–XIV · §§ 1º e 14','paragraphs':[4,5]},
-        {'title':'Improbidade e readaptação','ref':'Art. 37, § 4º e § 13','paragraphs':[10,11,12,13]}
-    ]
-    outline = "<nav class='lesson-outline' id='lesson-outline' aria-label='Roteiro de estudo'>"
-    outline += "".join(f'<a href="#lesson-{str(i+1).zfill(2)}"><span class="outline-n">{str(i+1).zfill(2)}</span><span>{esc(g["title"])}</span></a>' for i, g in enumerate(study_groups))
+    explicacao = [p for p in (node.get("explicacao") or []) if str(p).strip()]
+    # O CC-2.1 tem o roteiro editorial aprovado nas capturas. Os demais assuntos
+    # recebem um roteiro automático a partir dos parágrafos realmente cadastrados.
+    if str(node.get("id") or "") == "CC-2.1":
+        study_groups = [
+            {'title':'Princípios expressos e implícitos','ref':'Art. 37, caput','paragraphs':[0]},
+            {'title':'Concurso, acesso e organização dos cargos','ref':'Art. 37, incisos II, III, V e XI','paragraphs':[7,8]},
+            {'title':'Servidor em mandato eletivo','ref':'Art. 38','paragraphs':[1]},
+            {'title':'Entidades da administração indireta','ref':'Art. 37, XIX · SV 37 do STF','paragraphs':[2]},
+            {'title':'Acumulação de cargos e exceções','ref':'Art. 37, XVI e XVII · EC 138/2025','paragraphs':[3,6,9]},
+            {'title':'Teto, remuneração, publicidade e vínculo','ref':'Art. 37, incisos XII–XIV · §§ 1º e 14','paragraphs':[4,5]},
+            {'title':'Improbidade e readaptação','ref':'Art. 37, § 4º e § 13','paragraphs':[10,11,12,13]}
+        ]
+    else:
+        study_groups = []
+        for inicio in range(0, len(explicacao), 2):
+            fim = min(inicio + 2, len(explicacao))
+            titulo_auto = " ".join(explicacao[inicio].split()[:7]).rstrip(".,;:")
+            study_groups.append({
+                "title": titulo_auto or "Trecho",
+                "ref": f"Trecho {inicio // 2 + 1:02d}",
+                "paragraphs": list(range(inicio, fim)),
+            })
+    outline = f"<nav class='lesson-outline' id='lesson-outline-{prefixo}' aria-label='Roteiro de estudo'>"
+    outline += "".join(f'<a href="#lesson-{prefixo}-{str(i+1).zfill(2)}"><span class="outline-n">{str(i+1).zfill(2)}</span><span>{esc(g["title"])}</span></a>' for i, g in enumerate(study_groups))
     outline += "</nav>"
-    explicacao_node = node.get("explicacao") or []
-    explicacao = [p for p in explicacao_node if str(p).strip()]
-    lesson_list = "<div class='lesson-list' id='lesson-list'>"
-    lesson_list += "".join(f'<article class="lesson-card" id="lesson-{str(i+1).zfill(2)}"><div class="lesson-card-head"><span class="lesson-number">{str(i+1).zfill(2)}</span><div><div class="lesson-ref">{esc(g["ref"])}</div><h3>{esc(g["title"])}</h3></div></div><div class="lesson-copy">{"".join(f"<p>{esc(explicacao_node[ix] if ix < len(explicacao_node) else '')}</p>" for i, g in enumerate(study_groups) for ix in g["paragraphs"] if ix < len(explicacao_node))}</div></article>' for i, g in enumerate(study_groups))
+    lesson_list = f"<div class='lesson-list' id='lesson-list-{prefixo}'>"
+    for i, g in enumerate(study_groups):
+        paragrafos = "".join(
+            f'<p>{_negrito(explicacao[ix])}</p>' for ix in g["paragraphs"] if ix < len(explicacao)
+        )
+        lesson_list += (
+            f'<article class="lesson-card" id="lesson-{prefixo}-{str(i+1).zfill(2)}">'
+            '<div class="lesson-card-head">'
+            f'<span class="lesson-number">{str(i+1).zfill(2)}</span><div>'
+            f'<div class="lesson-ref">{esc(g["ref"])}</div><h3>{esc(g["title"])}</h3>'
+            '</div></div>'
+            f'<div class="lesson-copy">{paragrafos}</div></article>'
+        )
     lesson_list += "</div>"
 
-    # --- 3-tabs navigation ---
-    # Matéria tab content
+    # --- Seções do protótipo: uma pergunta por vista ---
+    # Matéria: trechos numerados (roteiro + cards), sem duplicar o texto.
     if explicacao:
-        visiveis, excedente = explicacao[:6], explicacao[6:]
-        texto = "".join(f'<p class="explic-par">{_negrito(p)}</p>' for p in visiveis)
-        if excedente:
-            resto = "".join(f'<p class="explic-par">{_negrito(p)}</p>' for p in excedente)
-            texto += f'<details class="cauda"><summary>Ver mais {len(excedente)} parágrafo(s)</summary><div class="explicacao">{resto}</div></details>'
-        conteudo_materia = f'<div class="explicacao">{texto}</div>'
+        texto_parte = "".join(f'<p class="explic-par">{_negrito(p)}</p>' for p in explicacao[:6])
+        if len(explicacao) > 6:
+            resto = "".join(f'<p class="explic-par">{_negrito(p)}</p>' for p in explicacao[6:])
+            texto_parte += (
+                f'<details class="cauda"><summary>Ver mais {len(explicacao) - 6} parágrafo(s)</summary>'
+                f'<div class="explicacao">{resto}</div></details>'
+            )
+        materia_corpo = (
+            '<div class="lesson-layout">'
+            f'{outline}<div class="lesson-list">{lesson_list}</div>'
+            '</div>'
+        )
+        # O roteiro e os cards cobrem todos os parágrafos; a lista plana fica recolhida
+        # como rota de leitura linear para quem prefere rolar em vez de saltar.
+        materia_corpo += f'<details class="cauda"><summary>Ver os {len(explicacao)} trechos em sequência</summary><div class="explicacao">{texto_parte}</div></details>'
     else:
-        conteudo_materia = '<p class="vazio">Sem explicações cadastradas para este assunto.</p>'
+        materia_corpo = '<p class="vazio">Sem explicações cadastradas para este assunto.</p>'
 
-    # Memorizar tab content
-    memoria_tab = f'<div>{memoria_html}</div>' if memoria_html else '<p class="vazio">Sem material de memorização cadastrado.</p>'
+    questoes_registros = _registros_do_assunto(node, bruto)
+    questoes_corpo = _lista_marcada(questoes_registros, "Nenhuma questão colada ainda.")
+    pegadinhas = [str(p) for p in (node.get("pegadinhas") or []) if str(p).strip()]
+    pegadinhas_corpo = _lista_marcada(pegadinhas, "Nenhuma pegadinha registrada ainda.")
+    fontes = [str(f) for f in (node.get("fontes") or []) if str(f).strip()]
+    fontes_corpo = _lista_marcada(fontes, "Nenhuma fonte registrada ainda.")
 
-    # Incidências tab content
-    inc_tab = f'<div>{inc_dashboard}</div>' if inc_dashboard else '<p class="vazio">Nenhuma incidência registrada ainda.</p>'
+    def _secao(chave: str, rotulo: str, eyebrow: str, titulo: str, intro: str, corpo: str, extra: str = "") -> str:
+        inicial = "" if chave == "decore" else " hidden"
+        return (
+            f'<section class="view-section" id="sec-{chave}-{prefixo}" '
+            f'data-view-section="{chave}" aria-label="{esc(rotulo)}"{extra}{inicial}>'
+            '<div class="section-head">'
+            f'<p class="eyebrow">{esc(eyebrow)}</p>'
+            f'<h3>{esc(titulo)}</h3>'
+            f'<p>{esc(intro)}</p></div>{corpo}</section>'
+        )
 
-    tabs = (
-        ("Matéria", f"sec-materia-{prefixo}"),
-        ("Memorizar", f"sec-memorizar-{prefixo}"),
-        ("Incidências", f"sec-incidencias-{prefixo}"),
+    sec_materia = _secao(
+        "materia", "Matéria do tópico", f"CONTEÚDO DO {node.get('id', 'ASSUNTO')} · O QUE ESTUDAR",
+        "A matéria vem primeiro",
+        "Este roteiro agrupa os trechos explicativos já cadastrados em blocos de estudo. O conteúdo abaixo está visível — não escondido atrás de um resumo ou de “ver mais”.",
+        '<div class="notice notice-blue"><span class="notice-icon">i</span><div><strong>Rastreabilidade do conteúdo atual.</strong> Cada trecho vem das questões já mapeadas; não há teoria inventada para preencher o roteiro.</div></div>'
+        + materia_corpo,
+    )
+
+    armadilhas = decore.get("erro") if isinstance(decore, dict) else ""
+    sec_decore = _secao(
+        "decore", "Como decorar", "COMO DECORAR · EM BLOCOS",
+        "Entenda a regra. Depois, memorize.",
+        "Em vez de uma única linha com muitas siglas, o conteúdo aparece em quatro unidades menores, com uma pergunta para você tentar recuperar de memória.",
+        (memoria_html or '<p class="vazio">Sem material de memorização cadastrado.</p>')
+        + (f'<div class="notice"><span class="notice-icon">!</span><div><strong>Armadilhas que já aparecem no material.</strong> {_negrito(armadilhas)}</div></div>' if armadilhas else "")
+        + recall_html,
+    )
+
+    sec_questoes = _secao(
+        "questoes", "Questões", "PRÁTICA · O QUE A BANCA COBROU",
+        "As questões que sustentam o mapa",
+        "Cada linha é uma questão efetivamente mapeada. Aqui aparece a referência curta de cada uma.",
+        f'<details class="bloco bloco-dobra" open><summary>Questões · <span class="conta">{len(questoes_registros)} questões</span></summary>'
+        f'<div class="dobra-conteudo">{questoes_corpo}</div></details>',
+    )
+
+    sec_pegadinhas = _secao(
+        "pegadinhas", "Pegadinhas", "PRÁTICA · ONDE O ENUNCIADO ENGANE",
+        "As armadilhas repetidas",
+        "A pegadinha é o que a banca usa para confundir quem decorou sem entender. Ela entra no cartão porque apareceu numa resolução.",
+        f'<details class="bloco bloco-dobra" open><summary>Pegadinhas · <span class="conta">{len(pegadinhas)} pegadinhas</span></summary>'
+        f'<div class="dobra-conteudo">{pegadinhas_corpo}</div></details>',
+    )
+
+    sec_incidencias = _secao(
+        "incidencias", "Incidências", "ONDE JÁ CAIU · EVIDÊNCIA ORGANIZADA",
+        "Quais padrões se repetem?",
+        "Frequência primeiro; em seguida, o enunciado do padrão e os IDs que sustentam a contagem. Assim dá para comparar recorrência sem perder a origem.",
+        inc_dashboard,
+    )
+
+    sec_fontes = _secao(
+        "fontes", "Fontes", "INVESTIGAÇÃO · LASTRO DAS RESOLUÇÕES",
+        "De onde veio cada afirmação",
+        "A fonte entra no cartão porque a resolução da questão a citou. Nada foi deduzido de memória.",
+        f'<details class="bloco bloco-dobra" open><summary>Fontes · <span class="conta">{len(fontes)} fontes</span></summary>'
+        f'<div class="dobra-conteudo">{fontes_corpo}</div></details>',
+    )
+
+    secoes = (sec_materia, sec_decore, sec_questoes, sec_pegadinhas, sec_incidencias, sec_fontes)
+    rotulos = (
+        ("Matéria", "materia"), ("Como decorar", "decore"), ("Questões", "questoes"),
+        ("Pegadinhas", "pegadinhas"), ("Onde já caiu", "incidencias"), ("Fontes", "fontes"),
     )
     navegacao = '<nav class="topic-nav" aria-label="Seções deste assunto">' + "".join(
-        f'<button type="button" class="topic-section-link" data-section-target="{esc(target)}">{esc(rotulo)}</button>'
-        for rotulo, target in tabs
+        f'<button type="button" class="topic-section-link" data-section-target="sec-{chave}-{prefixo}">{esc(rotulo)}</button>'
+        for rotulo, chave in rotulos
     ) + "</nav>"
 
-    corpo = f'{conteudo_materia}{memoria_tab}{inc_tab}'
+    titulo_no = str(node.get("titulo") or node.get("id") or "Assunto")
+    titulo_hero = {
+        "CC-2.1": "Administração Pública e regras do servidor",
+        "CE-1.1": "Aspectos gerais da redação oficial",
+        "CE-2.1": "Gestão, classificação e avaliação de documentos",
+    }.get(str(node.get("id") or ""), titulo_no)
+    codigo_no = str(node.get("id") or "ASSUNTO")
+    questoes_n, erros_n = _contagens_assunto(node, bruto)
+    maior_valor = int(_max_incidencia(node) or 0)
+    total_padroes = len(node.get("incidencias") or [])
+    if codigo_no.startswith("CC-2"):
+        kicker = "CONSTITUIÇÃO FEDERAL"
+        descricao = (
+            "CF/88 — Título III, Cap. VII; Título VIII, Caps. III e IV. "
+            "Um recorte de demonstração: o conteúdo continua vindo das questões já mapeadas."
+        )
+    else:
+        kicker = "MAPA DE INCIDÊNCIA · EDITAL 001/2026"
+        descricao = "O conteúdo deste assunto continua vindo das questões já mapeadas. Nada foi acrescentado de memória."
+    hero = (
+        '<div class="topic-hero"><div class="hero-top">'
+        f'<span class="hero-code">{esc(codigo_no)}</span>'
+        f'<span class="hero-kicker">{esc(kicker)}</span></div>'
+        f'<h2>{esc(titulo_hero)}</h2>'
+        f'<p class="hero-desc">{esc(descricao)}</p>'
+        '<div class="hero-stats">'
+        f'<span class="hero-stat"><b>{questoes_n}</b> questões registradas</span>'
+        f'<span class="hero-stat"><b>{erros_n}</b> erros</span>'
+        f'<span class="hero-stat destaque"><b>{maior_valor}×</b> incidência mais alta</span>'
+        f'<span class="hero-stat"><b>{total_padroes}</b> padrões observados</span>'
+        '</div></div>'
+    )
+    modos = (
+        '<div class="topic-mode" role="group" aria-label="Modo de estudo">'
+        '<button type="button" class="mode-tab ativo" data-mode="estudar">1 · Estudar tópico</button>'
+        '<button type="button" class="mode-tab" data-mode="incidencias">2 · Analisar incidências</button>'
+        '</div>'
+    )
 
     nota = node.get("notas") or node.get("nota")
-    if nota:
-        corpo += f'<p class="nota"><strong>Edital:</strong> {_negrito(nota)}</p>'
+    nota_html = f'<p class="nota"><strong>Edital:</strong> {_negrito(nota)}</p>' if nota else ""
 
-    # Add lesson outline and recall at the bottom of the body
-    corpo += f'{outline}{recall_html}'
-
-    return f'<div class="cartao" style="--teal-soft:var(--teal-soft);--amber-soft:var(--amber-soft);--blue-soft:var(--blue-soft);--red-soft:var(--red-soft);--teal:var(--teal);--amber:var(--amber);--blue:var(--blue);--red:var(--red);--r:var(--r);">{navegacao}{memoria_html}{inc_dashboard}{corpo}</div>'
+    return (
+        '<div class="cartao">'
+        f'{hero}{modos}{navegacao}{"".join(secoes)}{nota_html}'
+        '</div>'
+    )
 
 
 def _topico(
@@ -802,13 +949,12 @@ html.modo-escuro .revisao-btn{color:#f472b6;border-color:#f472b6}
 html.modo-escuro .erro-btn,html.modo-escuro .questao-erro{color:#f87171;border-color:#f87171}
 html.modo-escuro .explicacao strong{color:#93c5fd}
 html.modo-escuro .score{color:#d8b4fe;background:rgba(168,85,247,.16)}
-@media(prefers-color-scheme:dark){html:not(.modo-claro){--bg:#11151c;--card:#1a2029;--ink:#e9edf4;
---text2:#b4bfce;--muted:#8592a3;--line:#2b3441;--shadow:none}}
+/* Tema claro é o padrão; o escuro é uma escolha explícita do usuário. */
 *{box-sizing:border-box}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
 button,input{font:inherit}
-.topo{background:linear-gradient(120deg,#1d4ed8,#4338ca 55%,#0f766e);color:#fff;padding:1.4rem 0 1.6rem}
+.topo{background:linear-gradient(120deg,#123047,#1f6f69);color:#fff;padding:1.4rem 0 1.6rem}
 .topo-inner{max-width:1400px;margin:0 auto;padding:0 1.5rem;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:flex-end;justify-content:space-between}
 .eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:0 0 .3rem}
 .topo h1{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;margin:0}
@@ -878,7 +1024,7 @@ button,input{font:inherit}
 .freq{font-size:.72rem;font-weight:800;border-radius:99px;padding:.1rem .45rem;flex:none;background:#eef1f5;color:#526071}
 .freq-media{background:#fef3c7;color:#b45309}
 .freq-alta{background:#fee2e2;color:#b91c1c}
-.score{font-size:.72rem;font-weight:800;border-radius:6px;padding:.1rem .35rem;flex:none;background:#ede9fe;color:#6d28d9}
+.score{font-size:.72rem;font-weight:800;border-radius:6px;padding:.1rem .35rem;flex:none;background:#e7f3f1;color:#1f6f69}
 .revisado{font-size:.72rem;font-weight:700;border-radius:99px;padding:.1rem .45rem;flex:none;white-space:nowrap}
 .revisado-recente{background:#d1fae5;color:#047857}
 .revisado-atencao{background:#fef3c7;color:#b45309}
@@ -1086,7 +1232,268 @@ html.modo-escuro .score{color:#d8b4fe;background:rgba(168,85,247,.16)}
 }
 @media(prefers-color-scheme:dark){html:not(.modo-claro) .topic-link.active{background:rgba(59,130,246,.2);color:#bfdbfe}}
 html.modo-escuro .topic-link.active{background:rgba(59,130,246,.2);color:#bfdbfe}
-@media print{.mobile-bar,.tree-head,.topic-nav{display:none!important}#conteudo .disciplina,#conteudo .grupo,#conteudo .topico{display:block!important}}
+
+/* ============================================================
+   Redesign visual — protótipo aprovado pelo usuário.
+   A cascata abaixo substitui a aparência; os dados e o JS de
+   filtros/seleção continuam os mesmos de antes.
+   ============================================================ */
+:root{
+  --bg:#f7f6f2;--card:#fff;--ink:#123047;--text2:#486073;--muted:#718294;
+  --line:#e5e7e4;--shadow:0 1px 2px rgba(18,48,71,.04),0 10px 26px rgba(18,48,71,.06);--r:14px;
+  --teal:#1f6f69;--teal-soft:#e7f3f1;--amber:#bd7618;--amber-soft:#fff3da;
+  --blue:#3b6ea8;--blue-soft:#e9f1fb;--red:#a2453c;--red-soft:#fbeeeb;
+  --navy:#102b3f;--navy-2:#173a52;--serif:Georgia,"Times New Roman",serif;
+}
+html.modo-escuro{--bg:#101821;--card:#182531;--ink:#e9eef5;--text2:#b9c8d7;--muted:#8fa2b5;--line:#2a3948}
+html.modo-escuro .app-header,html.modo-escuro .topic-hero,html.modo-escuro .lesson-card,
+html.modo-escuro .inc-card,html.modo-escuro .notice,html.modo-escuro .recall{background:#182531}
+html.modo-escuro .study-board{background:#0c1d2b}
+html.modo-escuro .memory-card{background:#173247;border-color:#27475f}
+html.modo-escuro .memory-card.featured{background:#e7f3f1;color:#123047}
+html.modo-escuro .breadcrumb a{color:#9fb6c9}
+body{background:var(--bg);font-size:15px;line-height:1.6}
+
+/* Cabeçalho do aplicativo */
+.app-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  min-height:64px;padding:.55rem 1.5rem;background:var(--card);border-bottom:1px solid var(--line)}
+.app-brand{display:flex;align-items:center;gap:.7rem;min-width:0}
+.brand-mark{width:36px;height:36px;flex:none;border-radius:9px;background:var(--navy);color:#fff;
+  display:grid;place-items:center;font:800 .8rem/1 system-ui,sans-serif;letter-spacing:.02em}
+.brand-name{font-size:.78rem;font-weight:800;letter-spacing:.09em;color:var(--ink);text-transform:uppercase;line-height:1.15}
+.brand-sub{font-size:.63rem;color:var(--muted);letter-spacing:.04em;line-height:1.15;margin-top:.12rem}
+.app-tabs{display:flex;gap:.25rem;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.2rem}
+.app-tab{border:0;background:transparent;color:var(--text2);font-size:.8rem;font-weight:700;
+  padding:.42rem .8rem;border-radius:8px;cursor:pointer;white-space:nowrap}
+.app-tab:hover{color:var(--ink)}
+.app-tab.ativo{background:var(--teal-soft);color:var(--teal)}
+.prototype-badge{flex:none;font-size:.62rem;font-weight:800;letter-spacing:.09em;color:#8a4a72;
+  background:#fbeef5;border:1px solid #f0d9e6;border-radius:99px;padding:.35rem .7rem}
+html.modo-escuro .prototype-badge{color:#f0a9cc;background:#39243a;border-color:#5a3556}
+
+/* Faixa de contexto do concurso (discreta, abaixo do cabeçalho) */
+.topo{background:transparent;padding:.85rem 0 .2rem;border-bottom:1px solid var(--line)}
+.topo-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.topo .eyebrow{margin:0 0 .1rem;font-size:.62rem;letter-spacing:.12em;color:var(--muted);opacity:1}
+.topo h1{font:700 1.05rem/1.2 var(--serif);margin:0;color:var(--ink)}
+.topo h1 span{font-weight:400;color:var(--text2)}
+.topo .meta{margin:.1rem 0 0;font-size:.7rem;color:var(--muted);opacity:1}
+.topo .chips{display:flex;gap:.35rem;flex-wrap:wrap}
+.topo .chip{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:.35rem .55rem;min-width:0;box-shadow:none}
+.topo .chip b{font-size:.95rem;color:var(--ink)}
+.topo .chip span{font-size:.58rem;color:var(--muted);opacity:1}
+
+/* Estrutura: barra lateral + painel */
+.layout{max-width:1440px;margin:0 auto;padding:1.1rem 1.5rem 3rem;grid-template-columns:264px minmax(0,1fr);gap:1.4rem}
+.nav{background:transparent;border:0;box-shadow:none;padding:0;border-radius:0;height:auto;max-height:none;position:sticky;top:4.6rem}
+.busca{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;font-size:.8rem}
+.nav-filtros{display:block;overflow:visible}
+.nav-titulo{font-size:.62rem;letter-spacing:.1em;color:var(--muted);margin:1rem 0 .4rem}
+.filtros button{font-size:.68rem;border-radius:8px;padding:.35rem .25rem}
+.revisao-btn{font-size:.75rem;border-radius:9px;margin-top:.5rem}
+.tree{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:.4rem;max-height:none;overflow:visible}
+.tree-branch>summary{font-size:.78rem;padding:.5rem .55rem}
+.topic-link{padding:.45rem .5rem;border-radius:8px}
+.topic-link.active{background:var(--teal-soft);color:var(--teal)}
+.topic-title{font-size:.78rem}
+.topic-code{font-size:.62rem;color:var(--teal);font-weight:800}
+.topic-status.ready{color:var(--teal)}
+.tree-head button{font-size:.74rem;border-radius:9px}
+.legenda,.resultado{font-size:.7rem}
+
+/* Breadcrumb + cartão-herói do tópico */
+.breadcrumb{margin:0 0 .9rem;font-size:.7rem;color:var(--muted)}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--teal);text-decoration:underline}
+.breadcrumb .sep{margin:0 .4rem;color:#b6c0cb}
+.breadcrumb .atual{color:var(--teal);font-weight:800}
+.topic-hero{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+  padding:1.4rem 1.5rem;margin:0 0 1.1rem}
+.hero-top{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.55rem}
+.hero-code{font-size:.66rem;font-weight:800;color:var(--teal);background:var(--teal-soft);
+  border-radius:6px;padding:.25rem .5rem;letter-spacing:.04em}
+.hero-kicker{font-size:.63rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.topic-hero h2{font:700 clamp(1.55rem,2.6vw,2.15rem)/1.14 var(--serif);letter-spacing:-.02em;
+  color:var(--ink);margin:0 0 .45rem;max-width:32ch}
+.hero-desc{font-size:.83rem;color:var(--text2);margin:0;max-width:72ch}
+.hero-stats{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:1.05rem}
+.hero-stat{font-size:.73rem;font-weight:700;color:var(--text2);background:var(--bg);
+  border:1px solid var(--line);border-radius:9px;padding:.4rem .65rem}
+.hero-stat.destaque{color:var(--amber);background:var(--amber-soft);border-color:#f0dcb5}
+.hero-stat b{color:var(--ink);font-weight:800}
+
+/* Abas do tópico: 1 · Estudar / 2 · Analisar */
+.topic-mode{display:flex;gap:.35rem;margin:0 0 1.1rem;padding-bottom:.7rem;border-bottom:1px solid var(--line)}
+.mode-tab{border:1px solid var(--line);background:var(--card);color:var(--text2);border-radius:99px;
+  padding:.42rem .9rem;font-size:.75rem;font-weight:700;cursor:pointer}
+.mode-tab:hover{background:var(--bg)}
+.mode-tab.ativo{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Navegação de seis seções */
+.topic-nav{position:sticky;top:64px;z-index:6;display:flex;gap:.3rem;overflow-x:auto;
+  padding:.45rem 0 .55rem;margin:0 0 .6rem;border-bottom:1px solid var(--line);background:var(--bg);
+  scrollbar-width:none;-ms-overflow-style:none}
+.topic-nav::-webkit-scrollbar{display:none}
+.topic-section-link{border:1px solid transparent;background:transparent;color:var(--muted);white-space:nowrap;
+  padding:.4rem .7rem;border-radius:8px;font-size:.73rem;font-weight:700;cursor:pointer}
+.topic-section-link:hover{background:var(--card);color:var(--ink)}
+.topic-section-link.ativo{background:var(--card);color:var(--teal);border-color:var(--line)}
+
+/* Seções internas */
+.view-section{margin:0 0 1.6rem;scroll-margin-top:7.5rem}
+.section-head{margin:0 0 1rem}
+.eyebrow{font-size:.63rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin:0 0 .4rem}
+.section-head h3{font:700 clamp(1.25rem,2vw,1.6rem)/1.2 var(--serif);letter-spacing:-.015em;
+  color:var(--ink);margin:0 0 .35rem}
+.section-head p{font-size:.82rem;color:var(--text2);margin:0;max-width:70ch}
+.count-pill{display:inline-block;margin-top:.6rem;font-size:.7rem;font-weight:800;color:var(--teal);
+  background:var(--teal-soft);border-radius:7px;padding:.3rem .6rem}
+
+/* Avisos */
+.notice{display:flex;gap:.7rem;align-items:flex-start;border:1px solid #ecd9ae;border-radius:10px;
+  background:var(--amber-soft);padding:.75rem .9rem;margin:.5rem 0 1rem;font-size:.76rem;color:var(--text2)}
+.notice-icon{flex:none;width:18px;height:18px;border-radius:50%;background:#e3b869;color:#fff;
+  display:grid;place-items:center;font:800 .7rem/1 system-ui,sans-serif}
+.notice strong{color:var(--ink)}
+.notice-blue{background:var(--blue-soft);border-color:#cadcf1}
+.notice-blue .notice-icon{background:var(--blue)}
+
+/* Mapa mental — placa navy */
+.study-board{background:var(--navy);color:#eaf2f7;border-radius:var(--r);padding:1.15rem;margin:.8rem 0}
+.study-board-head{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-bottom:.9rem}
+.study-board-head strong{font-size:.82rem;color:#fff}
+.study-board-head span{font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:#8fb0c4}
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.memory-card{background:var(--navy-2);border:1px solid #2a5269;border-radius:11px;padding:.95rem;min-width:0}
+.memory-card.featured{background:#e7f3f1;color:#123047;border-color:#bcded8}
+.memory-top{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;margin-bottom:.5rem}
+.memory-ref{font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9fc2d4}
+.memory-card.featured .memory-ref{color:#1f6f69}
+.memory-index{font-size:.6rem;color:#8fb0c4;white-space:nowrap}
+.memory-card.featured .memory-index{color:#4e8c85}
+.memory-card h3{font:700 1.05rem/1.2 var(--serif);margin:0 0 .35rem;color:#fff}
+.memory-card.featured h3{color:#123047}
+.memory-card p{font-size:.76rem;margin:0 0 .3rem;line-height:1.5;color:#d5e4ed}
+.memory-card.featured p{color:#35525f}
+.memory-card p.micro{font-size:.68rem;color:#9fc2d4;margin-top:.4rem}
+.memory-card.featured p.micro{color:#5a7b78}
+.memory-card b{color:#fff;font-weight:800}
+.memory-card.featured b{color:#1f6f69}
+.chips{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.55rem}
+.chips span{font-size:.66rem;font-weight:700;background:#d8ebe7;color:#17665f;border-radius:6px;padding:.22rem .42rem}
+.quick-rules{margin-top:.7rem;border:1px solid #2a5269;border-radius:10px;padding:.7rem .8rem;background:rgba(255,255,255,.03)}
+.quick-rules strong{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#9fc2d4}
+.quick-rules p{font-size:.7rem;margin:.35rem 0 0;color:#c9dce7;line-height:1.55}
+.quick-rules b{color:#fff}
+
+/* Teste de lembrança */
+.recall{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;
+  background:var(--card);padding:.9rem 1rem;margin:1rem 0 0}
+.recall-label{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.recall-question{font:700 1rem/1.3 var(--serif);color:var(--ink);margin-top:.25rem}
+.recall-answer{display:none;font-size:.8rem;color:var(--text2);margin-top:.4rem;padding-top:.4rem;border-top:1px dashed var(--line)}
+.recall.revelada .recall-answer{display:block}
+.reveal{flex:none;border:1px solid var(--teal);background:var(--card);color:var(--teal);
+  border-radius:8px;padding:.45rem .75rem;font-size:.72rem;font-weight:800;cursor:pointer}
+.reveal:hover{background:var(--teal-soft)}
+
+/* Roteiro de estudo + trechos */
+.lesson-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:1rem;align-items:start}
+.lesson-outline{position:sticky;top:8rem;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:.7rem}
+.lesson-outline a{display:grid;grid-template-columns:26px 1fr;gap:.45rem;align-items:baseline;
+  padding:.42rem .35rem;border-radius:7px;text-decoration:none;color:var(--text2);font-size:.73rem;line-height:1.3}
+.lesson-outline a:hover{background:var(--bg);color:var(--ink)}
+.outline-n{font-size:.68rem;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+.lesson-list{display:grid;gap:.75rem}
+.lesson-card{scroll-margin-top:8rem;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:1rem 1.15rem;box-shadow:var(--shadow)}
+.lesson-card-head{display:flex;gap:.7rem;align-items:flex-start}
+.lesson-number{flex:none;width:26px;height:26px;border-radius:7px;background:var(--teal-soft);color:var(--teal);
+  display:grid;place-items:center;font-size:.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+.lesson-ref{font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lesson-card h3{font:700 1.08rem/1.25 var(--serif);color:var(--ink);margin:.15rem 0 .5rem}
+.lesson-copy p{font-size:.82rem;color:var(--text2);margin:0 0 .5rem;line-height:1.6}
+.lesson-copy p:last-child{margin-bottom:0}
+.lesson-copy strong{color:var(--teal);font-weight:800}
+
+/* Evidência / incidências */
+.inc-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:0 0 1rem}
+.inc-stat{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:.75rem .8rem;min-width:0}
+.inc-stat b{display:block;font:700 1.35rem/1.1 var(--serif);color:var(--teal);font-variant-numeric:tabular-nums}
+.inc-stat span{display:block;font-size:.68rem;color:var(--muted);line-height:1.3;margin-top:.25rem}
+.inc-tools{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}
+.filters{display:flex;gap:.35rem;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--text2);border-radius:8px;
+  padding:.38rem .65rem;font-size:.72rem;font-weight:700;cursor:pointer}
+.filters button:hover{background:var(--bg)}
+.filters button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.filters button span{font-size:.62rem;opacity:.8}
+.sort-note{font-size:.68rem;color:var(--muted)}
+.inc-list{display:grid;gap:.55rem}
+.inc-card{display:flex;gap:.85rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:11px;padding:.8rem 1rem;box-shadow:var(--shadow)}
+.freq-badge{flex:none;min-width:38px;text-align:center;font-size:.78rem;font-weight:800;color:var(--muted);
+  background:#eef1f5;border-radius:8px;padding:.3rem .35rem;font-variant-numeric:tabular-nums}
+.freq-badge.freq-media{background:var(--blue-soft);color:var(--blue)}
+.freq-badge.freq-alta{background:var(--amber-soft);color:var(--amber)}
+.inc-body{min-width:0;flex:1}
+.inc-text{font-size:.82rem;color:var(--ink);margin:0 0 .35rem;line-height:1.5}
+.inc-text strong{color:var(--teal);font-weight:800}
+.inc-meta{display:flex;gap:.45rem;align-items:baseline;flex-wrap:wrap}
+.inc-meta-label{font-size:.6rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.qid{font-size:.72rem;color:var(--muted)}
+.source-note{font-size:.7rem;color:var(--muted);margin:.8rem 0 0;font-style:italic}
+
+/* Questões, pegadinhas, fontes — listas enxutas */
+.bloco{margin:.8rem 0!important;border-top:1px solid var(--line)!important;padding-top:.8rem!important}
+.bloco ul{font-size:.82rem}
+.bloco strong{color:var(--teal)}
+
+/* Resumo do tópico na lateral */
+.topic-pulse{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:.75rem .8rem .85rem;margin-bottom:.7rem;box-shadow:var(--shadow)}
+.topic-pulse .nav-titulo{margin:0 0 .5rem;color:var(--muted)}
+.pulse-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+.pulse-grid div{background:var(--bg);border-radius:8px;padding:.4rem .5rem;min-width:0}
+.pulse-grid b{display:block;font-size:1rem;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.pulse-grid span{display:block;font-size:.6rem;color:var(--muted);line-height:1.2;margin-top:.12rem}
+.pulse-note{font-size:.66rem;color:var(--muted);line-height:1.45;margin:.6rem 0}
+.pulse-cta{width:100%;padding:.5rem .6rem;border:0;border-radius:9px;background:var(--teal);color:#fff;
+  font-size:.74rem;font-weight:800;cursor:pointer}
+.pulse-cta:hover{background:#185a55}
+
+/* Com uma ficha aberta, o contexto do concurso e o cabeçalho da disciplina
+   saem de cena: o breadcrumb e o cartão-herói passam a contar a história. */
+body.tem-selecao .topo{display:none}
+body.tem-selecao .disciplina.selected-path .disc-head,
+body.tem-selecao .grupo.selected-path .grupo-head{display:none}
+body.tem-selecao .topico.selecionado>summary{display:none}
+body.tem-selecao .disciplina.selected-path,
+body.tem-selecao .topico.selecionado{border-color:var(--line);box-shadow:none}
+body.tem-selecao .breadcrumb{margin-top:.15rem}
+
+@media(max-width:980px){
+  .lesson-layout{grid-template-columns:1fr}
+  .lesson-outline{position:static;display:flex;gap:.3rem;overflow:auto;padding:.4rem}
+  .lesson-outline a{white-space:nowrap}
+  .inc-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .app-header{flex-wrap:wrap;padding:.55rem .8rem;gap:.5rem}
+  .app-tabs{order:3;width:100%;justify-content:center}
+  .app-tab{flex:1;padding:.4rem .3rem;font-size:.72rem}
+  .prototype-badge{font-size:.55rem}
+  .layout{padding:.8rem;gap:1rem}
+  .nav{position:static;top:auto}
+  .memory-grid{grid-template-columns:1fr}
+  .topic-hero{padding:1.1rem}
+  .topic-hero h2{font-size:1.5rem}
+  .recall{flex-direction:column;align-items:stretch}
+  .reveal{align-self:flex-start}
+}
+@media print{.app-header,.topic-nav,.topic-mode,.breadcrumb{display:none!important}
+  #conteudo .topico{display:block!important}.topic-hero{border:1px solid #999}}
 """
 
 
@@ -1179,6 +1586,7 @@ let visaoGeralAtiva = false;
 
 function limparSelecao() {
   assuntoSelecionado = '';
+  document.body.classList.remove('tem-selecao');
   document.querySelectorAll('.selected-path').forEach(el => el.classList.remove('selected-path'));
   assuntos.forEach(t => { t.classList.remove('selecionado'); t.open = false; });
   document.querySelectorAll('[data-topic-target]').forEach(b => {
@@ -1193,7 +1601,15 @@ function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
   visaoGeralAtiva = false;
   if (overview) overview.hidden = true;
   limparSelecao();
+  document.body.classList.add('tem-selecao');
   assuntoSelecionado = String(id);
+  const crumb = document.getElementById('crumb-atual');
+  if (crumb) crumb.textContent = assuntoSelecionado;
+  const pulse = (id, valor) => { const el = document.getElementById(id); if (el) el.textContent = valor; };
+  pulse('pulse-questoes', alvo.dataset.questoes || '0');
+  pulse('pulse-erros', alvo.dataset.erros || '0');
+  pulse('pulse-padroes', String(alvo.querySelectorAll('.inc-card').length));
+  pulse('pulse-max', (alvo.dataset.inc || '0') + '×');
   alvo.classList.add('selecionado');
   alvo.open = true;
   let pai = alvo.parentElement;
@@ -1237,6 +1653,10 @@ function mostrarVisaoGeral() {
 }
 
 btnOverview?.addEventListener('click', mostrarVisaoGeral);
+document.getElementById('pulse-revisao')?.addEventListener('click', () => {
+  document.getElementById('revisao-rapida')?.click();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
 menuToggle?.addEventListener('click', () => {
   const aberto = document.body.classList.toggle('nav-open');
   menuToggle.setAttribute('aria-expanded', String(aberto));
@@ -1244,12 +1664,69 @@ menuToggle?.addEventListener('click', () => {
 document.querySelectorAll('[data-topic-target]').forEach(botao => {
   botao.addEventListener('click', () => selecionarAssunto(botao.dataset.topicTarget));
 });
+// Abre apenas uma seção da ficha por vez — cada vista responde a uma pergunta.
+function ativarSecao(target, rolar = true) {
+  const alvo = document.getElementById(target);
+  if (!alvo) return;
+  const cartao = alvo.closest('.cartao') || alvo;
+  cartao.querySelectorAll('.view-section').forEach(s => { s.hidden = s.id !== target; });
+  cartao.querySelectorAll('.topic-section-link').forEach(b => {
+    b.classList.toggle('ativo', b.dataset.sectionTarget === target);
+    b.setAttribute('aria-pressed', String(b.dataset.sectionTarget === target));
+  });
+  const prefixo = target.replace(/^sec-/, '');
+  cartao.querySelectorAll('.mode-tab').forEach(m => {
+    const modo = m.dataset.mode;
+    m.classList.toggle('ativo', modo === 'incidencias' ? target.includes('incidencias') : !target.includes('incidencias'));
+  });
+  if (rolar) alvo.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
 document.querySelectorAll('.topic-section-link').forEach(botao => {
+  botao.addEventListener('click', () => ativarSecao(botao.dataset.sectionTarget));
+});
+document.querySelectorAll('.mode-tab').forEach(botao => {
   botao.addEventListener('click', () => {
-    const alvo = document.getElementById(botao.dataset.sectionTarget);
-    if (!alvo) return;
-    if (alvo.matches('details')) alvo.open = true;
-    alvo.scrollIntoView({behavior: 'smooth', block: 'start'});
+    const cartao = botao.closest('.cartao');
+    const chave = botao.dataset.mode === 'incidencias' ? 'incidencias' : 'decore';
+    const alvo = [...(cartao?.querySelectorAll('.topic-section-link') || [])]
+      .find(b => b.dataset.sectionTarget.startsWith('sec-' + chave + '-'));
+    ativarSecao(alvo?.dataset.sectionTarget || '');
+  });
+});
+document.querySelectorAll('.app-tab').forEach(botao => {
+  botao.addEventListener('click', () => {
+    document.querySelectorAll('.app-tab').forEach(b => {
+      b.classList.toggle('ativo', b === botao);
+      b.setAttribute('aria-pressed', String(b === botao));
+    });
+    const selecionado = document.querySelector('.topico.selecionado');
+    const chave = botao.dataset.appView === 'materia' ? 'materia'
+      : botao.dataset.appView === 'incidencias' ? 'incidencias' : 'decore';
+    const alvo = selecionado?.querySelector(`.topic-section-link[data-section-target^="sec-${chave}-"]`);
+    if (alvo) ativarSecao(alvo.dataset.sectionTarget);
+  });
+});
+// Filtros locais do painel de incidências (3+, 2x, 1x).
+document.querySelectorAll('.inc-tools [data-filter]').forEach(botao => {
+  botao.addEventListener('click', () => {
+    const ferramentas = botao.closest('.inc-tools');
+    const secao = botao.closest('.view-section');
+    ferramentas.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === botao));
+    const valor = botao.dataset.filter;
+    secao?.querySelectorAll('.inc-card').forEach(card => {
+      const vezes = Number(card.dataset.vezes || 0);
+      const ok = valor === 'all' || (valor === '3' ? vezes >= 3 : vezes === Number(valor));
+      card.hidden = !ok;
+    });
+  });
+});
+// Teste de lembrança: a resposta só aparece quando o usuário pede.
+document.querySelectorAll('.reveal').forEach(botao => {
+  botao.addEventListener('click', () => {
+    const recall = botao.closest('.recall');
+    const aberto = recall?.classList.toggle('revelada') || false;
+    botao.setAttribute('aria-expanded', String(aberto));
+    botao.textContent = aberto ? 'Ocultar resposta' : 'Revelar resposta';
   });
 });
 document.querySelectorAll('[data-open-group]').forEach(botao => {
@@ -1492,7 +1969,8 @@ const onboardingReplay = document.getElementById('onboarding-replay');
 const ONBOARDING_KEY = 'onboarding-dismissed:v1';
 let onboardingDismissed = false;
 try { onboardingDismissed = localStorage.getItem(ONBOARDING_KEY) === '1'; } catch { onboardingDismissed = false; }
-if (onboarding && !onboardingDismissed) onboarding.hidden = false;
+// A ajuda abre só quando o usuário pede (botão "Começar aqui").
+if (onboarding) onboarding.hidden = true;
 function closeOnboarding(remember) {
   if (!onboarding) return;
   onboarding.hidden = true;
@@ -1555,7 +2033,7 @@ function aplicarModo(modo) {
 }
 let savedModo = null;
 try { savedModo = localStorage.getItem('mapa-modo'); } catch (e) { /* navegação restrita */ }
-aplicarModo(savedModo || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'));
+aplicarModo(savedModo || 'claro');
 botoesModo.forEach(b => b.addEventListener('click', () => aplicarModo(b.dataset.modo)));
 marcar(botoesStatus, b => b.classList.contains('ativo'));
 marcar(botoesFreq, b => b.classList.contains('ativo'));
@@ -1569,6 +2047,15 @@ if (!assuntosPorId.has(assuntoInicial)) {
   assuntoInicial = assuntosPorId.has('CC-2.1') ? 'CC-2.1' : (assuntos[0]?.dataset.assunto || '');
 }
 if (assuntoInicial) selecionarAssunto(assuntoInicial, false, false);
+// Cada ficha abre na vista "Como decorar" — a matéria e a evidência ficam
+// acessíveis pelas abas, sem empilhar três conteúdos na mesma tela.
+document.querySelectorAll('.app-tab,.mode-tab').forEach(b => {
+  b.setAttribute('aria-pressed', String(b.classList.contains('ativo')));
+});
+document.querySelectorAll('.cartao').forEach(cartao => {
+  const inicial = cartao.querySelector('.topic-section-link[data-section-target^="sec-decore-"]');
+  if (inicial) ativarSecao(inicial.dataset.sectionTarget, false);
+});
 aplicar();
 """
 
@@ -1614,8 +2101,31 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         f"<title>Mapa de revisão — {esc(concurso['cargo'])}</title>\n"
         f"<style>{CSS}</style>\n</head>\n<body>\n"
         '<a class="skip" href="#conteudo">Pular para o conteúdo</a>\n'
+        '<header class="app-header">'
+        '<div class="app-brand"><span class="brand-mark">TF</span><div>'
+        '<div class="brand-name">Mapa de revisão</div>'
+        '<div class="brand-sub">Assistente em Administração · 2026</div>'
+        '</div></div>'
+        '<nav class="app-tabs" aria-label="Visões do mapa">'
+        '<button type="button" class="app-tab ativo" data-app-view="estudar">Estudar</button>'
+        '<button type="button" class="app-tab" data-app-view="materia">Matéria do tópico</button>'
+        '<button type="button" class="app-tab" data-app-view="incidencias">Incidências</button>'
+        '</nav>'
+        '<span class="prototype-badge">PROTÓTIPO · NÃO ALTERA O MAPA</span>'
+        '</header>'
         '<div class="mobile-bar"><button id="menu-toggle" type="button" aria-expanded="false">☰ Matérias e assuntos</button><span class="mobile-title">Revisão IFG</span></div>'
         '<div class="layout"><aside class="nav">'
+        '<section class="topic-pulse" id="topic-pulse" aria-label="Resumo do tópico aberto">'
+        '<p class="nav-titulo">Este tópico</p>'
+        '<div class="pulse-grid">'
+        '<div><b id="pulse-questoes">—</b><span>questões</span></div>'
+        '<div><b id="pulse-erros">—</b><span>erros</span></div>'
+        '<div><b id="pulse-padroes">—</b><span>padrões</span></div>'
+        '<div><b id="pulse-max">—</b><span>mais recorrente</span></div>'
+        '</div>'
+        '<p class="pulse-note">A proposta separa o que ajuda a memorizar do que serve para investigar recorrências.</p>'
+        '<button class="pulse-cta" id="pulse-revisao" type="button">Fazer uma revisão rápida</button>'
+        '</section>'
         '<input class="busca" id="busca" type="search" placeholder="Buscar assunto, termo ou #ID..." aria-label="Buscar assunto, termo ou número de questão">'
         '<div class="tree-head"><button type="button" id="show-overview">Visão geral do mapa</button></div>'
         '<details class="nav-filtros" id="nav-filtros" open><summary>Filtros e navegação</summary>'
@@ -1657,6 +2167,10 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<p class="resultado" id="resultado" role="status"></p>'
         '</details></aside>'
         '<main id="conteudo" tabindex="-1">'
+        '<nav class="breadcrumb" aria-label="Localização no mapa">'
+        '<span>Mapa de revisão</span><span class="sep">/</span>'
+        '<span>Conhecimentos específicos</span><span class="sep">/</span>'
+        '<span class="atual" id="crumb-atual">CC-2.1</span></nav>'
         '<header class="topo"><div class="topo-inner">'
         f'<div><p class="eyebrow">{esc(concurso["edital"])} · {esc(concurso["banca"])}</p>'
         f'<h1>Mapa de revisão <span>— {esc(concurso["cargo"])}</span></h1>'
