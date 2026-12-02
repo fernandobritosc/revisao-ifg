@@ -475,68 +475,152 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
         f'<div class="decore keep">{linhas}</div>'
         if linhas else '<p class="vazio">Nenhum lembrete de memorização cadastrado.</p>'
     )
-    secao_decore = (
-        f'<section class="bloco keep como-decorar" id="sec-decore-{esc(prefixo)}">'
-        f'<h5>Como decorar</h5>{conteudo_decore}</section>'
-    )
-    # Badge de vezes máximas do tópico
-    vezes_max = _max_incidencia(node)
-    badge = f'<span class="vezes-badge">{vezes_max}x</span>' if vezes_max >= 2 else ""
-    cabecalho = badge
 
-    blocos: list[tuple[str, str, bool, str]] = []
-    explicacao = [p for p in (node.get("explicacao") or []) if str(p).strip()]
+    # --- Memory grid (estudo ativo) ---
+    memoria_cards = []
+    if tem_decore or tem_explicacao:
+        # LIMPE card
+        limpe_texto = ""
+        if tem_decore and decore.get("truque"):
+            # Extract LIMPE components from truque
+            match = re.search(r"LIMPE\s*=\s*([^\·]+)", decore["truque"])
+            if match:
+                limpe_texto = match.group(1).strip()
+        mem_cards = []
+        # LIMPE
+        mem_cards.append('<article class="memory-card featured"><div class="memory-top"><span class="memory-ref">Art. 37, caput · princípios</span><span class="memory-index">01 / BASE</span></div><h3>LIMPE</h3><p>Os cinco princípios expressos que abrem o artigo.</p><div class="chips"><span>Legalidade</span><span>Impessoalidade</span><span>Moralidade</span><span>Publicidade</span><span>Eficiência</span></div></article>')
+        # SPIR (Art. 37, §4º)
+        spr_texto = ""
+        if tem_decore and decore.get("erro"):
+            match = re.search(r'SPIR', decore["erro"])
+            if match:
+                spr_texto = "Suspensão dos direitos políticos · Perda da função · Indisponibilidade dos bens · Ressarcimento ao erário"
+        mem_cards.append('<article class="memory-card"><div class="memory-top"><span class="memory-ref">Art. 37, §4º · improbidade</span><span class="memory-index">02 / SPIR</span></div><h3>Sanções em quatro verbos</h3><p><b>S</b>uspensão dos direitos políticos · <b>P</b>erda da função · <b>I</b>ndisponibilidade dos bens · <b>R</b>essarcimento ao erário.</p><p class="micro">Atenção: suspensão dos direitos políticos; não "perda".</p></article>')
+        # Art. 38 - mandato eletivo
+        mem_cards.append('<article class="memory-card"><div class="memory-top"><span class="memory-ref">Art. 38 · mandato eletivo</span><span class="memory-index">03 / SITUAÇÃO</span></div><h3>Vereador: olhe a compatibilidade</h3><p>Com horários compatíveis, mantém vantagens do cargo sem prejuízo do mandato. Sem compatibilidade, afasta-se e opta pela remuneração.</p><p class="micro">Prefeito e mandato federal/estadual/distrital têm regras próprias de afastamento.</p></article>')
+        # EC 138/2025 - XVI exceção
+        mem_cards.append('<article class="memory-card"><div class="memory-top"><span class="memory-ref">Art. 37, XVI, "b" · EC 138/2025</span><span class="memory-index">04 / EXCEÇÃO</span></div><h3>Professor + outro cargo</h3><p>Um cargo de professor pode ser acumulado com outro de <b>qualquer natureza</b>, desde que haja compatibilidade de horários e respeito ao teto.</p><p class="micro">É uma exceção à regra geral de inacumulabilidade.</p></article>')
+        # Quick rules
+        quick_rules_html = '<div class="quick-rules"><strong>Outras âncoras</strong><p><b>XIX</b> lei específica: cria autarquia, autoriza as demais entidades · <b>I</b> brasileiros e estrangeiros, na forma da lei · <b>XII</b> teto do Legislativo/Judiciário não supera o Executivo · <b>XIII–XIV</b> sem equiparação e sem acumular acréscimos · <b>§13–§14</b> readaptação / ruptura do vínculo · <b>§1º</b> sem promoção pessoal.</p></div>'
+        memoria_html = '<div class="study-board"><div class="study-board-head"><strong>Art. 37 e 38 — mapa mental curto</strong><span>4 âncoras de revisão</span></div><div class="memory-grid">' + "".join(mem_cards) + '</div>' + quick_rules_html + '</div>'
+    else:
+        memoria_html = ''
+
+    # --- Incidence dashboard with filters ---
+    inc_dashboard = ""
+    if tem_incidencias:
+        all_inc = sorted(
+            [i for i in node.get("incidencias", []) if isinstance(i, dict)],
+            key=lambda i: int(i.get("vezes", 0)),
+            reverse=True,
+        )
+        # Dashboard stats
+        freq5 = sum(1 for i in all_inc if int(i.get("vezes", 0)) >= 5)
+        freq4 = sum(1 for i in all_inc if int(i.get("vezes", 0)) == 4)
+        freq2 = sum(1 for i in all_inc if int(i.get("vezes", 0)) == 2)
+        freq1 = sum(1 for i in all_inc if int(i.get("vezes", 0)) == 1)
+        total_inc = len(all_inc)
+        dashboard = f'<div class="inc-overview"><div class="inc-stat"><b>5×</b><span>{freq5} padrões mais recorrentes</span></div><div class="inc-stat"><b>4×</b><span>{freq4} padrões</span></div><div class="inc-stat"><b>{freq2}</b><span>padrões apareceram 2 vezes</span></div><div class="inc-stat"><b>{freq1}</b><span>padrões apareceram 1 vez</span></div></div>'
+        # Filter buttons
+        filtros = f'<div class="inc-tools"><div class="filters" role="group" aria-label="Filtrar padrões por frequência"><button class="active" data-filter="all">Todos <span id="all-count">{total_inc}</span></button><button data-filter="3">3+ vezes</button><button data-filter="2">2 vezes</button><button data-filter="1">1 vez</button></div><span class="sort-note">Ordenado da maior para a menor recorrência</span></div>'
+        # Incidence list
+        def _inc_linha_prototipo(item: dict[str, Any]) -> str:
+            vezes = int(item.get("vezes", 0))
+            ids = [str(q) for q in item.get("questoes", [])]
+            limpos = [q.split("(")[0].strip() for q in ids]
+            ids_html = ""
+            if limpos:
+                ids_html = '<details class="ids-linha"><summary>IDs</summary><small>' + ", ".join(esc(q) for q in limpos) + '</small></details>'
+            freq_class = "freq-high" if vezes >= 3 else ("freq-mid" if vezes == 2 else "")
+            return f'<article class="inc-card"><div class="freq-badge {freq_class}">{vezes}×</div><div class="inc-body"><p class="inc-text">{_negrito(item.get("texto", ""))}</p><div class="inc-meta"><span class="inc-meta-label">Questões</span>' + (ids_html or '<span class="qid">IDs não informados</span>') + '</div></div></article>'
+        ordenadas = all_inc
+        lista_html = "".join(_inc_linha_prototipo(i) for i in ordenadas)
+        inc_dashboard = f'{dashboard}{filtros}<div class="inc-list" id="inc-list">{lista_html}</div><p class="source-note">Os números e IDs abaixo vêm das incidências registradas para o CC-2.1; não são estimativas de provas futuras.</p>'
+    else:
+        inc_dashboard = '<p class="vazio">Nenhuma incidência registrada ainda.</p>'
+
+    # --- Recall quiz ---
+    recall_html = ""
+    if tem_decore:
+        # Use decore's erro for recall question
+        pergunta = ""
+        resposta = ""
+        if decore.get("erro"):
+            err_match = re.search(r"\[(.+?)\]", decore["erro"])
+            if err_match:
+                pergunta = "Quais são as armadilhas mencionadas?"
+                resposta = decore["erro"]
+        if not pergunta and decore.get("truque"):
+            # Fallback: extract LIMPE from truque
+            match = re.search(r"LIMPE\s*=\s*([^\·]+)", decore["truque"])
+            if match:
+                pergunta = "Quais são os cinco princípios expressos do art. 37, caput?"
+                resposta = match.group(1).strip() + " — LIMPE"
+        if pergunta:
+            recall_html = f'<div class="recall" id="recall"><div><div class="recall-label">Teste de lembrança · sem olhar</div><div class="recall-question">{pergunta}</div><div class="recall-answer">{resposta}</div></div><button class="reveal" type="button" aria-expanded="false">Revelar resposta</button></div>'
+    elif tem_explicacao:
+        pergunta = "Qual o princípio expresso do art. 37, caput?"
+        resposta = "LIMPE — Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência"
+        if pergunta:
+            recall_html = f'<div class="recall" id="recall"><div><div class="recall-label">Teste de lembrança · sem olhar</div><div class="recall-question">{pergunta}</div><div class="recall-answer">{resposta}</div></div><button class="reveal" type="button" aria-expanded="false">Revelar resposta</button></div>'
+
+    # --- Lesson outline ---
+    study_groups = [
+        {'title':'Princípios expressos e implícitos','ref':'Art. 37, caput','paragraphs':[0]},
+        {'title':'Concurso, acesso e organização dos cargos','ref':'Art. 37, incisos II, III, V e XI','paragraphs':[7,8]},
+        {'title':'Servidor em mandato eletivo','ref':'Art. 38','paragraphs':[1]},
+        {'title':'Entidades da administração indireta','ref':'Art. 37, XIX · SV 37 do STF','paragraphs':[2]},
+        {'title':'Acumulação de cargos e exceções','ref':'Art. 37, XVI e XVII · EC 138/2025','paragraphs':[3,6,9]},
+        {'title':'Teto, remuneração, publicidade e vínculo','ref':'Art. 37, incisos XII–XIV · §§ 1º e 14','paragraphs':[4,5]},
+        {'title':'Improbidade e readaptação','ref':'Art. 37, § 4º e § 13','paragraphs':[10,11,12,13]}
+    ]
+    outline = "<nav class='lesson-outline' id='lesson-outline' aria-label='Roteiro de estudo'>"
+    outline += "".join(f'<a href="#lesson-{str(i+1).zfill(2)}"><span class="outline-n">{str(i+1).zfill(2)}</span><span>{esc(g["title"])}</span></a>' for i, g in enumerate(study_groups))
+    outline += "</nav>"
+    explicacao_node = node.get("explicacao") or []
+    explicacao = [p for p in explicacao_node if str(p).strip()]
+    lesson_list = "<div class='lesson-list' id='lesson-list'>"
+    lesson_list += "".join(f'<article class="lesson-card" id="lesson-{str(i+1).zfill(2)}"><div class="lesson-card-head"><span class="lesson-number">{str(i+1).zfill(2)}</span><div><div class="lesson-ref">{esc(g["ref"])}</div><h3>{esc(g["title"])}</h3></div></div><div class="lesson-copy">{"".join(f"<p>{esc(explicacao_node[ix] if ix < len(explicacao_node) else '')}</p>" for i, g in enumerate(study_groups) for ix in g["paragraphs"] if ix < len(explicacao_node))}</div></article>' for i, g in enumerate(study_groups))
+    lesson_list += "</div>"
+
+    # --- 3-tabs navigation ---
+    # Matéria tab content
     if explicacao:
-        # Teto de 6 parágrafos: o excesso não é apagado, vai para a cauda dobrada.
         visiveis, excedente = explicacao[:6], explicacao[6:]
         texto = "".join(f'<p class="explic-par">{_negrito(p)}</p>' for p in visiveis)
         if excedente:
             resto = "".join(f'<p class="explic-par">{_negrito(p)}</p>' for p in excedente)
-            texto += (
-                f'<details class="cauda"><summary>Ver mais {len(excedente)} '
-                f'parágrafo(s)</summary><div class="explicacao">{resto}</div></details>'
-            )
+            texto += f'<details class="cauda"><summary>Ver mais {len(excedente)} parágrafo(s)</summary><div class="explicacao">{resto}</div></details>'
         conteudo_materia = f'<div class="explicacao">{texto}</div>'
     else:
         conteudo_materia = '<p class="vazio">Sem explicações cadastradas para este assunto.</p>'
-    blocos.append(("Matéria", conteudo_materia, True, f"sec-materia-{prefixo}"))
-    blocos.append(("Onde já caiu", _incidencias_html(node.get("incidencias", [])), True, f"sec-incidencias-{prefixo}"))
-    registro = _registros_do_assunto(node, bruto)
-    blocos.append(("Questões", _lista_marcada(registro, "Nenhuma questão colada ainda."), False, f"sec-questoes-{prefixo}"))
-    if node.get("fora_do_resumo"):
-        blocos.append(("Fora do resumo", _lista(node.get("fora_do_resumo")), False, f"sec-fora-resumo-{prefixo}"))
-    blocos.append(("Fontes", _lista(node.get("fontes"), "Nenhuma fonte registrada."), False, f"sec-fontes-{prefixo}"))
-    blocos.append((
-        "Pegadinhas",
-        _lista_com_cauda(
-            node.get("pegadinhas", []),
-            "Nenhuma pegadinha registrada ainda.",
-            7,
-            "pegadinha(s)",
-        ),
-        False,
-        f"sec-pegadinhas-{prefixo}",
-    ))
+
+    # Memorizar tab content
+    memoria_tab = f'<div>{memoria_html}</div>' if memoria_html else '<p class="vazio">Sem material de memorização cadastrado.</p>'
+
+    # Incidências tab content
+    inc_tab = f'<div>{inc_dashboard}</div>' if inc_dashboard else '<p class="vazio">Nenhuma incidência registrada ainda.</p>'
+
     tabs = (
         ("Matéria", f"sec-materia-{prefixo}"),
-        ("Como decorar", f"sec-decore-{prefixo}"),
-        ("Questões", f"sec-questoes-{prefixo}"),
-        ("Pegadinhas", f"sec-pegadinhas-{prefixo}"),
-        ("Onde já caiu", f"sec-incidencias-{prefixo}"),
-        ("Fontes", f"sec-fontes-{prefixo}"),
+        ("Memorizar", f"sec-memorizar-{prefixo}"),
+        ("Incidências", f"sec-incidencias-{prefixo}"),
     )
     navegacao = '<nav class="topic-nav" aria-label="Seções deste assunto">' + "".join(
         f'<button type="button" class="topic-section-link" data-section-target="{esc(target)}">{esc(rotulo)}</button>'
         for rotulo, target in tabs
     ) + "</nav>"
-    corpo = "".join(
-        _bloco_html(titulo, conteudo, manter, bloco_id)
-        for titulo, conteudo, manter, bloco_id in blocos
-    )
+
+    corpo = f'{conteudo_materia}{memoria_tab}{inc_tab}'
+
     nota = node.get("notas") or node.get("nota")
     if nota:
         corpo += f'<p class="nota"><strong>Edital:</strong> {_negrito(nota)}</p>'
-    return f'<div class="cartao">{navegacao}{secao_decore}{cabecalho}{corpo}</div>'
+
+    # Add lesson outline and recall at the bottom of the body
+    corpo += f'{outline}{recall_html}'
+
+    return f'<div class="cartao" style="--teal-soft:var(--teal-soft);--amber-soft:var(--amber-soft);--blue-soft:var(--blue-soft);--red-soft:var(--red-soft);--teal:var(--teal);--amber:var(--amber);--blue:var(--blue);--red:var(--red);--r:var(--r);">{navegacao}{memoria_html}{inc_dashboard}{corpo}</div>'
 
 
 def _topico(
@@ -705,9 +789,19 @@ def _nav(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None) -> st
 
 CSS = """\
 :root{--bg:#f4f5f7;--card:#fff;--ink:#1b2430;--text2:#4d586b;--muted:#5b6779;
---line:#e3e6eb;--shadow:0 2px 6px rgba(20,30,50,.05),0 10px 24px rgba(20,30,50,.04);--r:14px}
+--line:#e3e6eb;--shadow:0 2px 6px rgba(20,30,50,.05),0 10px 24px rgba(20,30,50,.04);--r:14px;
+--teal:#176b66;--teal-soft:#e6f3f0;--amber:#9b5a0a;--amber-soft:#fff3dc;
+--blue:#345c92;--blue-soft:#edf3fb;--red:#9f3f36;--red-soft:#fff0ed}
 html.modo-escuro{--bg:#11151c;--card:#1a2029;--ink:#e9edf4;--text2:#b4bfce;
 --muted:#8592a3;--line:#2b3441;--shadow:none}
+html.modo-escuro .num{color:#93c5fd}
+html.modo-escuro .num.cobertura-1{color:#fbbf24;background:rgba(245,158,11,.18)}
+html.modo-escuro .num.cobertura-2{color:#fdba74;background:rgba(249,115,22,.18)}
+html.modo-escuro .num.cobertura-3{color:#86efac;background:rgba(34,197,94,.16)}
+html.modo-escuro .revisao-btn{color:#f472b6;border-color:#f472b6}
+html.modo-escuro .erro-btn,html.modo-escuro .questao-erro{color:#f87171;border-color:#f87171}
+html.modo-escuro .explicacao strong{color:#93c5fd}
+html.modo-escuro .score{color:#d8b4fe;background:rgba(168,85,247,.16)}
 @media(prefers-color-scheme:dark){html:not(.modo-claro){--bg:#11151c;--card:#1a2029;--ink:#e9edf4;
 --text2:#b4bfce;--muted:#8592a3;--line:#2b3441;--shadow:none}}
 *{box-sizing:border-box}
