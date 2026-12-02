@@ -415,6 +415,39 @@ def teste_regressoes_build(html_gerado: str) -> None:
            "busca ignora acentos e revisão usa ID estável do assunto")
 
 
+def teste_layout_navegacao(html_gerado: str) -> None:
+    print("\n[9] layout: árvore completa, ficha única e navegação por seção")
+    nav_ids = re.findall(r'data-topic-target="([^"]+)"', html_gerado)
+    card_ids = re.findall(r'class="topico"[^>]*data-assunto="([^"]+)"', html_gerado)
+    checar('id="tree"' in html_gerado and 'aria-label="Árvore de matérias e assuntos"' in html_gerado,
+           "árvore lateral acessível está presente")
+    checar(len(nav_ids) == len(card_ids) and set(nav_ids) == set(card_ids),
+           f"cada um dos {len(card_ids)} assuntos tem exatamente um destino na árvore")
+    checar(len(nav_ids) == len(set(nav_ids)), "a navegação lateral não duplica assuntos")
+    checar('id="show-overview"' in html_gerado and 'id="visao-geral" hidden' in html_gerado,
+           "a visão geral tem botão funcional e região de destino")
+    checar(len(re.findall(r'data-open-group="[^"]+"', html_gerado)) >= 5,
+           "a visão geral permite abrir as matérias na árvore")
+    checar('id="menu-toggle"' in html_gerado and 'aria-expanded="false"' in html_gerado,
+           "o menu lateral móvel declara seu estado acessível")
+    checar('class="topic-nav"' in html_gerado and
+           all(f'data-section-target="sec-{key}-CC-2-1"' in html_gerado for key in (
+               "materia", "decore", "questoes", "pegadinhas", "incidencias", "fontes"
+           )), "a ficha CC-2.1 oferece navegação para as seis seções aprovadas")
+    checar('id="sec-materia-CC-2-1"' in html_gerado and
+           'id="sec-decore-CC-2-1"' in html_gerado,
+           "Matéria e Como decorar são seções distintas na ficha")
+    checar("function selecionarAssunto" in build.JS and
+           "function mostrarVisaoGeral" in build.JS and
+           "selecionarAssunto(assuntoInicial, false, false)" in build.JS,
+           "seleção, visão geral e assunto inicial estão conectados no JavaScript")
+    checar("#conteudo .topico:not(.selecionado){display:none!important}" in build.CSS,
+           "o painel central apresenta uma ficha selecionada por vez")
+    checar(".topic-link[data-topic-target]" in build.JS and
+           "b.hidden = !alvo || alvo.hidden" in build.JS,
+           "busca e filtros sincronizam os resultados com a árvore lateral")
+
+
 # ---------------------------------------------------------------- extra
 
 
@@ -485,6 +518,7 @@ def main() -> int:
     teste_html(html_gerado)
     teste_filtros(html_gerado)
     teste_regressoes_build(html_gerado)
+    teste_layout_navegacao(html_gerado)
     teste_normalizador()
 
     print("\n" + "=" * 62)

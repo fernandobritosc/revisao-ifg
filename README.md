@@ -13,9 +13,9 @@ A teoria do PDF (Estratégia, cursinhos) **não é transcrita**. Ela fica como c
 | `edital-001-2026.md` | Cópia do edital (fonte da hierarquia) |
 | `mapa.json` | Árvore de assuntos + cards (explicação, incidência, pegadinhas) |
 | `questoes.jsonl` | Arquivo bruto: uma linha por questão, com texto completo. Cresce livre, nunca é podado |
-| `build.py` | Gera `index.html` a partir do `mapa.json` |
+| `build.py` | Gera `index.html` a partir do `mapa.json` e do bruto `questoes.jsonl` |
 | `PENDENCIAS-VALIDACAO.md` | Fila incremental de validações; não bloqueia o estudo dos assuntos já mapeados |
-| `index.html` | Página principal: painel de status, navegação lateral com busca/filtros e cartões por disciplina |
+| `index.html` | Página principal: árvore lateral de matérias e assuntos, busca/filtros sincronizados e ficha selecionada no painel central |
 
 A hierarquia espelha o **Anexo III** do edital: `1`, `1.1`, `1.1.1`. O edital pulou o número 6 dos conhecimentos específicos; aqui ele virou `CE-6` com uma nota explicando.
 
@@ -37,6 +37,10 @@ A hierarquia espelha o **Anexo III** do edital: `1`, `1.1`, `1.1.1`. O edital pu
    (`3+ vezes`, `2 vezes`, `1 vez`). O que caiu 5 vezes vem primeiro; o que caiu
    1 ou 2 vezes pode ser ignorado na revisão final.
 4. Rodo `python build.py` e a página índice já está atualizada.
+
+## Interface
+
+A navegação fica numa árvore lateral com matérias e assuntos; busca e filtros se aplicam ao mapa inteiro e mantêm a árvore sincronizada. A ficha selecionada ocupa o painel central, com atalhos para **Matéria**, **Como decorar**, **Questões**, **Pegadinhas**, **Onde já caiu** e **Fontes**. A visão geral do mapa continua acessível, e em telas estreitas a árvore abre pelo menu móvel.
 
 Você nunca escreve JSON, Markdown, HTML nem roda validador. Só estuda com questões e cola o que respondeu.
 

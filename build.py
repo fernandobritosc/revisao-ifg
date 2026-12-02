@@ -422,8 +422,9 @@ def _lista_com_cauda(
     return html
 
 
-def _bloco_html(titulo: str, conteudo: str, manter: bool) -> str:
-    """Questões, fontes e pegadinhas ficam dobradas; o resto aparece aberto no cartão."""
+def _bloco_html(titulo: str, conteudo: str, manter: bool, bloco_id: str = "") -> str:
+    """Renderiza uma seção navegável, mantendo questões/fontes/pegadinhas dobradas."""
+    id_attr = f' id="{esc(bloco_id)}"' if bloco_id else ""
     if titulo in {"Questões", "Fontes", "Pegadinhas"}:
         total = conteudo.count("<li")
         if titulo == "Questões":
@@ -434,14 +435,14 @@ def _bloco_html(titulo: str, conteudo: str, manter: bool) -> str:
             rotulo = "pegadinha(s)"
         contador = f"{total} {rotulo} · ver mais" if total else f"{total} {rotulo}"
         return (
-            '<details class="bloco bloco-dobra">'
+            f'<details class="bloco bloco-dobra"{id_attr}>'
             f'<summary>{esc(titulo)} · <span class="conta">{contador}</span>'
             '</summary>'
             f'<div class="dobra-conteudo">{conteudo}</div></details>'
         )
     classe = " keep" if manter else ""
     extra = " como-decorar" if titulo == "Como decorar" else (" onde-caiu" if titulo.startswith("Onde já caiu") else "")
-    return f'<section class="bloco{classe}{extra}"><h5>{esc(titulo)}</h5>{conteudo}</section>'
+    return f'<section class="bloco{classe}{extra}"{id_attr}><h5>{esc(titulo)}</h5>{conteudo}</section>'
 
 
 def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
@@ -458,7 +459,7 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     if not (tem_decore or tem_explicacao or tem_incidencias or tem_questoes or tem_fora_resumo or tem_fontes or tem_pegadinhas or tem_nota):
         return '<div class="cartao-vazio">Nenhum conteúdo registrado para este assunto ainda. não mapeado; nada foi inventado.</div>'
 
-    cabecalho = ""
+    prefixo = re.sub(r"[^A-Za-z0-9_-]+", "-", str(node.get("id") or "assunto")).strip("-")
     decore = node.get("decore")
     if isinstance(decore, dict) and decore:
         linhas = "".join(
@@ -470,12 +471,20 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
         )
     else:
         linhas = ""
+    conteudo_decore = (
+        f'<div class="decore keep">{linhas}</div>'
+        if linhas else '<p class="vazio">Nenhum lembrete de memorização cadastrado.</p>'
+    )
+    secao_decore = (
+        f'<section class="bloco keep como-decorar" id="sec-decore-{esc(prefixo)}">'
+        f'<h5>Como decorar</h5>{conteudo_decore}</section>'
+    )
     # Badge de vezes máximas do tópico
     vezes_max = _max_incidencia(node)
     badge = f'<span class="vezes-badge">{vezes_max}x</span>' if vezes_max >= 2 else ""
-    cabecalho = (f'<div class="decore keep">{linhas}</div>' if linhas else "") + badge
+    cabecalho = badge
 
-    blocos: list[tuple[str, str, bool]] = []
+    blocos: list[tuple[str, str, bool, str]] = []
     explicacao = [p for p in (node.get("explicacao") or []) if str(p).strip()]
     if explicacao:
         # Teto de 6 parágrafos: o excesso não é apagado, vai para a cauda dobrada.
@@ -487,13 +496,16 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
                 f'<details class="cauda"><summary>Ver mais {len(excedente)} '
                 f'parágrafo(s)</summary><div class="explicacao">{resto}</div></details>'
             )
-        blocos.append(("Como decorar", f'<div class="explicacao">{texto}</div>', True))
-    blocos.append(("Onde já caiu (incidência)", _incidencias_html(node.get("incidencias", [])), True))
+        conteudo_materia = f'<div class="explicacao">{texto}</div>'
+    else:
+        conteudo_materia = '<p class="vazio">Sem explicações cadastradas para este assunto.</p>'
+    blocos.append(("Matéria", conteudo_materia, True, f"sec-materia-{prefixo}"))
+    blocos.append(("Onde já caiu", _incidencias_html(node.get("incidencias", [])), True, f"sec-incidencias-{prefixo}"))
     registro = _registros_do_assunto(node, bruto)
-    blocos.append(("Questões", _lista_marcada(registro, "Nenhuma questão colada ainda."), False))
+    blocos.append(("Questões", _lista_marcada(registro, "Nenhuma questão colada ainda."), False, f"sec-questoes-{prefixo}"))
     if node.get("fora_do_resumo"):
-        blocos.append(("Fora do resumo", _lista(node.get("fora_do_resumo")), False))
-    blocos.append(("Fontes", _lista(node.get("fontes"), "Nenhuma fonte registrada."), False))
+        blocos.append(("Fora do resumo", _lista(node.get("fora_do_resumo")), False, f"sec-fora-resumo-{prefixo}"))
+    blocos.append(("Fontes", _lista(node.get("fontes"), "Nenhuma fonte registrada."), False, f"sec-fontes-{prefixo}"))
     blocos.append((
         "Pegadinhas",
         _lista_com_cauda(
@@ -503,15 +515,28 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
             "pegadinha(s)",
         ),
         False,
+        f"sec-pegadinhas-{prefixo}",
     ))
+    tabs = (
+        ("Matéria", f"sec-materia-{prefixo}"),
+        ("Como decorar", f"sec-decore-{prefixo}"),
+        ("Questões", f"sec-questoes-{prefixo}"),
+        ("Pegadinhas", f"sec-pegadinhas-{prefixo}"),
+        ("Onde já caiu", f"sec-incidencias-{prefixo}"),
+        ("Fontes", f"sec-fontes-{prefixo}"),
+    )
+    navegacao = '<nav class="topic-nav" aria-label="Seções deste assunto">' + "".join(
+        f'<button type="button" class="topic-section-link" data-section-target="{esc(target)}">{esc(rotulo)}</button>'
+        for rotulo, target in tabs
+    ) + "</nav>"
     corpo = "".join(
-        _bloco_html(titulo, conteudo, manter)
-        for titulo, conteudo, manter in blocos
+        _bloco_html(titulo, conteudo, manter, bloco_id)
+        for titulo, conteudo, manter, bloco_id in blocos
     )
     nota = node.get("notas") or node.get("nota")
     if nota:
         corpo += f'<p class="nota"><strong>Edital:</strong> {_negrito(nota)}</p>'
-    return f'<div class="cartao">{cabecalho}{corpo}</div>'
+    return f'<div class="cartao">{navegacao}{secao_decore}{cabecalho}{corpo}</div>'
 
 
 def _topico(
@@ -619,24 +644,63 @@ def _disciplina(
     )
 
 
+def _nav_no(
+    node: dict[str, Any], bruto: list[dict[str, Any]], peso: int, raiz: bool = False
+) -> str:
+    filhos = _filhos(node)
+    ident = str(node.get("id", ""))
+    titulo = str(node.get("titulo", "Sem título"))
+    if filhos:
+        folhas = _folhas(node)
+        feitos, total = _progresso(folhas, bruto)
+        filhos_html = "".join(_nav_no(filho, bruto, peso) for filho in filhos)
+        classe = "tree-branch tree-group" if raiz else "tree-branch"
+        return (
+            f'<details class="{classe}" data-tree-branch data-tree-group="{esc(ident)}">'
+            f'<summary><span class="group-name">{esc(ident)} · {esc(titulo)}</span>'
+            f'<span class="group-meta"><span>{total} assuntos</span>'
+            f'<span>{feitos}/{total}</span><span class="chevron">›</span></span></summary>'
+            f'<div class="tree-children">{filhos_html}</div></details>'
+        )
+
+    questoes, erros = _contagens_assunto(node, bruto)
+    vezes = _max_incidencia(node)
+    score = vezes * peso
+    status = str(node.get("status", "nao-mapeado"))
+    status_label = STATUS_LABEL.get(status, status)
+    conteudo = bool(
+        node.get("decore") or node.get("explicacao") or node.get("incidencias")
+        or node.get("pegadinhas") or node.get("fontes") or questoes
+    )
+    status_classe = "ready" if conteudo else "pending"
+    return (
+        f'<button type="button" class="topic-link" data-topic-target="{esc(ident)}" '
+        f'data-nav-search="{esc((ident + " " + titulo).lower())}" '
+        f'aria-label="{esc(ident)} {esc(titulo)}; {questoes} questões; {status_label}">'
+        f'<span class="topic-main"><span class="topic-code">{esc(ident)}</span>'
+        f'<span class="topic-title">{esc(titulo)}</span></span>'
+        f'<span class="topic-count">{questoes} q.</span>'
+        f'<span class="topic-status {status_classe}">{esc(status_label)}</span>'
+        f'<span class="topic-nav-metrics">{vezes}× · P{score} · {erros} erro(s)</span></button>'
+    )
+
+
 def _nav(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None) -> str:
     bruto = bruto or []
+    disciplinas = {d["id"]: d for d in dados["disciplinas"]}
     partes: list[str] = []
     for area in dados["areas"]:
-        itens = []
+        itens: list[str] = []
         for did in area["disciplinas"]:
-            disc = next(d for d in dados["disciplinas"] if d["id"] == did)
-            folhas = _folhas(_normalizar(dados["arvore"][did]))
-            feitos, total = _progresso(folhas, bruto)
-            itens.append(
-                f'<a class="nav-item" href="#disc-{esc(did)}" style="--accent:{CORES[did][0]}">'
-                f'<span class="nav-num">{esc(did.split("-")[-1])}</span>'
-                f'<span class="nav-nome">{esc(disc["nome"])}</span>'
-                f'<span class="nav-bar"><i style="width:{round(100 * feitos / total) if total else 0}%"></i></span>'
-                f'<span class="nav-conta">{feitos}/{total}</span></a>'
-            )
-        partes.append(f'<p class="nav-titulo">{esc(area["titulo"])}</p>' + "".join(itens))
-    return "".join(partes)
+            disc = disciplinas[did]
+            raiz = dados["arvore"][did]
+            raiz.setdefault("id", did)
+            raiz.setdefault("numero", "" if did == "CE" else did.split("-")[-1])
+            raiz.setdefault("titulo", disc["nome"])
+            raiz = _normalizar(raiz)
+            itens.append(_nav_no(raiz, bruto, int(disc["peso"]), raiz=True))
+        partes.append(f'<div class="nav-area"><p class="nav-titulo">{esc(area["titulo"])}</p>{"".join(itens)}</div>')
+    return '<nav class="tree" id="tree" aria-label="Árvore de matérias e assuntos">' + "".join(partes) + "</nav>"
 
 
 CSS = """\
@@ -843,6 +907,92 @@ html.modo-escuro .score{color:#d8b4fe;background:rgba(168,85,247,.16)}
 .refiz input{margin-right:.25rem}
 .questao-erro.refeito{color:#047857;background:rgba(16,185,129,.1);border-left-color:#047857}
 @media print{.rev-barra button,.refiz{display:none!important}}
+/* Layout integrado do protótipo: árvore lateral e ficha única selecionada. */
+.layout{max-width:1600px;grid-template-columns:310px minmax(0,1fr);gap:1.25rem;padding-top:1.1rem}
+.nav{display:flex;flex-direction:column;padding:.85rem;overflow:hidden}
+.nav-filtros{display:flex;flex:1;flex-direction:column;min-height:0;overflow:hidden}
+.busca{margin:.15rem 0 .25rem}
+.tree{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:.2rem .2rem .75rem}
+.nav-area{margin:.1rem 0 .8rem}
+.tree-branch{margin:.2rem 0}
+.tree-branch>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .6rem;border-radius:9px;color:var(--ink);font-weight:750;font-size:.82rem}
+.tree-branch>summary::-webkit-details-marker{display:none}
+.tree-branch>summary:hover{background:var(--bg)}
+.group-name{min-width:0;overflow-wrap:anywhere}
+.group-meta{display:flex;align-items:center;gap:.35rem;color:var(--muted);font-size:.67rem;font-weight:600;white-space:nowrap}
+.chevron{transition:transform .15s}
+.tree-branch[open]>summary .chevron{transform:rotate(90deg)}
+.tree-children{padding:.1rem 0 .25rem .55rem;border-left:1px solid var(--line);margin-left:.55rem}
+.topic-link{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.12rem .4rem;text-align:left;border:0;background:transparent;padding:.48rem .5rem;border-radius:9px;color:var(--ink);cursor:pointer}
+.topic-link:hover{background:var(--bg)}
+.topic-link.active{background:#edf3ff;color:#2048ae}
+.topic-main{min-width:0;display:block}
+.topic-code{display:block;font-size:.65rem;font-weight:800;letter-spacing:.035em;color:var(--muted)}
+.topic-title{display:block;font-size:.76rem;line-height:1.3;overflow-wrap:anywhere}
+.topic-count{font-size:.66rem;color:var(--muted);white-space:nowrap}
+.topic-status{grid-column:1/-1;font-size:.64rem;color:#9b6b20}
+.topic-status.ready{color:#167353}
+.topic-nav-metrics{grid-column:1/-1;font-size:.63rem;color:var(--muted)}
+.topic-link[hidden],.tree-branch[hidden]{display:none!important}
+.tree-head{display:flex;gap:.4rem;margin:.35rem 0 .6rem}
+.tree-head button{width:100%;padding:.5rem .65rem;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text2);font-size:.77rem;font-weight:750;cursor:pointer;text-align:left}
+.tree-head button:hover{background:var(--bg)}
+.mobile-bar{display:none}
+#conteudo{min-width:0}
+#conteudo .disciplina:not(.selected-path),#conteudo .grupo:not(.selected-path){display:none}
+#conteudo .topico:not(.selecionado){display:none!important}
+#conteudo .topico.selecionado{display:block!important}
+#conteudo .disciplina.selected-path,#conteudo .grupo.selected-path{display:block}
+#conteudo .cartao{display:block;padding:.25rem 1.1rem 1.2rem}
+#conteudo .bloco{margin:.9rem 0;padding:.8rem 0;border-top:1px solid var(--line)}
+#conteudo .bloco:first-of-type{border-top:0}
+#conteudo .bloco-dobra{padding:.65rem 0}
+#conteudo .como-decorar,#conteudo .onde-caiu{grid-column:auto}
+#conteudo .decore{margin:.2rem 0 .8rem}
+.topic-nav{position:sticky;top:0;z-index:4;display:flex;gap:.25rem;overflow-x:auto;padding:.5rem .2rem;border-bottom:1px solid var(--line);background:var(--card)}
+.topic-section-link{border:0;background:transparent;color:var(--muted);white-space:nowrap;padding:.48rem .6rem;border-radius:8px;font-size:.72rem;font-weight:750;cursor:pointer}
+.topic-section-link:hover,.topic-section-link:focus-visible{background:var(--bg);color:var(--ink)}
+.mapa-overview{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:1.4rem;margin-bottom:1rem}
+.mapa-overview h2{margin:0 0 .4rem;font-size:1.35rem}
+.mapa-overview p{margin:.25rem 0;color:var(--text2)}
+.overview-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:1rem}
+.overview-group{border:1px solid var(--line);border-radius:10px;padding:.8rem}
+.overview-group h3{margin:0 0 .25rem;font-size:.9rem}
+.overview-group p{font-size:.77rem;color:var(--muted)}
+.overview-group button{margin-top:.4rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-size:.72rem;font-weight:700;cursor:pointer}
+.topo{background:transparent;color:var(--ink);padding:0;margin:0 0 .9rem}
+.topo-inner{display:block;max-width:none;margin:0;padding:0}
+.topo-inner>div:first-child{min-width:0}
+.topo .eyebrow,.topo .meta{color:var(--muted);opacity:1}
+.topo h1{font-size:clamp(1.5rem,2.4vw,2rem)}
+.topo h1 span{color:var(--text2);opacity:1}
+.topo .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin-top:.75rem}
+.topo .chip{min-width:0;padding:.5rem .6rem;background:var(--card);border-color:var(--line);box-shadow:var(--shadow);color:var(--ink)}
+.topo .chip span{color:var(--muted);opacity:1}
+.nav{height:calc(100vh - 2rem);max-height:calc(100vh - 2rem)}
+@media(max-width:980px){.layout{grid-template-columns:270px minmax(0,1fr);gap:.85rem;padding:1rem}.nav{top:.7rem;max-height:calc(100vh - 1.4rem)}.disc-head{flex-wrap:wrap}}
+@media(max-width:720px){
+ .mobile-bar{display:flex;position:sticky;top:0;z-index:18;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem .75rem;border-bottom:1px solid var(--line);background:rgba(244,246,250,.96);backdrop-filter:blur(9px)}
+ .mobile-bar button{border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:.45rem .65rem;font-size:.75rem;font-weight:750}
+ .mobile-title{font-size:.78rem;font-weight:800}
+ .layout{display:block;padding:.7rem}
+ .nav{display:none;position:fixed;z-index:17;top:3.2rem;left:.6rem;right:.6rem;width:auto;height:min(80vh,720px);max-height:none;min-height:0;box-shadow:0 18px 55px rgba(20,31,55,.2)}
+ body.nav-open .nav{display:flex}
+ .nav-filtros{overflow:auto}
+ .nav-filtros>summary{display:block}
+ .tree{min-height:12rem}
+ .overview-groups{grid-template-columns:1fr}
+ .topo{margin-bottom:.75rem}
+ .topo-inner>div:first-child{width:100%}
+ .topo .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #conteudo .disc-head{padding:.8rem}
+ #conteudo .cartao{padding:.15rem .7rem .9rem}
+ .topic-nav{top:0}
+ .topic-section-link{font-size:.68rem;padding:.42rem .48rem}
+}
+@media(prefers-color-scheme:dark){html:not(.modo-claro) .topic-link.active{background:rgba(59,130,246,.2);color:#bfdbfe}}
+html.modo-escuro .topic-link.active{background:rgba(59,130,246,.2);color:#bfdbfe}
+@media print{.mobile-bar,.tree-head,.topic-nav{display:none!important}#conteudo .disciplina,#conteudo .grupo,#conteudo .topico{display:block!important}}
 """
 
 
@@ -850,7 +1000,7 @@ JS = """
 // Garantir que todos os tópicos começam fechados ao carregar a página
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.topico').forEach(t => {
-    if (t.hasAttribute('open')) t.removeAttribute('open');
+    if (t.hasAttribute('open') && !t.classList.contains('selecionado')) t.removeAttribute('open');
   });
 });
 
@@ -922,11 +1072,104 @@ function atualizarSeloRevisao(t) {
   }
 }
 function normalizarBusca(texto) {
-  return String(texto || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR');
+  return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
 }
 
+const assuntos = [...document.querySelectorAll('.topico')];
+const assuntosPorId = new Map(assuntos.map(t => [t.dataset.assunto, t]));
+const overview = document.getElementById('visao-geral');
+const btnOverview = document.getElementById('show-overview');
+const menuToggle = document.getElementById('menu-toggle');
+let assuntoSelecionado = '';
+let visaoGeralAtiva = false;
+
+function limparSelecao() {
+  assuntoSelecionado = '';
+  document.querySelectorAll('.selected-path').forEach(el => el.classList.remove('selected-path'));
+  assuntos.forEach(t => { t.classList.remove('selecionado'); t.open = false; });
+  document.querySelectorAll('[data-topic-target]').forEach(b => {
+    b.classList.remove('active');
+    b.removeAttribute('aria-current');
+  });
+}
+
+function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
+  const alvo = assuntosPorId.get(String(id));
+  if (!alvo || alvo.hidden) return false;
+  visaoGeralAtiva = false;
+  if (overview) overview.hidden = true;
+  limparSelecao();
+  assuntoSelecionado = String(id);
+  alvo.classList.add('selecionado');
+  alvo.open = true;
+  let pai = alvo.parentElement;
+  while (pai && pai.id !== 'conteudo') {
+    if (pai.matches('.grupo,.disciplina')) pai.classList.add('selected-path');
+    if (pai.matches('details')) pai.open = true;
+    pai = pai.parentElement;
+  }
+  document.querySelectorAll('[data-topic-target]').forEach(b => {
+    const ativo = b.dataset.topicTarget === assuntoSelecionado;
+    b.classList.toggle('active', ativo);
+    if (ativo) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  const botaoNav = [...document.querySelectorAll('[data-topic-target]')]
+    .find(b => b.dataset.topicTarget === assuntoSelecionado);
+  let navPai = botaoNav?.parentElement;
+  while (navPai) {
+    if (navPai.matches('details.tree-branch')) navPai.open = true;
+    navPai = navPai.parentElement;
+  }
+  if (menuToggle && window.matchMedia('(max-width: 720px)').matches) {
+    document.body.classList.remove('nav-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+  if (atualizarHash) history.replaceState(null, '', `#${encodeURIComponent(assuntoSelecionado)}`);
+  if (voltarTopo) window.scrollTo({top: 0, behavior: 'smooth'});
+  return true;
+}
+
+function mostrarVisaoGeral() {
+  visaoGeralAtiva = true;
+  limparSelecao();
+  if (overview) overview.hidden = false;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (menuToggle && window.matchMedia('(max-width: 720px)').matches) {
+    document.body.classList.remove('nav-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+btnOverview?.addEventListener('click', mostrarVisaoGeral);
+menuToggle?.addEventListener('click', () => {
+  const aberto = document.body.classList.toggle('nav-open');
+  menuToggle.setAttribute('aria-expanded', String(aberto));
+});
+document.querySelectorAll('[data-topic-target]').forEach(botao => {
+  botao.addEventListener('click', () => selecionarAssunto(botao.dataset.topicTarget));
+});
+document.querySelectorAll('.topic-section-link').forEach(botao => {
+  botao.addEventListener('click', () => {
+    const alvo = document.getElementById(botao.dataset.sectionTarget);
+    if (!alvo) return;
+    if (alvo.matches('details')) alvo.open = true;
+    alvo.scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+});
+document.querySelectorAll('[data-open-group]').forEach(botao => {
+  botao.addEventListener('click', () => {
+    const grupo = [...document.querySelectorAll('[data-tree-group]')]
+      .find(el => el.dataset.treeGroup === botao.dataset.openGroup);
+    if (!grupo) return;
+    grupo.open = true;
+    grupo.querySelector('.topic-link:not([hidden])')?.focus();
+  });
+});
+
 // IDs estáveis para cada tópico
-document.querySelectorAll('.topico').forEach((t, i) => {
+assuntos.forEach((t, i) => {
   t._tid = t.dataset.tid || `t${i}`;
   t._errosTotal = Number(t.dataset.erros || 0);
   t._temConteudo = !t.querySelector(':scope > .cartao-vazio');
@@ -981,7 +1224,24 @@ function aplicar() {
   document.querySelectorAll('.disciplina').forEach(d => {
     d.hidden = ![...d.querySelectorAll('.topico')].some(t => !t.hidden);
   });
+  document.querySelectorAll('.topic-link[data-topic-target]').forEach(b => {
+    const alvo = assuntosPorId.get(b.dataset.topicTarget);
+    b.hidden = !alvo || alvo.hidden;
+  });
+  document.querySelectorAll('.tree-branch').forEach(branch => {
+    const temFilhoVisivel = [...branch.querySelectorAll('.topic-link')].some(b => !b.hidden);
+    branch.hidden = !temFilhoVisivel;
+    if (q && temFilhoVisivel) branch.open = true;
+  });
   const visiveis = [...document.querySelectorAll('.topico')].filter(t => !t.hidden).length;
+  if (!visaoGeralAtiva) {
+    const atual = assuntosPorId.get(assuntoSelecionado);
+    if (!atual || atual.hidden) {
+      const proximo = assuntos.find(t => !t.hidden);
+      if (proximo) selecionarAssunto(proximo.dataset.assunto, false, false);
+      else limparSelecao();
+    }
+  }
   const temFiltro = !!q || filtro !== 'todos' || freq !== 'todas' || scoreFiltro !== 'todos' || soErros || soHoje;
   const resultado = document.getElementById('resultado');
   if (resultado) resultado.textContent = temFiltro ? visiveis + ' assunto(s) encontrado(s)' : '';
@@ -1067,13 +1327,13 @@ btnLimpar?.addEventListener('click', limparFiltros);
 document.getElementById('limpar-filtros-2')?.addEventListener('click', limparFiltros);
 
 btnExpandir?.addEventListener('click', () => {
-  document.querySelectorAll('.topico:not([hidden])').forEach(t => t.open = true);
+  document.querySelectorAll('.tree-branch:not([hidden])').forEach(branch => { branch.open = true; });
 });
 
-// Matérias responsivas: ao abrir/fechar a disciplina, assuntos internos voltam a fechar.
+// Manter fechados os assuntos não selecionados ao alternar a disciplina.
 document.querySelectorAll('details.disciplina').forEach(d => {
   d.addEventListener('toggle', () => {
-    d.querySelectorAll('details.topico').forEach(t => { t.open = false; });
+    d.querySelectorAll('details.topico:not(.selecionado)').forEach(t => { t.open = false; });
   });
 });
 
@@ -1209,6 +1469,13 @@ marcar(botoesScore, b => b.classList.contains('ativo'));
 btnErros.setAttribute('aria-pressed', 'false');
 btnRevisao.setAttribute('aria-pressed', 'false');
 btnHoje?.setAttribute('aria-pressed', 'false');
+let assuntoInicial = '';
+try { assuntoInicial = decodeURIComponent(location.hash.slice(1)); } catch {}
+if (!assuntosPorId.has(assuntoInicial)) {
+  assuntoInicial = assuntosPorId.has('CC-2.1') ? 'CC-2.1' : (assuntos[0]?.dataset.assunto || '');
+}
+if (assuntoInicial) selecionarAssunto(assuntoInicial, false, false);
+aplicar();
 """
 
 
@@ -1222,6 +1489,21 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         + "</div>"
         for a in dados["areas"]
     )
+    overview_cards: list[str] = []
+    for area in dados["areas"]:
+        for did in area["disciplinas"]:
+            disc = next(d for d in dados["disciplinas"] if d["id"] == did)
+            raiz = dados["arvore"][did]
+            raiz.setdefault("id", did)
+            raiz.setdefault("titulo", disc["nome"])
+            folhas = _folhas(_normalizar(raiz))
+            feitos, total = _progresso(folhas, bruto)
+            q_count = sum(_contagens_assunto(n, bruto)[0] for n in folhas)
+            overview_cards.append(
+                f'<article class="overview-group"><h3>{esc(did)} · {esc(disc["nome"])}</h3>'
+                f'<p>{total} assuntos · {feitos} com mapeamento iniciado · {q_count} questões · peso {esc(disc["peso"])}</p>'
+                f'<button type="button" data-open-group="{esc(did)}">Ver assuntos</button></article>'
+            )
     chips = "".join(
         f'<div class="chip"><b>{valor}</b><span>{rotulo}</span></div>'
         for valor, rotulo in [
@@ -1238,14 +1520,10 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         f"<title>Mapa de revisão — {esc(concurso['cargo'])}</title>\n"
         f"<style>{CSS}</style>\n</head>\n<body>\n"
         '<a class="skip" href="#conteudo">Pular para o conteúdo</a>\n'
-        '<header class="topo"><div class="topo-inner">'
-        f'<div><p class="eyebrow">{esc(concurso["edital"])} · {esc(concurso["banca"])}</p>'
-        f'<h1>Mapa de revisão <span>— {esc(concurso["cargo"])}</span></h1>'
-        f'<p class="meta">Prova {esc(_data_pt(concurso["prova"]))} · {esc(concurso["local"])} · '
-        f'{esc(concurso["regra"])}</p></div>'
-        f'<div class="chips">{chips}</div></div></header>'
+        '<div class="mobile-bar"><button id="menu-toggle" type="button" aria-expanded="false">☰ Matérias e assuntos</button><span class="mobile-title">Revisão IFG</span></div>'
         '<div class="layout"><aside class="nav">'
         '<input class="busca" id="busca" type="search" placeholder="Buscar assunto, termo ou #ID..." aria-label="Buscar assunto, termo ou número de questão">'
+        '<div class="tree-head"><button type="button" id="show-overview">Visão geral do mapa</button></div>'
         '<details class="nav-filtros" id="nav-filtros" open><summary>Filtros e navegação</summary>'
         '<p class="nav-titulo">Aparência</p>'
         '<div class="filtros">'
@@ -1279,12 +1557,18 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         f'{_nav(dados, bruto)}'
         '<div class="acoes">'
         '<button id="limpar-filtros" title="Limpar todos os filtros e busca">Limpar filtros</button>'
-        '<button id="expandir-todos" title="Expandir todos os tópicos visíveis">Expandir todos</button>'
+        '<button id="expandir-todos" title="Expandir as matérias e grupos visíveis">Expandir matérias</button>'
         '<button id="onboarding-replay" title="Abrir ajuda de início">Começar aqui</button>'
         '</div>'
         '<p class="resultado" id="resultado" role="status"></p>'
         '</details></aside>'
         '<main id="conteudo" tabindex="-1">'
+        '<header class="topo"><div class="topo-inner">'
+        f'<div><p class="eyebrow">{esc(concurso["edital"])} · {esc(concurso["banca"])}</p>'
+        f'<h1>Mapa de revisão <span>— {esc(concurso["cargo"])}</span></h1>'
+        f'<p class="meta">Prova {esc(_data_pt(concurso["prova"]))} · {esc(concurso["local"])} · '
+        f'{esc(concurso["regra"])}</p></div>'
+        f'<div class="chips">{chips}</div></div></header>'
         '<section class="onboarding" id="onboarding" hidden aria-labelledby="onboarding-title" role="region">'
         '<div class="onboarding-copy">'
         '<h2 id="onboarding-title" tabindex="-1">Mapa de incidência, não caderno de resumo.</h2>'
@@ -1298,13 +1582,17 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<button class="onboarding-start" id="onboarding-start">Começar por Revisão rápida</button>'
         '<button class="onboarding-dismiss" id="onboarding-dismiss">Entendi, fechar</button>'
         '</div></div></section>'
+        f'<section class="mapa-overview" id="visao-geral" hidden aria-labelledby="overview-title">'
+        '<h2 id="overview-title">Visão geral do mapa</h2>'
+        '<p>Escolha uma matéria na lateral para abrir um assunto. A página mostra apenas a ficha selecionada; busca, filtros e registros de revisão continuam valendo para todo o mapa.</p>'
+        f'<div class="overview-groups">{"".join(overview_cards)}</div></section>'
         '<div id="vazio-geral" class="vazio-geral" hidden role="status">'
         '<span id="vazio-geral-texto">Nenhum assunto encontrado com os filtros atuais. Limpe a busca/filtros para voltar.</span>'
         '<div class="acoes"><button id="limpar-filtros-2">Limpar filtros</button></div>'
         '</div>'
         + conteudo + '</main></div>'
         f'<footer class="rodape">Fonte da hierarquia: {esc(concurso["fonte"])}. '
-        'Gerado por build.py a partir de mapa.json.</footer>'
+        'Gerado por build.py a partir de mapa.json e questoes.jsonl.</footer>'
         f"<script>{JS}</script>\n</body>\n</html>\n"
     )
 
