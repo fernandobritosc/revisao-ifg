@@ -1299,9 +1299,11 @@ body{background:var(--bg);font-size:15px;line-height:1.6}
 .legenda,.resultado{font-size:.7rem}
 
 /* Breadcrumb + cartão-herói do tópico */
-.breadcrumb{margin:0 0 .9rem;font-size:.7rem;color:var(--muted)}
-.breadcrumb a{color:var(--muted);text-decoration:none}
-.breadcrumb a:hover{color:var(--teal);text-decoration:underline}
+.breadcrumb{margin:0 0 .9rem;font-size:.73rem;color:var(--muted)}
+.breadcrumb .crumb-link{border:0;background:transparent;color:var(--muted);cursor:pointer;
+  padding:.15rem .1rem;font:inherit;border-radius:4px;text-decoration:none}
+.breadcrumb .crumb-link:hover{color:var(--teal);text-decoration:underline}
+.breadcrumb .crumb-link:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .breadcrumb .sep{margin:0 .4rem;color:#b6c0cb}
 .breadcrumb .atual{color:var(--teal);font-weight:800}
 .topic-hero{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
@@ -1601,6 +1603,9 @@ function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
   assuntoSelecionado = String(id);
   const crumb = document.getElementById('crumb-atual');
   if (crumb) crumb.textContent = assuntoSelecionado;
+  const crumbArea = document.getElementById('crumb-area');
+  if (crumbArea) crumbArea.textContent = assuntoSelecionado.startsWith('CE-')
+    ? 'Conhecimentos específicos' : 'Conhecimentos comuns';
   const pulse = (id, valor) => { const el = document.getElementById(id); if (el) el.textContent = valor; };
   pulse('pulse-questoes', alvo.dataset.questoes || '0');
   pulse('pulse-erros', alvo.dataset.erros || '0');
@@ -1649,6 +1654,21 @@ function mostrarVisaoGeral() {
 }
 
 btnOverview?.addEventListener('click', mostrarVisaoGeral);
+// O breadcrumb navega: o primeiro nível volta à visão geral; o segundo abre
+// a matéria do assunto atual na árvore e na visão geral.
+document.getElementById('crumb-root')?.addEventListener('click', mostrarVisaoGeral);
+document.getElementById('crumb-area')?.addEventListener('click', () => {
+  const did = assuntoSelecionado.split('.')[0];
+  mostrarVisaoGeral();
+  const grupo = [...document.querySelectorAll('[data-tree-group]')]
+    .find(el => el.dataset.treeGroup === did);
+  if (grupo) {
+    grupo.open = true;
+    const link = grupo.querySelector('.topic-link:not([hidden])');
+    if (link) link.focus({preventScroll: true});
+    grupo.scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+});
 document.getElementById('pulse-revisao')?.addEventListener('click', () => {
   document.getElementById('revisao-rapida')?.click();
   window.scrollTo({top: 0, behavior: 'smooth'});
@@ -2163,9 +2183,11 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '</details></aside>'
         '<main id="conteudo" tabindex="-1">'
         '<nav class="breadcrumb" aria-label="Localização no mapa">'
-        '<span>Mapa de revisão</span><span class="sep">/</span>'
-        '<span>Conhecimentos específicos</span><span class="sep">/</span>'
-        '<span class="atual" id="crumb-atual">CC-2.1</span></nav>'
+        '<button type="button" class="crumb-link" id="crumb-root">Mapa de revisão</button>'
+        '<span class="sep">/</span>'
+        '<button type="button" class="crumb-link" id="crumb-area">Conhecimentos específicos</button>'
+        '<span class="sep">/</span>'
+        '<span class="atual" id="crumb-atual" aria-current="page">CC-2.1</span></nav>'
         '<header class="topo"><div class="topo-inner">'
         f'<div><p class="eyebrow">{esc(concurso["edital"])} · {esc(concurso["banca"])}</p>'
         f'<h1>Mapa de revisão <span>— {esc(concurso["cargo"])}</span></h1>'
