@@ -1505,6 +1505,19 @@ body.tem-selecao .breadcrumb button.crumb-extra{display:inline-block}
 .bloco ul{font-size:.82rem}
 .bloco strong{color:var(--teal)}
 
+/* Lateral recolhível: mais espaço para leitura quando o usuário pede. */
+.nav-collapse{width:100%;margin:0 0 .55rem;padding:.4rem .6rem;border:1px solid var(--line);
+  border-radius:8px;background:var(--card);color:var(--muted);font-size:.7rem;
+  font-weight:700;cursor:pointer;text-align:left}
+.nav-collapse:hover{background:var(--teal-soft);color:var(--teal)}
+.nav-expand{flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);color:var(--teal);font-size:1rem;font-weight:800;cursor:pointer}
+.nav-expand:hover{background:var(--teal-soft)}
+body.nav-recolhida .layout{grid-template-columns:minmax(0,1fr);gap:0}
+body.nav-recolhida .nav{display:none}
+body.nav-recolhida .nav-expand{display:grid;place-items:center}
+@media(max-width:720px){.nav-collapse,.nav-expand{display:none!important}}
+
 /* Resumo do tópico na lateral */
 .topic-pulse{background:var(--card);border:1px solid var(--line);border-radius:12px;
   padding:.75rem .8rem .85rem;margin-bottom:.7rem;box-shadow:var(--shadow)}
@@ -1735,6 +1748,21 @@ function mostrarVisaoGeral() {
   }
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
+
+// A lateral pode sair de cena durante a leitura e voltar com um clique.
+function alternarLateral(recolher) {
+  document.body.classList.toggle('nav-recolhida', recolher);
+  const expandir = document.getElementById('nav-expand');
+  if (expandir) expandir.hidden = !recolher;
+  const recolherBtn = document.getElementById('nav-collapse');
+  if (recolherBtn) recolherBtn.setAttribute('aria-expanded', String(!recolher));
+  try { localStorage.setItem('mapa-lateral', recolher ? 'recolhida' : 'aberta'); } catch (e) {}
+}
+document.getElementById('nav-collapse')?.addEventListener('click', () => alternarLateral(true));
+document.getElementById('nav-expand')?.addEventListener('click', () => alternarLateral(false));
+try {
+  if (localStorage.getItem('mapa-lateral') === 'recolhida') alternarLateral(true);
+} catch (e) {}
 
 btnOverview?.addEventListener('click', mostrarVisaoGeral);
 // O breadcrumb navega: o primeiro nível volta à visão geral; o segundo abre
@@ -2204,6 +2232,8 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         f"<style>{CSS}</style>\n</head>\n<body>\n"
         '<a class="skip" href="#conteudo">Pular para o conteúdo</a>\n'
         '<header class="app-header">'
+        '<button class="nav-expand" id="nav-expand" type="button" hidden '
+        'aria-label="Mostrar barra lateral" title="Mostrar barra lateral">»</button>'
         '<div class="app-brand"><span class="brand-mark">TF</span><div>'
         '<div class="brand-name">Mapa de revisão</div>'
         '<div class="brand-sub">Assistente em Administração · 2026</div>'
@@ -2216,6 +2246,8 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '</header>'
         '<div class="mobile-bar"><button id="menu-toggle" type="button" aria-expanded="false">☰ Matérias e assuntos</button><span class="mobile-title">Revisão IFG</span></div>'
         '<div class="layout"><aside class="nav">'
+        '<button class="nav-collapse" id="nav-collapse" type="button" '
+        'aria-label="Recolher barra lateral" title="Recolher barra lateral">« Recolher</button>'
         '<section class="topic-pulse" id="topic-pulse" aria-label="Resumo do tópico aberto">'
         '<p class="nav-titulo">Este tópico</p>'
         '<div class="pulse-grid">'
