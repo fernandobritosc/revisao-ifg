@@ -1178,13 +1178,13 @@
               "id": "CE-7.4",
               "titulo": "Motivação",
               "status": "em-mapeamento",
-              "questoes": 2,
-              "erros": 1,
+              "questoes": 3,
+              "erros": 2,
               "revisado_em": null,
               "decore": {
                 "chave": "MASLOW + HERZBERG — TEORIAS DA MOTIVAÇÃO",
                 "truque": "Maslow: FISIOLÓGICAS → SEGURANÇA → SOCIAIS → ESTIMA → AUTORREALIZAÇÃO. Herzberg: higiênicos (contexto) evitam insatisfação; motivacionais (conteúdo) geram engajamento.",
-                "erro": "Não inverta a pirâmide de Maslow: segurança vem depois das fisiológicas e antes das sociais. Solidão = sociais; autoconfiança e prestígio = estima; realizar o próprio potencial = autorrealização. Em Herzberg, reduzir insatisfação não é gerar motivação."
+                "erro": "Não inverta a pirâmide de Maslow: segurança vem depois das fisiológicas e antes das sociais. Solidão = sociais; autoconfiança e prestígio = estima; realizar o próprio potencial = autorrealização. Em Herzberg, reduzir insatisfação não é gerar motivação — salário e benefícios são higiênicos, nunca motivacionais."
               },
               "explicacao": [
                 "Teoria Bifatorial de Herzberg: dois eixos independentes. Fatores higiênicos atuam no contexto do trabalho — salário, benefícios, condições físicas, climatização, segurança, políticas e relacionamento. Melhorá-los reduz a insatisfação, mas não cria motivação.",
@@ -1196,10 +1196,11 @@
               ],
               "incidencias": [
                 {
-                  "texto": "Teoria Bifatorial de Herzberg: higiênicos evitam insatisfação; motivacionais (autonomia, reconhecimento, responsabilidade) geram engajamento",
-                  "vezes": 1,
+                  "texto": "Teoria Bifatorial de Herzberg: higiênicos evitam insatisfação; motivacionais (autonomia, reconhecimento, responsabilidade) geram engajamento. Salário e benefícios são higiênicos: precários geram insatisfação, mas não motivam",
+                  "vezes": 2,
                   "questoes": [
-                    "#4003740"
+                    "#4003740",
+                    "#3539299"
                   ]
                 },
                 {
@@ -1214,13 +1215,17 @@
                 "Confundir reduzir insatisfação com gerar motivação: reforma, materiais e benefícios são higiênicos.",
                 "Controlar horários e demandas não motiva — aumenta conformidade, não engajamento.",
                 "Centralizar decisões retira responsabilidade, que é fator motivacional em Herzberg.",
-                "Inverter a ordem de Maslow: solidão é necessidade social (2), não estima; autoconfiança e prestígio são estima (3). Erro meu em #4013458."
+                "Inverter a ordem de Maslow: solidão é necessidade social (2), não estima; autoconfiança e prestígio são estima (3). Erro meu em #4013458.",
+                "Chamar salário ou benefícios de motivacionais: são higiênicos. Erro meu em #3539299 (marquei E; gabarito D).",
+                "Achar que higiênicos previnem insatisfação 'e motivam': quem previne é higiênico; motivacionais elevam satisfação quando presentes."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
               "fontes": [
                 "Teoria Bifatorial de Herzberg (citada na resolução da questão #4003740)",
-                "Teoria da Hierarquia das Necessidades de Maslow (citada na resolução da questão #4013458)"
+                "Teoria da Hierarquia das Necessidades de Maslow (citada na resolução da questão #4013458)",
+                "Chiavenato, Idalberto. Administração geral e pública. 2. ed. Rio de Janeiro: Elsevier, 2008. 4ª reimpressão — fatores higiênicos: salário, benefícios sociais, políticas, clima e regulamentos; ótimos evitam insatisfação, péssimos provocam insatisfação",
+                "RIBAS, Andréia; SALIM, Cassiano. Gestão de Pessoas para Concursos. 3. ed. São Paulo: Alumnus, 2015 — para Herzberg, salário não é fator motivacional, e sim higiênico"
               ]
             },
             {
