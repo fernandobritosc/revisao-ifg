@@ -501,32 +501,42 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     )
 
     # --- Memory grid (estudo ativo) ---
-    memoria_cards = []
-    if tem_decore or tem_explicacao:
-        # LIMPE card
-        limpe_texto = ""
-        if tem_decore and decore.get("truque"):
-            # Extract LIMPE components from truque
-            match = re.search(r"LIMPE\s*=\s*([^\·]+)", decore["truque"])
-            if match:
-                limpe_texto = match.group(1).strip()
-        mem_cards = []
-        # LIMPE
-        mem_cards.append('<article class="memory-card featured"><div class="memory-top"><span class="memory-ref">Art. 37, caput · princípios</span><span class="memory-index">01 / BASE</span></div><h3>LIMPE</h3><p>Os cinco princípios expressos que abrem o artigo.</p><div class="chips"><span>Legalidade</span><span>Impessoalidade</span><span>Moralidade</span><span>Publicidade</span><span>Eficiência</span></div></article>')
-        # SPIR (Art. 37, §4º)
-        spr_texto = ""
-        if tem_decore and decore.get("erro"):
-            match = re.search(r'SPIR', decore["erro"])
-            if match:
-                spr_texto = "Suspensão dos direitos políticos · Perda da função · Indisponibilidade dos bens · Ressarcimento ao erário"
-        mem_cards.append('<article class="memory-card"><div class="memory-top"><span class="memory-ref">Art. 37, §4º · improbidade</span><span class="memory-index">02 / SPIR</span></div><h3>Sanções em quatro verbos</h3><p><b>S</b>uspensão dos direitos políticos · <b>P</b>erda da função · <b>I</b>ndisponibilidade dos bens · <b>R</b>essarcimento ao erário.</p><p class="micro">Atenção: suspensão dos direitos políticos; não "perda".</p></article>')
-        # Art. 38 - mandato eletivo
-        mem_cards.append('<article class="memory-card"><div class="memory-top"><span class="memory-ref">Art. 38 · mandato eletivo</span><span class="memory-index">03 / SITUAÇÃO</span></div><h3>Vereador: olhe a compatibilidade</h3><p>Com horários compatíveis, mantém vantagens do cargo sem prejuízo do mandato. Sem compatibilidade, afasta-se e opta pela remuneração.</p><p class="micro">Prefeito e mandato federal/estadual/distrital têm regras próprias de afastamento.</p></article>')
-        # EC 138/2025 - XVI exceção
-        mem_cards.append('<article class="memory-card"><div class="memory-top"><span class="memory-ref">Art. 37, XVI, "b" · EC 138/2025</span><span class="memory-index">04 / EXCEÇÃO</span></div><h3>Professor + outro cargo</h3><p>Um cargo de professor pode ser acumulado com outro de <b>qualquer natureza</b>, desde que haja compatibilidade de horários e respeito ao teto.</p><p class="micro">É uma exceção à regra geral de inacumulabilidade.</p></article>')
-        # Quick rules
+    if str(node.get("id") or "") == "CC-2.1":
+        # Roteiro editorial aprovado nas capturas: quatro âncoras do Art. 37/38.
+        mem_cards = [
+            '<article class="memory-card featured"><div class="memory-top"><span class="memory-ref">Art. 37, caput · princípios</span><span class="memory-index">01 / BASE</span></div><h3>LIMPE</h3><p>Os cinco princípios expressos que abrem o artigo.</p><div class="chips"><span>Legalidade</span><span>Impessoalidade</span><span>Moralidade</span><span>Publicidade</span><span>Eficiência</span></div></article>',
+            '<article class="memory-card"><div class="memory-top"><span class="memory-ref">Art. 37, §4º · improbidade</span><span class="memory-index">02 / SPIR</span></div><h3>Sanções em quatro verbos</h3><p><b>S</b>uspensão dos direitos políticos · <b>P</b>erda da função · <b>I</b>ndisponibilidade dos bens · <b>R</b>essarcimento ao erário.</p><p class="micro">Atenção: suspensão dos direitos políticos; não "perda".</p></article>',
+            '<article class="memory-card"><div class="memory-top"><span class="memory-ref">Art. 38 · mandato eletivo</span><span class="memory-index">03 / SITUAÇÃO</span></div><h3>Vereador: olhe a compatibilidade</h3><p>Com horários compatíveis, mantém vantagens do cargo sem prejuízo do mandato. Sem compatibilidade, afasta-se e opta pela remuneração.</p><p class="micro">Prefeito e mandato federal/estadual/distrital têm regras próprias de afastamento.</p></article>',
+            '<article class="memory-card"><div class="memory-top"><span class="memory-ref">Art. 37, XVI, "b" · EC 138/2025</span><span class="memory-index">04 / EXCEÇÃO</span></div><h3>Professor + outro cargo</h3><p>Um cargo de professor pode ser acumulado com outro de <b>qualquer natureza</b>, desde que haja compatibilidade de horários e respeito ao teto.</p><p class="micro">É uma exceção à regra geral de inacumulabilidade.</p></article>',
+        ]
         quick_rules_html = '<div class="quick-rules"><strong>Outras âncoras</strong><p><b>XIX</b> lei específica: cria autarquia, autoriza as demais entidades · <b>I</b> brasileiros e estrangeiros, na forma da lei · <b>XII</b> teto do Legislativo/Judiciário não supera o Executivo · <b>XIII–XIV</b> sem equiparação e sem acumular acréscimos · <b>§13–§14</b> readaptação / ruptura do vínculo · <b>§1º</b> sem promoção pessoal.</p></div>'
         memoria_html = '<div class="study-board"><div class="study-board-head"><strong>Art. 37 e 38 — mapa mental curto</strong><span>4 âncoras de revisão</span></div><div class="memory-grid">' + "".join(mem_cards) + '</div>' + quick_rules_html + '</div>'
+    elif tem_decore:
+        # Demais assuntos: as âncoras vêm do próprio bloco decore do mapa.json.
+        chave = str(decore.get("chave") or "")
+        truque = str(decore.get("truque") or "")
+        erro = str(decore.get("erro") or "")
+        mem_cards = []
+        if chave:
+            mem_cards.append(
+                '<article class="memory-card featured"><div class="memory-top"><span class="memory-ref">Conceito-chave</span><span class="memory-index">01 / CHAVE</span></div>'
+                f'<h3>{esc(chave)}</h3><p>{esc(truque[:180])}</p></article>'
+            )
+        if truque:
+            mem_cards.append(
+                '<article class="memory-card"><div class="memory-top"><span class="memory-ref">Regra para decorar</span><span class="memory-index">02 / TRUQUE</span></div>'
+                f'<h3>O que lembrar</h3><p>{esc(truque[:240])}</p></article>'
+            )
+        if erro:
+            mem_cards.append(
+                '<article class="memory-card"><div class="memory-top"><span class="memory-ref">Erro clássico</span><span class="memory-index">03 / PEGADINHA</span></div>'
+                f'<h3>Onde a banca engana</h3><p>{esc(erro[:240])}</p></article>'
+            )
+        memoria_html = (
+            '<div class="study-board"><div class="study-board-head"><strong>Mapa mental — âncoras do assunto</strong>'
+            f'<span>{len(mem_cards)} âncoras de revisão</span></div><div class="memory-grid">'
+            + "".join(mem_cards) + '</div></div>'
+        )
     else:
         memoria_html = ''
 
@@ -583,27 +593,36 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     # --- Recall quiz ---
     recall_html = ""
     if tem_decore:
-        # Use decore's erro for recall question
+        # A pergunta nasce do próprio bloco decore, qualquer que seja o assunto.
         pergunta = ""
         resposta = ""
         if decore.get("erro"):
-            err_match = re.search(r"\[(.+?)\]", decore["erro"])
-            if err_match:
-                pergunta = "Quais são as armadilhas mencionadas?"
-                resposta = decore["erro"]
-        if not pergunta and decore.get("truque"):
-            # Fallback: extract LIMPE from truque
-            match = re.search(r"LIMPE\s*=\s*([^\·]+)", decore["truque"])
-            if match:
-                pergunta = "Quais são os cinco princípios expressos do art. 37, caput?"
-                resposta = match.group(1).strip() + " — LIMPE"
-        if pergunta:
-            recall_html = f'<div class="recall" id="recall"><div><div class="recall-label">Teste de lembrança · sem olhar</div><div class="recall-question">{pergunta}</div><div class="recall-answer">{resposta}</div></div><button class="reveal" type="button" aria-expanded="false">Revelar resposta</button></div>'
+            pergunta = "Quais são as armadilhas deste assunto?"
+            resposta = decore["erro"]
+        elif decore.get("truque"):
+            pergunta = "O que você precisa lembrar deste assunto?"
+            resposta = decore["truque"]
+        elif decore.get("chave"):
+            pergunta = "Qual é o conceito-chave?"
+            resposta = decore["chave"]
+        if pergunta.strip():
+            recall_html = (
+                f'<div class="recall" id="recall-{prefixo}"><div>'
+                '<div class="recall-label">Teste de lembrança · sem olhar</div>'
+                f'<div class="recall-question">{esc(pergunta)}</div>'
+                f'<div class="recall-answer">{esc(resposta)}</div></div>'
+                '<button class="reveal" type="button" aria-expanded="false">Revelar resposta</button></div>'
+            )
     elif tem_explicacao:
-        pergunta = "Qual o princípio expresso do art. 37, caput?"
-        resposta = "LIMPE — Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência"
-        if pergunta:
-            recall_html = f'<div class="recall" id="recall"><div><div class="recall-label">Teste de lembrança · sem olhar</div><div class="recall-question">{pergunta}</div><div class="recall-answer">{resposta}</div></div><button class="reveal" type="button" aria-expanded="false">Revelar resposta</button></div>'
+        primeiro = next((p for p in (node.get("explicacao") or []) if str(p).strip()), "")
+        if primeiro:
+            recall_html = (
+                f'<div class="recall" id="recall-{prefixo}"><div>'
+                '<div class="recall-label">Teste de lembrança · sem olhar</div>'
+                '<div class="recall-question">Qual é a ideia central deste assunto?</div>'
+                f'<div class="recall-answer">{esc(primeiro)}</div></div>'
+                '<button class="reveal" type="button" aria-expanded="false">Revelar resposta</button></div>'
+            )
 
     # --- Lesson outline ---
     explicacao = [p for p in (node.get("explicacao") or []) if str(p).strip()]
