@@ -1176,7 +1176,41 @@
             },
             {
               "id": "CE-7.4",
-              "titulo": "Motivação"
+              "titulo": "Motivação",
+              "status": "em-mapeamento",
+              "questoes": 1,
+              "erros": 0,
+              "revisado_em": null,
+              "decore": {
+                "chave": "HERZBERG — HIGIÊNICOS × MOTIVACIONAIS",
+                "truque": "Higiênicos (contexto): salário, benefícios, estrutura física, climatização, segurança, políticas e controle — só evitam insatisfação. Motivacionais (conteúdo): autonomia, reconhecimento, responsabilidade, enriquecimento e crescimento — geram engajamento.",
+                "erro": "Não confunda reduzir insatisfação com gerar motivação. Reforma, materiais e vales são higiênicos. Controlar horários e centralizar decisões retiram autonomia — o oposto de Herzberg."
+              },
+              "explicacao": [
+                "Teoria Bifatorial de Herzberg: dois eixos independentes. Fatores higiênicos atuam no contexto do trabalho — salário, benefícios, condições físicas, climatização, segurança, políticas e relacionamento. Melhorá-los reduz a insatisfação, mas não cria motivação.",
+                "Fatores motivacionais atuam no conteúdo do cargo: autonomia, reconhecimento, responsabilidade, enriquecimento e crescimento. São eles que geram engajamento, iniciativa e proatividade — exatamente o que faltou depois da reforma do ginásio na questão #4003740.",
+                "Na prova: se o enunciado fala em estrutura física, materiais, vales, transporte ou horários, é higiênico. Se fala em autonomia pedagógica, reconhecimento por metas, participação nas decisões ou enriquecimento do cargo, é motivacional.",
+                "Atenção à armadilha: centralizar decisões na direção e reforçar o controle parecem melhorias, mas retiram responsabilidade do professor — o contrário dos fatores motivacionais."
+              ],
+              "incidencias": [
+                {
+                  "texto": "Teoria Bifatorial de Herzberg: higiênicos evitam insatisfação; motivacionais (autonomia, reconhecimento, responsabilidade) geram engajamento",
+                  "vezes": 1,
+                  "questoes": [
+                    "#4003740"
+                  ]
+                }
+              ],
+              "pegadinhas": [
+                "Confundir reduzir insatisfação com gerar motivação: reforma, materiais e benefícios são higiênicos.",
+                "Controlar horários e demandas não motiva — aumenta conformidade, não engajamento.",
+                "Centralizar decisões retira responsabilidade, que é fator motivacional em Herzberg."
+              ],
+              "questoes_lista": [],
+              "fora_do_resumo": [],
+              "fontes": [
+                "Teoria Bifatorial de Herzberg (citada na resolução da questão #4003740)"
+              ]
             },
             {
               "id": "CE-7.5",
