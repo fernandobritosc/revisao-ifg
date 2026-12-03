@@ -1178,19 +1178,21 @@
               "id": "CE-7.4",
               "titulo": "Motivação",
               "status": "em-mapeamento",
-              "questoes": 1,
-              "erros": 0,
+              "questoes": 2,
+              "erros": 1,
               "revisado_em": null,
               "decore": {
-                "chave": "HERZBERG — HIGIÊNICOS × MOTIVACIONAIS",
-                "truque": "Higiênicos (contexto): salário, benefícios, estrutura física, climatização, segurança, políticas e controle — só evitam insatisfação. Motivacionais (conteúdo): autonomia, reconhecimento, responsabilidade, enriquecimento e crescimento — geram engajamento.",
-                "erro": "Não confunda reduzir insatisfação com gerar motivação. Reforma, materiais e vales são higiênicos. Controlar horários e centralizar decisões retiram autonomia — o oposto de Herzberg."
+                "chave": "MASLOW + HERZBERG — TEORIAS DA MOTIVAÇÃO",
+                "truque": "Maslow: FISIOLÓGICAS → SEGURANÇA → SOCIAIS → ESTIMA → AUTORREALIZAÇÃO. Herzberg: higiênicos (contexto) evitam insatisfação; motivacionais (conteúdo) geram engajamento.",
+                "erro": "Não inverta a pirâmide de Maslow: segurança vem depois das fisiológicas e antes das sociais. Solidão = sociais; autoconfiança e prestígio = estima; realizar o próprio potencial = autorrealização. Em Herzberg, reduzir insatisfação não é gerar motivação."
               },
               "explicacao": [
                 "Teoria Bifatorial de Herzberg: dois eixos independentes. Fatores higiênicos atuam no contexto do trabalho — salário, benefícios, condições físicas, climatização, segurança, políticas e relacionamento. Melhorá-los reduz a insatisfação, mas não cria motivação.",
                 "Fatores motivacionais atuam no conteúdo do cargo: autonomia, reconhecimento, responsabilidade, enriquecimento e crescimento. São eles que geram engajamento, iniciativa e proatividade — exatamente o que faltou depois da reforma do ginásio na questão #4003740.",
                 "Na prova: se o enunciado fala em estrutura física, materiais, vales, transporte ou horários, é higiênico. Se fala em autonomia pedagógica, reconhecimento por metas, participação nas decisões ou enriquecimento do cargo, é motivacional.",
-                "Atenção à armadilha: centralizar decisões na direção e reforçar o controle parecem melhorias, mas retiram responsabilidade do professor — o contrário dos fatores motivacionais."
+                "Atenção à armadilha: centralizar decisões na direção e reforçar o controle parecem melhorias, mas retiram responsabilidade do professor — o contrário dos fatores motivacionais.",
+                "Maslow — hierarquia das necessidades: fisiológicas (base) → segurança (proteção e estabilidade; surgem quando as fisiológicas estão satisfeitas) → sociais (afiliação e pertencimento; a frustração gera solidão) → estima (autoconfiança, prestígio e reconhecimento) → autorrealização (realizar o próprio potencial e crescer continuamente). Na questão #4013458, a sequência correta foi 2–3–4–1.",
+                "Dica de prova: 'solidão' e 'adaptação social' apontam para sociais; 'autoconfiança, valor, prestígio' para estima; 'próprio potencial' para autorrealização; 'após as fisiológicas' para segurança. Errei #4013458 marcando A (3–2–4–1), mas o correto é E (2–3–4–1)."
               ],
               "incidencias": [
                 {
@@ -1199,17 +1201,26 @@
                   "questoes": [
                     "#4003740"
                   ]
+                },
+                {
+                  "texto": "Maslow: hierarquia fisiológicas → segurança → sociais → estima → autorrealização; solidão = sociais, prestígio = estima, potencial = autorrealização",
+                  "vezes": 1,
+                  "questoes": [
+                    "#4013458"
+                  ]
                 }
               ],
               "pegadinhas": [
                 "Confundir reduzir insatisfação com gerar motivação: reforma, materiais e benefícios são higiênicos.",
                 "Controlar horários e demandas não motiva — aumenta conformidade, não engajamento.",
-                "Centralizar decisões retira responsabilidade, que é fator motivacional em Herzberg."
+                "Centralizar decisões retira responsabilidade, que é fator motivacional em Herzberg.",
+                "Inverter a ordem de Maslow: solidão é necessidade social (2), não estima; autoconfiança e prestígio são estima (3). Erro meu em #4013458."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
               "fontes": [
-                "Teoria Bifatorial de Herzberg (citada na resolução da questão #4003740)"
+                "Teoria Bifatorial de Herzberg (citada na resolução da questão #4003740)",
+                "Teoria da Hierarquia das Necessidades de Maslow (citada na resolução da questão #4013458)"
               ]
             },
             {
