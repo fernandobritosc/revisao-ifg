@@ -1178,20 +1178,20 @@
               "id": "CE-7.4",
               "titulo": "Motivação",
               "status": "em-mapeamento",
-              "questoes": 7,
-              "erros": 4,
+              "questoes": 8,
+              "erros": 5,
               "revisado_em": null,
               "decore": {
-                "chave": "MOTIVAÇÃO: MASLOW · HERZBERG · McGREGOR · McCLELLAND",
-                "truque": "Maslow: FISIO→SEG→SOCIAL→ESTIMA→AUTORREALIZAÇÃO. Herzberg: higiênico = contexto; motivacional = cargo. McGregor: X=controle, Y=autonomia. McClelland: REALIZAÇÃO/PODER/AFILIAÇÃO.",
-                "erro": "Trocar o nível de Maslow: estabilidade no emprego = segurança, não fisiológicas; reconhecimento/prestígio = estima, não segurança (errei #4077134 marcando A; gabarito C)."
+                "chave": "MOTIVAÇÃO: ROBBINS · MASLOW · HERZBERG · McGREGOR · McCLELLAND",
+                "truque": "Robbins: INTENSIDADE/DIREÇÃO/PERSISTÊNCIA. Maslow: F→S→Soc→E→A. Herzberg: higiênico/motivacional. McGregor: X=controle,Y=autonomia. McClelland: REALIZAÇÃO/PODER/AFILIAÇÃO.",
+                "erro": "Trocar os 3 componentes da motivação por técnicas (participação, desafio, autonomia): são INTENSIDADE, DIREÇÃO e PERSISTÊNCIA (errei #2853353 marcando D; gabarito C)."
               },
               "explicacao": [
+                "Robbins (2005): motivação = INTENSIDADE, DIREÇÃO e PERSISTÊNCIA do esforço rumo à meta. Intensidade = quanto empenho; direção = para onde o esforço vai; persistência = quanto tempo ele dura. Participação, desafio e autonomia são técnicas motivacionais, não os componentes — errei #2853353 marcando D; gabarito C.",
                 "McGregor — Teoria X: pessoas evitam trabalho e responsabilidade; precisam de controle externo, ameaça de punição e supervisão rígida. Teoria Y: trabalho é natural; há autodireção, autocontrole, criatividade e aceitação de responsabilidade. Na prova, Y = autonomia, participação nas decisões, confiança e desenvolvimento — não premiação financeira de curto prazo (errei #3626127 marcando B; gabarito C).",
                 "Herzberg: higiênicos atuam no contexto (salário, benefícios, condições físicas, segurança, políticas, relacionamento) e só reduzem insatisfação; motivacionais atuam no conteúdo do cargo (autonomia, reconhecimento, responsabilidade, crescimento) e geram engajamento — foi o que faltou em #4003740.",
                 "Na prova: estrutura física, materiais, vales, transporte ou horários = higiênico; autonomia pedagógica, reconhecimento por metas, participação nas decisões ou enriquecimento do cargo = motivacional. Centralizar decisões na direção e reforçar o controle parecem melhorias, mas retiram responsabilidade — o contrário dos fatores motivacionais.",
                 "Maslow — hierarquia das necessidades: fisiológicas (base) → segurança (proteção e estabilidade; surgem quando as fisiológicas estão satisfeitas) → sociais (afiliação e pertencimento; a frustração gera solidão) → estima (autoconfiança, prestígio e reconhecimento) → autorrealização (realizar o próprio potencial e crescer continuamente). Na questão #4013458, a sequência correta foi 2–3–4–1; o meio da pirâmide é sociais (#3539308). Estabilidade no emprego = segurança; reconhecimento/prestígio = estima (errei #4077134 marcando A; gabarito C).",
-                "Dica de prova: 'solidão' e 'adaptação social' apontam para sociais; 'autoconfiança, valor, prestígio' para estima; 'próprio potencial' para autorrealização; 'após as fisiológicas' para segurança. Errei #4013458 marcando A (3–2–4–1), mas o correto é E (2–3–4–1).",
                 "McClelland — Teoria das Necessidades Adquiridas: REALIZAÇÃO = objetivos difíceis, superar os outros e ser reconhecido; PODER = influenciar/controlar pessoas e ter autoridade; AFILIAÇÃO = relações próximas, amizade e evitar conflito. Na prova: casos complexos + reconhecimento = realização (gabarito A em #3035449); comando/influência = poder; aceitação dos pares = afiliação."
               ],
               "incidencias": [
@@ -1225,16 +1225,23 @@
                   "questoes": [
                     "#3035449"
                   ]
+                },
+                {
+                  "texto": "Robbins: motivação = intensidade, direção e persistência do esforço para alcançar a meta",
+                  "vezes": 1,
+                  "questoes": [
+                    "#2853353"
+                  ]
                 }
               ],
               "pegadinhas": [
-                "Confundir reduzir insatisfação com gerar motivação: higiênicos (reforma, materiais, benefícios) só evitam insatisfação; motivacionais elevam satisfação quando presentes.",
+                "Confundir higiênicos com motivacionais: salário, benefícios e reforma só evitam insatisfação; motivacionais elevam satisfação. Erro meu em #3539299.",
                 "Controlar horários e demandas não motiva — aumenta conformidade, não engajamento.",
                 "Centralizar decisões retira responsabilidade, que é fator motivacional em Herzberg.",
                 "Inverter Maslow: estabilidade no emprego = segurança, não fisiológicas (erro meu #4077134); reconhecimento/prestígio = estima; solidão/pertencer = sociais (meio). Errei também #4013458.",
-                "Chamar salário ou benefícios de motivacionais: são higiênicos. Erro meu em #3539299 (marquei E; gabarito D).",
                 "Chamar premiação financeira por metas individuais de Teoria Y (erro meu em #3626127: marquei B; gabarito C) — Y é autonomia, participação e desenvolvimento.",
-                "Confundir realização com poder (comando/influência) ou afiliação (aprovação dos pares): realização é desafio difícil + reconhecimento."
+                "Confundir realização com poder (comando/influência) ou afiliação (aprovação dos pares): realização é desafio difícil + reconhecimento.",
+                "Trocar os componentes da motivação por técnicas (participação, desafio, autonomia) ou por controle/supervisão: são intensidade, direção e persistência (erro meu #2853353)."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
@@ -1243,6 +1250,7 @@
                 "Teoria da Hierarquia das Necessidades de Maslow (citada nas resoluções das questões #4013458, #3539308 e #4077134)",
                 "Robbins & Sobral (2010) — hierarquia de necessidades de Maslow (citada na resolução da questão #3539308)",
                 "Teoria X e Y de McGregor (citada na resolução da questão #3626127)",
+                "Robbins (2005) — intensidade, direção e persistência dos esforços (citada na resolução da questão #2853353)",
                 "MAÇÃES, Manuel Alberto Ramos. Manual de Gestão Moderna: teoria e prática. 2. ed., Actual Editora, 2018, cap. 10 — necessidades de realização, poder e afiliação (citada na resolução da questão #3035449)",
                 "Chiavenato, Idalberto. Administração geral e pública. 2. ed. Rio de Janeiro: Elsevier, 2008. 4ª reimpressão — fatores higiênicos: salário, benefícios sociais, políticas, clima e regulamentos; ótimos evitam insatisfação, péssimos provocam insatisfação",
                 "RIBAS, Andréia; SALIM, Cassiano. Gestão de Pessoas para Concursos. 3. ed. São Paulo: Alumnus, 2015 — para Herzberg, salário não é fator motivacional, e sim higiênico"
