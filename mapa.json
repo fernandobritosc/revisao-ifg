@@ -1182,9 +1182,9 @@
               "erros": 3,
               "revisado_em": null,
               "decore": {
-                "chave": "MASLOW + HERZBERG + McGREGOR — TEORIAS DA MOTIVAÇÃO",
-                "truque": "Maslow: FISIOLÓGICAS → SEGURANÇA → SOCIAIS → ESTIMA → AUTORREALIZAÇÃO. Herzberg: higiênicos evitam insatisfação; motivacionais geram engajamento. McGregor: X = controle/punição; Y = autonomia/participação.",
-                "erro": "Em McGregor, premiação financeira por metas individuais ou obediência NÃO é Teoria Y (errei #3626127 marcando B; gabarito C) — Y é autonomia, participação e desenvolvimento. Não inverta Maslow: segurança vem antes de sociais, solidão = sociais, prestígio = estima. Em Herzberg, reduzir insatisfação não é gerar motivação."
+                "chave": "MOTIVAÇÃO: MASLOW · HERZBERG · McGREGOR",
+                "truque": "Maslow: FISIOLÓGICAS → SEGURANÇA → SOCIAIS → ESTIMA → AUTORREALIZAÇÃO. Herzberg: higiênicos evitam insatisfação; motivacionais engajam. McGregor: X = controle; Y = autonomia.",
+                "erro": "Achar que premiação financeira por metas individuais é Teoria Y (marquei B; gabarito C) — Y é autonomia, participação e desenvolvimento, não obediência."
               },
               "explicacao": [
                 "McGregor — Teoria X: pessoas evitam trabalho e responsabilidade; precisam de controle externo, ameaça de punição e supervisão rígida. Teoria Y: trabalho é natural; há autodireção, autocontrole, criatividade e aceitação de responsabilidade. Na prova, Y = autonomia, participação nas decisões, confiança e desenvolvimento — não premiação financeira de curto prazo (errei #3626127 marcando B; gabarito C).",
