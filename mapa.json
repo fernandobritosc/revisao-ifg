@@ -1178,39 +1178,41 @@
               "id": "CE-7.4",
               "titulo": "Motivação",
               "status": "em-mapeamento",
-              "questoes": 9,
-              "erros": 5,
+              "questoes": 10,
+              "erros": 6,
               "revisado_em": null,
               "decore": {
                 "chave": "Motivação = INTENSIDADE · DIREÇÃO · PERSISTÊNCIA do esforço",
                 "truque": "R-M-H-G-C = Robbins (3 componentes) · Maslow (5 níveis) · Herzberg (2 fatores) · McGregor (X/Y) · McClelland (3 necessidades)",
-                "erro": "Trocar os 3 componentes da motivação por técnicas (participação, desafio, autonomia): são INTENSIDADE, DIREÇÃO e PERSISTÊNCIA (errei #2853353 marcando D; gabarito C)."
+                "erro": "Achar que satisfação vem dos higiênicos (salário, benefícios, supervisão): quem satisfaz são os motivacionais, intrínsecos ao cargo (errei #3145583 marcando C; gabarito B)."
               },
               "explicacao": [
                 "Robbins (2005): motivação = INTENSIDADE, DIREÇÃO e PERSISTÊNCIA do esforço rumo à meta. Intensidade = quanto empenho; direção = para onde o esforço vai; persistência = quanto tempo ele dura. Participação, desafio e autonomia são técnicas motivacionais, não os componentes — errei #2853353 marcando D; gabarito C.",
                 "McGregor — Teoria X: pessoas evitam trabalho e responsabilidade; precisam de controle externo, ameaça de punição e supervisão rígida. Teoria Y: trabalho é natural; há autodireção, autocontrole, criatividade e aceitação de responsabilidade. Na prova, Y = autonomia, participação nas decisões, confiança e desenvolvimento — não premiação financeira de curto prazo (errei #3626127 marcando B; gabarito C).",
-                "Herzberg: higiênicos atuam no contexto (salário, benefícios, condições físicas, segurança, políticas, relacionamento) e só reduzem insatisfação; motivacionais atuam no conteúdo do cargo (autonomia, reconhecimento, responsabilidade, crescimento) e geram engajamento — foi o que faltou em #4003740. Higiênicos = insatisfacientes; motivacionais = satisfacientes.",
+                "Herzberg: higiênicos atuam no contexto (salário, benefícios, condições físicas, segurança, políticas, relacionamento) e só reduzem insatisfação; motivacionais atuam no conteúdo do cargo (autonomia, reconhecimento, responsabilidade, crescimento) e geram engajamento — foi o que faltou em #4003740. Higiênicos = insatisfacientes; motivacionais = satisfacientes, intrínsecos e sob controle do indivíduo.",
                 "Na prova: estrutura física, materiais, vales, transporte ou horários = higiênico; autonomia pedagógica, reconhecimento por metas, participação nas decisões ou enriquecimento do cargo = motivacional. Centralizar decisões na direção e reforçar o controle parecem melhorias, mas retiram responsabilidade — o contrário dos fatores motivacionais.",
                 "Maslow — hierarquia das necessidades: fisiológicas (base) → segurança (proteção e estabilidade; surgem quando as fisiológicas estão satisfeitas) → sociais (afiliação e pertencimento; a frustração gera solidão) → estima (autoconfiança, prestígio e reconhecimento) → autorrealização (realizar o próprio potencial e crescer continuamente). Na questão #4013458, a sequência correta foi 2–3–4–1; o meio da pirâmide é sociais (#3539308). Estabilidade no emprego = segurança; reconhecimento/prestígio = estima (errei #4077134 marcando A; gabarito C).",
                 "McClelland — Teoria das Necessidades Adquiridas: REALIZAÇÃO = objetivos difíceis, superar os outros e ser reconhecido; PODER = influenciar/controlar pessoas e ter autoridade; AFILIAÇÃO = relações próximas, amizade e evitar conflito. Na prova: casos complexos + reconhecimento = realização (gabarito A em #3035449); comando/influência = poder; aceitação dos pares = afiliação."
               ],
               "incidencias": [
                 {
-                  "texto": "Teoria Bifatorial de Herzberg: higiênicos evitam insatisfação (= insatisfacientes); motivacionais (autonomia, reconhecimento, responsabilidade) geram engajamento (= satisfacientes). Salário e benefícios são higiênicos: precários geram insatisfação, mas não motivam",
-                  "vezes": 3,
+                  "texto": "Teoria Bifatorial de Herzberg: higiênicos evitam insatisfação (= insatisfacientes); motivacionais (autonomia, reconhecimento, responsabilidade) geram engajamento (= satisfacientes), são intrínsecos e estão sob controle do indivíduo. Salário e benefícios são higiênicos: precários geram insatisfação, mas não motivam",
+                  "vezes": 4,
                   "questoes": [
                     "#4003740",
                     "#3539299",
-                    "#2984579"
+                    "#2984579",
+                    "#3145583"
                   ]
                 },
                 {
-                  "texto": "Maslow: hierarquia fisiológicas → segurança → sociais → estima → autorrealização; meio = sociais; estabilidade no emprego = segurança, reconhecimento/prestígio = estima; solidão = sociais, potencial = autorrealização",
-                  "vezes": 3,
+                  "texto": "Maslow: hierarquia fisiológicas → segurança → sociais → estima → autorrealização; meio = sociais; estabilidade no emprego = segurança; estima = reconhecimento, autoconfiança, prestígio, poder e utilidade; solidão = sociais, potencial = autorrealização",
+                  "vezes": 4,
                   "questoes": [
                     "#4013458",
                     "#3539308",
-                    "#4077134"
+                    "#4077134",
+                    "#3145583"
                   ]
                 },
                 {
@@ -1242,7 +1244,8 @@
                 "Inverter Maslow: estabilidade no emprego = segurança, não fisiológicas (erro meu #4077134); reconhecimento/prestígio = estima; solidão/pertencer = sociais (meio). Errei também #4013458.",
                 "Chamar premiação financeira por metas individuais de Teoria Y (erro meu em #3626127: marquei B; gabarito C) — Y é autonomia, participação e desenvolvimento.",
                 "Confundir realização com poder (comando/influência) ou afiliação (aprovação dos pares): realização é desafio difícil + reconhecimento.",
-                "Trocar os componentes da motivação por técnicas (participação, desafio, autonomia) ou por controle/supervisão: são intensidade, direção e persistência (erro meu #2853353)."
+                "Trocar os componentes da motivação por técnicas (participação, desafio, autonomia) ou por controle/supervisão: são intensidade, direção e persistência (erro meu #2853353).",
+                  "Dizer que satisfação depende dos higiênicos: Herzberg = motivacionais elevam satisfação, higiênicos só evitam insatisfação (erro #3145583)."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
