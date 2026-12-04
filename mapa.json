@@ -1178,20 +1178,20 @@
               "id": "CE-7.4",
               "titulo": "Motivação",
               "status": "em-mapeamento",
-              "questoes": 4,
-              "erros": 2,
+              "questoes": 5,
+              "erros": 3,
               "revisado_em": null,
               "decore": {
-                "chave": "MASLOW + HERZBERG — TEORIAS DA MOTIVAÇÃO",
-                "truque": "Maslow: FISIOLÓGICAS → SEGURANÇA → SOCIAIS → ESTIMA → AUTORREALIZAÇÃO. Herzberg: higiênicos (contexto) evitam insatisfação; motivacionais (conteúdo) geram engajamento.",
-                "erro": "Não inverta a pirâmide de Maslow: segurança vem depois das fisiológicas e antes das sociais. Solidão = sociais; autoconfiança e prestígio = estima; realizar o próprio potencial = autorrealização. Em Herzberg, reduzir insatisfação não é gerar motivação — salário e benefícios são higiênicos, nunca motivacionais."
+                "chave": "MASLOW + HERZBERG + McGREGOR — TEORIAS DA MOTIVAÇÃO",
+                "truque": "Maslow: FISIOLÓGICAS → SEGURANÇA → SOCIAIS → ESTIMA → AUTORREALIZAÇÃO. Herzberg: higiênicos evitam insatisfação; motivacionais geram engajamento. McGregor: X = controle/punição; Y = autonomia/participação.",
+                "erro": "Em McGregor, premiação financeira por metas individuais ou obediência NÃO é Teoria Y (errei #3626127 marcando B; gabarito C) — Y é autonomia, participação e desenvolvimento. Não inverta Maslow: segurança vem antes de sociais, solidão = sociais, prestígio = estima. Em Herzberg, reduzir insatisfação não é gerar motivação."
               },
               "explicacao": [
+                "McGregor — Teoria X: pessoas evitam trabalho e responsabilidade; precisam de controle externo, ameaça de punição e supervisão rígida. Teoria Y: trabalho é natural; há autodireção, autocontrole, criatividade e aceitação de responsabilidade. Na prova, Y = autonomia, participação nas decisões, confiança e desenvolvimento — não premiação financeira de curto prazo (errei #3626127 marcando B; gabarito C).",
                 "Teoria Bifatorial de Herzberg: dois eixos independentes. Fatores higiênicos atuam no contexto do trabalho — salário, benefícios, condições físicas, climatização, segurança, políticas e relacionamento. Melhorá-los reduz a insatisfação, mas não cria motivação.",
                 "Fatores motivacionais atuam no conteúdo do cargo: autonomia, reconhecimento, responsabilidade, enriquecimento e crescimento. São eles que geram engajamento, iniciativa e proatividade — exatamente o que faltou depois da reforma do ginásio na questão #4003740.",
-                "Na prova: se o enunciado fala em estrutura física, materiais, vales, transporte ou horários, é higiênico. Se fala em autonomia pedagógica, reconhecimento por metas, participação nas decisões ou enriquecimento do cargo, é motivacional.",
-                "Atenção à armadilha: centralizar decisões na direção e reforçar o controle parecem melhorias, mas retiram responsabilidade do professor — o contrário dos fatores motivacionais.",
-                "Maslow — hierarquia das necessidades: fisiológicas (base) → segurança (proteção e estabilidade; surgem quando as fisiológicas estão satisfeitas) → sociais (afiliação e pertencimento; a frustração gera solidão) → estima (autoconfiança, prestígio e reconhecimento) → autorrealização (realizar o próprio potencial e crescer continuamente). Na questão #4013458, a sequência correta foi 2–3–4–1.",
+                "Na prova: estrutura física, materiais, vales, transporte ou horários = higiênico; autonomia pedagógica, reconhecimento por metas, participação nas decisões ou enriquecimento do cargo = motivacional. Centralizar decisões na direção e reforçar o controle parecem melhorias, mas retiram responsabilidade — o contrário dos fatores motivacionais.",
+                "Maslow — hierarquia das necessidades: fisiológicas (base) → segurança (proteção e estabilidade; surgem quando as fisiológicas estão satisfeitas) → sociais (afiliação e pertencimento; a frustração gera solidão) → estima (autoconfiança, prestígio e reconhecimento) → autorrealização (realizar o próprio potencial e crescer continuamente). Na questão #4013458, a sequência correta foi 2–3–4–1; o meio da pirâmide é sociais (#3539308).",
                 "Dica de prova: 'solidão' e 'adaptação social' apontam para sociais; 'autoconfiança, valor, prestígio' para estima; 'próprio potencial' para autorrealização; 'após as fisiológicas' para segurança. Errei #4013458 marcando A (3–2–4–1), mas o correto é E (2–3–4–1)."
               ],
               "incidencias": [
@@ -1210,16 +1210,23 @@
                     "#4013458",
                     "#3539308"
                   ]
+                },
+                {
+                  "texto": "McGregor: Teoria Y = autonomia, participação nas decisões, confiança e desenvolvimento; Teoria X = controle rígido, punição e obediência",
+                  "vezes": 1,
+                  "questoes": [
+                    "#3626127"
+                  ]
                 }
               ],
               "pegadinhas": [
-                "Confundir reduzir insatisfação com gerar motivação: reforma, materiais e benefícios são higiênicos.",
+                "Confundir reduzir insatisfação com gerar motivação: higiênicos (reforma, materiais, benefícios) só evitam insatisfação; motivacionais elevam satisfação quando presentes.",
                 "Controlar horários e demandas não motiva — aumenta conformidade, não engajamento.",
                 "Centralizar decisões retira responsabilidade, que é fator motivacional em Herzberg.",
                 "Inverter a ordem de Maslow: solidão é necessidade social (2), não estima; autoconfiança e prestígio são estima (3). Erro meu em #4013458.",
                 "Chamar salário ou benefícios de motivacionais: são higiênicos. Erro meu em #3539299 (marquei E; gabarito D).",
-                "Achar que higiênicos previnem insatisfação 'e motivam': quem previne é higiênico; motivacionais elevam satisfação quando presentes.",
-                "Colocar estima ou segurança no meio da pirâmide: o 3º nível é sociais (afeição, amizade, pertencer)."
+                "Colocar estima ou segurança no meio da pirâmide: o 3º nível é sociais (afeição, amizade, pertencer).",
+                "Chamar premiação financeira por metas individuais de Teoria Y (erro meu em #3626127: marquei B; gabarito C) — Y é autonomia, participação e desenvolvimento."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
@@ -1227,6 +1234,7 @@
                 "Teoria Bifatorial de Herzberg (citada na resolução da questão #4003740)",
                 "Teoria da Hierarquia das Necessidades de Maslow (citada nas resoluções das questões #4013458 e #3539308)",
                 "Robbins & Sobral (2010) — hierarquia de necessidades de Maslow (citada na resolução da questão #3539308)",
+                "Teoria X e Y de McGregor (citada na resolução da questão #3626127)",
                 "Chiavenato, Idalberto. Administração geral e pública. 2. ed. Rio de Janeiro: Elsevier, 2008. 4ª reimpressão — fatores higiênicos: salário, benefícios sociais, políticas, clima e regulamentos; ótimos evitam insatisfação, péssimos provocam insatisfação",
                 "RIBAS, Andréia; SALIM, Cassiano. Gestão de Pessoas para Concursos. 3. ed. São Paulo: Alumnus, 2015 — para Herzberg, salário não é fator motivacional, e sim higiênico"
               ]
