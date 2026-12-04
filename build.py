@@ -520,7 +520,7 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
         if chave:
             mem_cards.append(
                 '<article class="memory-card featured"><div class="memory-top"><span class="memory-ref">Conceito-chave</span><span class="memory-index">01 / CHAVE</span></div>'
-                f'<h3>{esc(chave)}</h3><p>{esc(truque[:180])}</p></article>'
+                f'<h3>{esc(chave)}</h3></article>'
             )
         if truque:
             mem_cards.append(
@@ -593,23 +593,17 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     # --- Recall quiz ---
     recall_html = ""
     if tem_decore:
-        # A pergunta nasce do próprio bloco decore, qualquer que seja o assunto.
-        pergunta = ""
-        resposta = ""
-        if decore.get("erro"):
-            pergunta = "Quais são as armadilhas deste assunto?"
-            resposta = decore["erro"]
-        elif decore.get("truque"):
-            pergunta = "O que você precisa lembrar deste assunto?"
-            resposta = decore["truque"]
-        elif decore.get("chave"):
-            pergunta = "Qual é o conceito-chave?"
-            resposta = decore["chave"]
-        if pergunta.strip():
+        # O teste recupera o conceito-âncora, curto; a resposta só aparece ao revelar.
+        resposta = (
+            str(decore.get("chave") or "").strip()
+            or str(decore.get("truque") or "").strip()
+            or str(decore.get("erro") or "").strip()
+        )
+        if resposta:
             recall_html = (
                 f'<div class="recall" id="recall-{prefixo}"><div>'
                 '<div class="recall-label">Teste de lembrança · sem olhar</div>'
-                f'<div class="recall-question">{esc(pergunta)}</div>'
+                '<div class="recall-question">O que você precisa lembrar deste assunto?</div>'
                 f'<div class="recall-answer">{esc(resposta)}</div></div>'
                 '<button class="reveal" type="button" aria-expanded="false">Revelar resposta</button></div>'
             )
@@ -719,13 +713,11 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
         + materia_corpo,
     )
 
-    armadilhas = decore.get("erro") if isinstance(decore, dict) else ""
     sec_decore = _secao(
         "decore", "Como decorar", "COMO DECORAR · EM BLOCOS",
         "Entenda a regra. Depois, memorize.",
-        "Em vez de uma única linha com muitas siglas, o conteúdo aparece em quatro unidades menores, com uma pergunta para você tentar recuperar de memória.",
+        "Três âncoras curtas e diferentes — conceito, regra e pegadinha — e uma pergunta para você recuperar o conceito de memória antes de revelar.",
         (memoria_html or '<p class="vazio">Sem material de memorização cadastrado.</p>')
-        + (f'<div class="notice"><span class="notice-icon">!</span><div><strong>Armadilhas que já aparecem no material.</strong> {_negrito(armadilhas)}</div></div>' if armadilhas else "")
         + recall_html,
     )
 

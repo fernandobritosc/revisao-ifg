@@ -1182,8 +1182,8 @@
               "erros": 5,
               "revisado_em": null,
               "decore": {
-                "chave": "MOTIVAÇÃO: ROBBINS · MASLOW · HERZBERG · McGREGOR · McCLELLAND",
-                "truque": "Robbins: INTENSIDADE/DIREÇÃO/PERSISTÊNCIA. Maslow: F→S→Soc→E→A. Herzberg: higiênico/motivacional. McGregor: X=controle,Y=autonomia. McClelland: REALIZAÇÃO/PODER/AFILIAÇÃO.",
+                "chave": "Motivação = INTENSIDADE · DIREÇÃO · PERSISTÊNCIA do esforço",
+                "truque": "R-M-H-G-C = Robbins (3 componentes) · Maslow (5 níveis) · Herzberg (2 fatores) · McGregor (X/Y) · McClelland (3 necessidades)",
                 "erro": "Trocar os 3 componentes da motivação por técnicas (participação, desafio, autonomia): são INTENSIDADE, DIREÇÃO e PERSISTÊNCIA (errei #2853353 marcando D; gabarito C)."
               },
               "explicacao": [
