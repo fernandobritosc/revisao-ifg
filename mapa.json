@@ -1178,7 +1178,7 @@
               "id": "CE-7.4",
               "titulo": "Motivação",
               "status": "em-mapeamento",
-              "questoes": 8,
+              "questoes": 9,
               "erros": 5,
               "revisado_em": null,
               "decore": {
@@ -1189,18 +1189,19 @@
               "explicacao": [
                 "Robbins (2005): motivação = INTENSIDADE, DIREÇÃO e PERSISTÊNCIA do esforço rumo à meta. Intensidade = quanto empenho; direção = para onde o esforço vai; persistência = quanto tempo ele dura. Participação, desafio e autonomia são técnicas motivacionais, não os componentes — errei #2853353 marcando D; gabarito C.",
                 "McGregor — Teoria X: pessoas evitam trabalho e responsabilidade; precisam de controle externo, ameaça de punição e supervisão rígida. Teoria Y: trabalho é natural; há autodireção, autocontrole, criatividade e aceitação de responsabilidade. Na prova, Y = autonomia, participação nas decisões, confiança e desenvolvimento — não premiação financeira de curto prazo (errei #3626127 marcando B; gabarito C).",
-                "Herzberg: higiênicos atuam no contexto (salário, benefícios, condições físicas, segurança, políticas, relacionamento) e só reduzem insatisfação; motivacionais atuam no conteúdo do cargo (autonomia, reconhecimento, responsabilidade, crescimento) e geram engajamento — foi o que faltou em #4003740.",
+                "Herzberg: higiênicos atuam no contexto (salário, benefícios, condições físicas, segurança, políticas, relacionamento) e só reduzem insatisfação; motivacionais atuam no conteúdo do cargo (autonomia, reconhecimento, responsabilidade, crescimento) e geram engajamento — foi o que faltou em #4003740. Higiênicos = insatisfacientes; motivacionais = satisfacientes.",
                 "Na prova: estrutura física, materiais, vales, transporte ou horários = higiênico; autonomia pedagógica, reconhecimento por metas, participação nas decisões ou enriquecimento do cargo = motivacional. Centralizar decisões na direção e reforçar o controle parecem melhorias, mas retiram responsabilidade — o contrário dos fatores motivacionais.",
                 "Maslow — hierarquia das necessidades: fisiológicas (base) → segurança (proteção e estabilidade; surgem quando as fisiológicas estão satisfeitas) → sociais (afiliação e pertencimento; a frustração gera solidão) → estima (autoconfiança, prestígio e reconhecimento) → autorrealização (realizar o próprio potencial e crescer continuamente). Na questão #4013458, a sequência correta foi 2–3–4–1; o meio da pirâmide é sociais (#3539308). Estabilidade no emprego = segurança; reconhecimento/prestígio = estima (errei #4077134 marcando A; gabarito C).",
                 "McClelland — Teoria das Necessidades Adquiridas: REALIZAÇÃO = objetivos difíceis, superar os outros e ser reconhecido; PODER = influenciar/controlar pessoas e ter autoridade; AFILIAÇÃO = relações próximas, amizade e evitar conflito. Na prova: casos complexos + reconhecimento = realização (gabarito A em #3035449); comando/influência = poder; aceitação dos pares = afiliação."
               ],
               "incidencias": [
                 {
-                  "texto": "Teoria Bifatorial de Herzberg: higiênicos evitam insatisfação; motivacionais (autonomia, reconhecimento, responsabilidade) geram engajamento. Salário e benefícios são higiênicos: precários geram insatisfação, mas não motivam",
-                  "vezes": 2,
+                  "texto": "Teoria Bifatorial de Herzberg: higiênicos evitam insatisfação (= insatisfacientes); motivacionais (autonomia, reconhecimento, responsabilidade) geram engajamento (= satisfacientes). Salário e benefícios são higiênicos: precários geram insatisfação, mas não motivam",
+                  "vezes": 3,
                   "questoes": [
                     "#4003740",
-                    "#3539299"
+                    "#3539299",
+                    "#2984579"
                   ]
                 },
                 {
@@ -1246,13 +1247,15 @@
               "questoes_lista": [],
               "fora_do_resumo": [],
               "fontes": [
-                "Teoria Bifatorial de Herzberg (citada na resolução da questão #4003740)",
+                "Teoria Bifatorial de Herzberg (citada nas resoluções das questões #4003740 e #2984579)",
+                "LACOMBE, Francisco José Masset; HEILBORN, Gilberto Luiz José. Op. cit., p. 332 — fatores motivacionais (conteúdo do trabalho) e higiênicos (ambiente: supervisão, salário, status); p. 313 — hierarquia de Maslow (citado na resolução #2984579)",
                 "Teoria da Hierarquia das Necessidades de Maslow (citada nas resoluções das questões #4013458, #3539308 e #4077134)",
                 "Robbins & Sobral (2010) — hierarquia de necessidades de Maslow (citada na resolução da questão #3539308)",
                 "Teoria X e Y de McGregor (citada na resolução da questão #3626127)",
                 "Robbins (2005) — intensidade, direção e persistência dos esforços (citada na resolução da questão #2853353)",
                 "MAÇÃES, Manuel Alberto Ramos. Manual de Gestão Moderna: teoria e prática. 2. ed., Actual Editora, 2018, cap. 10 — necessidades de realização, poder e afiliação (citada na resolução da questão #3035449)",
                 "Chiavenato, Idalberto. Administração geral e pública. 2. ed. Rio de Janeiro: Elsevier, 2008. 4ª reimpressão — fatores higiênicos: salário, benefícios sociais, políticas, clima e regulamentos; ótimos evitam insatisfação, péssimos provocam insatisfação",
+                "CHIAVENATO, Idalberto. Recursos Humanos: o capital humano das organizações. São Paulo: Atlas, 8ª ed., 4ª reimpressão, 2008, p. 69 — higiênicos = insatisfacientes; motivacionais = satisfacientes (citado na resolução #2984579)",
                 "RIBAS, Andréia; SALIM, Cassiano. Gestão de Pessoas para Concursos. 3. ed. São Paulo: Alumnus, 2015 — para Herzberg, salário não é fator motivacional, e sim higiênico"
               ]
             },
