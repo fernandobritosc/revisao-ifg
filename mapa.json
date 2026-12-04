@@ -1178,7 +1178,7 @@
               "id": "CE-7.4",
               "titulo": "Motivação",
               "status": "em-mapeamento",
-              "questoes": 3,
+              "questoes": 4,
               "erros": 2,
               "revisado_em": null,
               "decore": {
@@ -1204,10 +1204,11 @@
                   ]
                 },
                 {
-                  "texto": "Maslow: hierarquia fisiológicas → segurança → sociais → estima → autorrealização; solidão = sociais, prestígio = estima, potencial = autorrealização",
-                  "vezes": 1,
+                  "texto": "Maslow: hierarquia fisiológicas → segurança → sociais → estima → autorrealização; meio da pirâmide = sociais (3º nível); solidão = sociais, prestígio = estima, potencial = autorrealização",
+                  "vezes": 2,
                   "questoes": [
-                    "#4013458"
+                    "#4013458",
+                    "#3539308"
                   ]
                 }
               ],
@@ -1217,13 +1218,15 @@
                 "Centralizar decisões retira responsabilidade, que é fator motivacional em Herzberg.",
                 "Inverter a ordem de Maslow: solidão é necessidade social (2), não estima; autoconfiança e prestígio são estima (3). Erro meu em #4013458.",
                 "Chamar salário ou benefícios de motivacionais: são higiênicos. Erro meu em #3539299 (marquei E; gabarito D).",
-                "Achar que higiênicos previnem insatisfação 'e motivam': quem previne é higiênico; motivacionais elevam satisfação quando presentes."
+                "Achar que higiênicos previnem insatisfação 'e motivam': quem previne é higiênico; motivacionais elevam satisfação quando presentes.",
+                "Colocar estima ou segurança no meio da pirâmide: o 3º nível é sociais (afeição, amizade, pertencer)."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
               "fontes": [
                 "Teoria Bifatorial de Herzberg (citada na resolução da questão #4003740)",
-                "Teoria da Hierarquia das Necessidades de Maslow (citada na resolução da questão #4013458)",
+                "Teoria da Hierarquia das Necessidades de Maslow (citada nas resoluções das questões #4013458 e #3539308)",
+                "Robbins & Sobral (2010) — hierarquia de necessidades de Maslow (citada na resolução da questão #3539308)",
                 "Chiavenato, Idalberto. Administração geral e pública. 2. ed. Rio de Janeiro: Elsevier, 2008. 4ª reimpressão — fatores higiênicos: salário, benefícios sociais, políticas, clima e regulamentos; ótimos evitam insatisfação, péssimos provocam insatisfação",
                 "RIBAS, Andréia; SALIM, Cassiano. Gestão de Pessoas para Concursos. 3. ed. São Paulo: Alumnus, 2015 — para Herzberg, salário não é fator motivacional, e sim higiênico"
               ]
