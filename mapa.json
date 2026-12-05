@@ -779,19 +779,21 @@
           "id": "CC-4.4",
           "titulo": "Microsoft Office 365: Word, Excel e PowerPoint (português)",
           "status": "em-mapeamento",
-          "questoes": 1,
+          "questoes": 2,
           "erros": 1,
           "revisado_em": null,
           "decore": {
-            "chave": "CIFRÃO = REFERÊNCIA ABSOLUTA NO EXCEL",
-            "truque": "$ antes da coluna fixa a coluna; $ antes da linha fixa a linha; $ antes de ambas fixa as duas. Sem cifrão, a referência é relativa e acompanha o deslocamento.",
-            "erro": "Em =$A$1+B1 copiada de C1 para C3, $A$1 não muda e B1 vira B3: o valor é 13. Erro meu em #3814702: marquei 22 (B), o correto é 13 (C)."
+            "chave": "EXCEL: CIFRÃO, SOMASES E GRÁFICO DINÂMICO",
+            "truque": "$ fixa coluna/linha; SOMASES(intervalo_soma; intervalo_crít1; crit1; ...) soma com múltiplos critérios; referências estruturadas da Tabela mais gráfico nela geram atualização automática.",
+            "erro": "SOMA não admite critérios; CONT.SE conta, não soma; MÉDIASES calcula média; gráfico com intervalo fixo não acompanha linhas novas. Erro meu em #3814702: marquei 22 (B), o correto é 13 (C)."
           },
           "explicacao": [
             "Referência relativa: sem cifrão, a célula se ajusta proporcionalmente ao deslocamento. Ao copiar B1 de C1 para C3 (duas linhas abaixo), ela vira B3.",
             "Referência absoluta: o cifrão congela o que vem depois dele. $A1 congela a coluna A e deixa a linha variar; A$1 congela a linha 1 e deixa a coluna variar; $A$1 congela coluna e linha.",
             "Na questão #3814702: =$A$1+B1 em C1, copiada para C3, vira =$A$1+B3. Com A1 = 8 e B3 = 5, o valor exibido é 13 (letra C). Eu marquei B (22) por não perceber que $A$1 permanece fixo.",
-            "Atenção ao enunciado: ele pede o VALOR que aparece em C3, não a fórmula copiada. Some as células efetivamente referenciadas depois do ajuste."
+            "Atenção ao enunciado: ele pede o VALOR que aparece em C3, não a fórmula copiada. Some as células efetivamente referenciadas depois do ajuste.",
+            "SOMASES soma um intervalo só quando TODOS os critérios são verdadeiros: SOMASES(intervalo_soma; intervalo_crít1; crit1; [intervalo_crít2; crit2]; ...). Na questão #3966929, soma [Valor] com [Pago] = Sim e [Data] no mês de H1.",
+            "Referências estruturadas (Vendas[Valor], Vendas[Pago]) e gráfico criado a partir da Tabela tornam a solução dinâmica: novas linhas entram sozinhas na fórmula e no gráfico. Intervalo fixo ou área de impressão não têm esse efeito."
           ],
           "incidencias": [
             {
@@ -800,17 +802,28 @@
               "questoes": [
                 "#3814702"
               ]
+            },
+            {
+              "texto": "Excel: SOMASES soma com múltiplos critérios; referências estruturadas e gráfico originado na Tabela atualizam automaticamente com novas linhas",
+              "vezes": 1,
+              "questoes": [
+                "#3966929"
+              ]
             }
           ],
           "pegadinhas": [
             "Esquecer que $ antes da coluna e da linha ($A$1) congela a referência por completo.",
             "Confundir fórmula copiada com valor exibido: a questão pede o valor (13), não a fórmula =$A$1+B3.",
-            "Erro meu em #3814702: marquei 22 (B); o correto é 13 (C)."
+            "Erro meu em #3814702: marquei 22 (B); o correto é 13 (C).",
+            "SOMA não admite critérios — use SOMASES para somar com condições.",
+            "CONT.SE conta células (não soma); MÉDIASES calcula média (não total).",
+            "Gráfico com intervalo fixo ou área de impressão não acompanha novas linhas: deve nascer da Tabela."
           ],
           "questoes_lista": [],
           "fora_do_resumo": [],
           "fontes": [
-            "Resolução da questão #3814702 (FGV 2026) — referências relativas e absolutas no Excel; cópia de =$A$1+B1 de C1 para C3"
+            "Resolução da questão #3814702 (FGV 2026) — referências relativas e absolutas no Excel; cópia de =$A$1+B1 de C1 para C3",
+            "Resolução da questão #3966929 (IDECAN 2026) — SOMASES, referências estruturadas e gráfico dinâmico associado à Tabela Vendas"
           ]
         },
         {
