@@ -10,7 +10,9 @@ Sincronizado com `origin/main` em `a0ec32a`, sem alterações locais pendentes. 
 
 Três questões de Motivação foram mapeadas em CE-7.4: `#4003740` (Herzberg), `#4013458` (Maslow) e `#3539299` (fundida em Herzberg). Os erros do usuário nestas duas últimas ficaram registrados nas pegadinhas. Fontes: Herzberg (resolução), Maslow (resolução), Chiavenato 2008 e Ribas/Salim 2015 (citadas na resolução de #3539299).
 
-**Números em 5/12/2026:** 83 assuntos · 9 tocados · 74 vazios · 9 com incidência · 62 questões · 13 erros em 5 assuntos. `python build.py` OK; `python test_rapido.py` 579 verificações OK; `normalizar_jsonl.py --check` OK; JSON/JSONL válidos; `compileall` OK nos arquivos de produção.
+**Números em 5/12/2026, após integrar 9 commits remotos de mapeamento em CE-7.4:** 83 assuntos · 9 tocados · 74 vazios · 9 com incidência · 69 questões · 17 erros. `python build.py` OK; `python test_rapido.py` 608 verificações OK; `normalizar_jsonl.py --check` OK; JSON/JSONL válidos; `compileall` OK nos arquivos de produção.
+
+Novas questões vindas do remoto em CE-7.4: `#2853353` (Robbins), `#3035449` (McClelland), `#4077134` (Maslow), `#3626127` (McGregor), `#3539308` (Maslow), `#2984579` e `#3145583` (Herzberg). Também houve ajuste na aba "Como decorar" para remover duplicação e usar conceito-âncora no recall.
 
 Registro anterior (mantido para rastreabilidade):
 
