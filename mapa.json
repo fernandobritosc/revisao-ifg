@@ -777,7 +777,41 @@
         },
         {
           "id": "CC-4.4",
-          "titulo": "Microsoft Office 365: Word, Excel e PowerPoint (português)"
+          "titulo": "Microsoft Office 365: Word, Excel e PowerPoint (português)",
+          "status": "em-mapeamento",
+          "questoes": 1,
+          "erros": 1,
+          "revisado_em": null,
+          "decore": {
+            "chave": "CIFRÃO = REFERÊNCIA ABSOLUTA NO EXCEL",
+            "truque": "$ antes da coluna fixa a coluna; $ antes da linha fixa a linha; $ antes de ambas fixa as duas. Sem cifrão, a referência é relativa e acompanha o deslocamento.",
+            "erro": "Em =$A$1+B1 copiada de C1 para C3, $A$1 não muda e B1 vira B3: o valor é 13. Erro meu em #3814702: marquei 22 (B), o correto é 13 (C)."
+          },
+          "explicacao": [
+            "Referência relativa: sem cifrão, a célula se ajusta proporcionalmente ao deslocamento. Ao copiar B1 de C1 para C3 (duas linhas abaixo), ela vira B3.",
+            "Referência absoluta: o cifrão congela o que vem depois dele. $A1 congela a coluna A e deixa a linha variar; A$1 congela a linha 1 e deixa a coluna variar; $A$1 congela coluna e linha.",
+            "Na questão #3814702: =$A$1+B1 em C1, copiada para C3, vira =$A$1+B3. Com A1 = 8 e B3 = 5, o valor exibido é 13 (letra C). Eu marquei B (22) por não perceber que $A$1 permanece fixo.",
+            "Atenção ao enunciado: ele pede o VALOR que aparece em C3, não a fórmula copiada. Some as células efetivamente referenciadas depois do ajuste."
+          ],
+          "incidencias": [
+            {
+              "texto": "Excel: cifrão cria referência absoluta — $A$1 permanece ao copiar, enquanto a relativa B1 vira B3; valor exibido em C3 = 13",
+              "vezes": 1,
+              "questoes": [
+                "#3814702"
+              ]
+            }
+          ],
+          "pegadinhas": [
+            "Esquecer que $ antes da coluna e da linha ($A$1) congela a referência por completo.",
+            "Confundir fórmula copiada com valor exibido: a questão pede o valor (13), não a fórmula =$A$1+B3.",
+            "Erro meu em #3814702: marquei 22 (B); o correto é 13 (C)."
+          ],
+          "questoes_lista": [],
+          "fora_do_resumo": [],
+          "fontes": [
+            "Resolução da questão #3814702 (FGV 2026) — referências relativas e absolutas no Excel; cópia de =$A$1+B1 de C1 para C3"
+          ]
         },
         {
           "id": "CC-4.5",
