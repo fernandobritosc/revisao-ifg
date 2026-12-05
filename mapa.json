@@ -779,21 +779,21 @@
           "id": "CC-4.4",
           "titulo": "Microsoft Office 365: Word, Excel e PowerPoint (português)",
           "status": "em-mapeamento",
-          "questoes": 5,
-          "erros": 1,
+          "questoes": 6,
+          "erros": 2,
           "revisado_em": null,
           "decore": {
-            "chave": "EXCEL: CIFRÃO, SOMASE(S), MAIOR, SE(E()) E GRÁFICO DINÂMICO",
-            "truque": "$ fixa coluna/linha; SOMASE(S) soma com critérios; MAIOR(matriz;k) devolve o k-ésimo maior; SE(teste;verdadeiro;falso) escolhe conforme a condição e E() exige todas; referências estruturadas da Tabela mais gráfico nela geram atualização automática.",
+            "chave": "EXCEL: CIFRÃO, SOMASE(S), MAIOR, SE(E()), MACROS E GRÁFICO DINÂMICO",
+            "truque": "$ fixa coluna/linha; SOMASE(S) soma com critérios; MAIOR(matriz;k) devolve o k-ésimo maior; SE(teste;verdadeiro;falso) escolhe conforme a condição e E() exige todas; CSV não bloqueia a pasta, macro atualiza dados e gráfico; referências estruturadas da Tabela mais gráfico nela geram atualização automática.",
             "erro": "SOMA não admite critérios; CONT.SE conta, não soma; MÉDIASES calcula média; gráfico com intervalo fixo não acompanha linhas novas. Erro meu em #3814702: marquei 22 (B), o correto é 13 (C)."
           },
           "explicacao": [
-            "Referência relativa: sem cifrão, a célula se ajusta ao deslocamento (B1 copiado de C1 para C3 vira B3). Referência absoluta: o cifrão congela o que vem depois — $A1 fixa a coluna, A$1 fixa a linha, $A$1 fixa ambas.",
-            "Na questão #3814702: =$A$1+B1 em C1, copiada para C3, vira =$A$1+B3 → 8 + 5 = 13 (letra C). Eu marquei 22 (B). Atenção: o enunciado pede o VALOR exibido em C3, não a fórmula copiada.",
+            "Referência relativa: sem cifrão, a célula se ajusta ao deslocamento (B1 em C1 → C3 vira B3); absoluta: o cifrão congela — $A1 fixa coluna, A$1 fixa linha, $A$1 fixa ambas. Em #3814702, =$A$1+B1 em C1 vira =$A$1+B3 em C3 → 13; eu marquei 22 (B). O enunciado pede o VALOR, não a fórmula.",
             "SOMASE e SOMASES somam só quando os critérios são verdadeiros: SOMASE(intervalo; critérios; intervalo_soma) e SOMASES(intervalo_soma; intervalo_crít1; crit1; ...). Em #3966929, soma [Valor] com [Pago] = Sim e mês de H1; em #4021771, =SOMASE(B3:B7;\"<>100\";C3:C7) soma 50 + 20 + 35 + 15 = 120 — o critério vai entre aspas e o intervalo_soma pode diferir do avaliado.",
             "Referências estruturadas (Vendas[Valor], Vendas[Pago]) e gráfico criado a partir da Tabela tornam a solução dinâmica: novas linhas entram sozinhas na fórmula e no gráfico. Intervalo fixo ou área de impressão não têm esse efeito.",
             "SE(teste; verdadeiro; falso) escolhe um valor conforme a condição; E() só é verdadeiro se TODOS os argumentos forem. Em #3967468: E(C2>100; C3<600) é falso porque C2 = 100 não é maior que 100, então C4 = C2/2 = 50 e C5 = 100 + 500 + 50 = 650, não 850.",
-            "MAIOR(matriz; k) devolve o k-ésimo maior valor. Em #4024499, =MAIOR(B3:B7;2) sobre 300, 253, 188, 122 e 107 retorna 253 — o segundo maior —, não 300. O item estava ERRADO."
+            "MAIOR(matriz; k) devolve o k-ésimo maior valor. Em #4024499, =MAIOR(B3:B7;2) sobre 300, 253, 188, 122 e 107 retorna 253 — o segundo maior —, não 300. O item estava ERRADO.",
+            "Em #4067605: CSV é formato de importação, não bloqueia a pasta; macros atualizam dados externos e gráficos mantendo fórmulas, classificação e impressão. Tabela estruturada não invalida fórmulas, e quebras/numeração de página podem ser definidas antes de imprimir. Gabarito B; comentário elaborado do enunciado, sem resolução publicada."
           ],
           "incidencias": [
             {
@@ -824,16 +824,23 @@
               "questoes": [
                 "#3967468"
               ]
+            },
+            {
+              "texto": "Excel: CSV não bloqueia a pasta; macro atualiza dados externos e gráfico sem quebrar fórmulas, classificação ou impressão; tabela estruturada não invalida fórmulas",
+              "vezes": 1,
+              "questoes": [
+                "#4067605"
+              ]
             }
           ],
           "pegadinhas": [
             "Esquecer que $ antes da coluna e da linha ($A$1) congela a referência por completo.",
             "Confundir fórmula copiada com valor exibido: a questão pede o valor (13), não a fórmula. Erro meu em #3814702: marquei 22 (B); o correto é 13 (C).",
-            "SOMA não admite critérios (use SOMASES); CONT.SE conta e MÉDIASES calcula média — nenhuma soma.",
+            "SOMA não admite critérios (use SOMASES); CONT.SE conta e MÉDIASES calcula média. Critério \"<>100\" é diferente de 100, não menor; intervalo_soma pode diferir do avaliado.",
             "Gráfico com intervalo fixo ou área de impressão não acompanha novas linhas: deve nascer da Tabela.",
-            "Critério \"<>100\" significa diferente de 100, não menor que 100; e o intervalo_soma pode ser diferente do intervalo dos critérios.",
             "MAIOR(matriz;2) é o SEGUNDO maior, não o maior da lista. Em #4024499, o enunciado dizia 300, mas o correto é 253.",
-            "Cuidado com limites rígidos em SE/E: C2 = 100 NÃO é maior que 100; uma proposição falsa derruba o E() e leva ao valor falso. Em #3967468, o total é 650, não 850."
+            "Cuidado com limites rígidos em SE/E: C2 = 100 NÃO é maior que 100; uma proposição falsa derruba o E() e leva ao valor falso. Em #3967468, o total é 650, não 850.",
+            "Não ache que CSV bloqueia a planilha, que classificar em tabela invalida fórmulas ou que quebras de página só se definem ao imprimir. Erro meu em #4067605: marquei D; o correto é B."
           ],
           "questoes_lista": [],
           "fora_do_resumo": [],
@@ -842,7 +849,8 @@
             "Resolução da questão #3966929 (IDECAN 2026) — SOMASES, referências estruturadas e gráfico dinâmico associado à Tabela Vendas",
             "Resolução da questão #4021771 (CEBRASPE/CESPE 2026) — SOMASE com critério \"<>100\" e intervalo_soma C3:C7",
             "Resolução da questão #4024499 (CEBRASPE/CESPE 2026) — função MAIOR(matriz; k), k-ésimo maior valor",
-            "Resolução da questão #3967468 (CEBRASPE/CESPE 2026) — SE com E() aninhado e SOMA(C2:C4) = 650"
+            "Resolução da questão #3967468 (CEBRASPE/CESPE 2026) — SE com E() aninhado e SOMA(C2:C4) = 650",
+            "Questão #4067605 (INSTITUTO MAIS 2026) — gabarito B informado no enunciado; comentário elaborado a partir do enunciado, SEM resolução publicada (não é fonte externa)"
           ]
         },
         {
