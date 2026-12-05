@@ -779,20 +779,20 @@
           "id": "CC-4.4",
           "titulo": "Microsoft Office 365: Word, Excel e PowerPoint (português)",
           "status": "em-mapeamento",
-          "questoes": 4,
+          "questoes": 5,
           "erros": 1,
           "revisado_em": null,
           "decore": {
-            "chave": "EXCEL: CIFRÃO, SOMASE(S), MAIOR E GRÁFICO DINÂMICO",
-            "truque": "$ fixa coluna/linha; SOMASE(S) soma com critérios; MAIOR(matriz;k) devolve o k-ésimo maior; referências estruturadas da Tabela mais gráfico nela geram atualização automática.",
+            "chave": "EXCEL: CIFRÃO, SOMASE(S), MAIOR, SE(E()) E GRÁFICO DINÂMICO",
+            "truque": "$ fixa coluna/linha; SOMASE(S) soma com critérios; MAIOR(matriz;k) devolve o k-ésimo maior; SE(teste;verdadeiro;falso) escolhe conforme a condição e E() exige todas; referências estruturadas da Tabela mais gráfico nela geram atualização automática.",
             "erro": "SOMA não admite critérios; CONT.SE conta, não soma; MÉDIASES calcula média; gráfico com intervalo fixo não acompanha linhas novas. Erro meu em #3814702: marquei 22 (B), o correto é 13 (C)."
           },
           "explicacao": [
             "Referência relativa: sem cifrão, a célula se ajusta ao deslocamento (B1 copiado de C1 para C3 vira B3). Referência absoluta: o cifrão congela o que vem depois — $A1 fixa a coluna, A$1 fixa a linha, $A$1 fixa ambas.",
             "Na questão #3814702: =$A$1+B1 em C1, copiada para C3, vira =$A$1+B3 → 8 + 5 = 13 (letra C). Eu marquei 22 (B). Atenção: o enunciado pede o VALOR exibido em C3, não a fórmula copiada.",
-            "SOMASE e SOMASES somam só quando os critérios são verdadeiros: SOMASE(intervalo; critérios; intervalo_soma) e SOMASES(intervalo_soma; intervalo_crít1; crit1; ...). Em #3966929, SOMASES soma [Valor] com [Pago] = Sim e [Data] no mês de H1.",
+            "SOMASE e SOMASES somam só quando os critérios são verdadeiros: SOMASE(intervalo; critérios; intervalo_soma) e SOMASES(intervalo_soma; intervalo_crít1; crit1; ...). Em #3966929, soma [Valor] com [Pago] = Sim e mês de H1; em #4021771, =SOMASE(B3:B7;\"<>100\";C3:C7) soma 50 + 20 + 35 + 15 = 120 — o critério vai entre aspas e o intervalo_soma pode diferir do avaliado.",
             "Referências estruturadas (Vendas[Valor], Vendas[Pago]) e gráfico criado a partir da Tabela tornam a solução dinâmica: novas linhas entram sozinhas na fórmula e no gráfico. Intervalo fixo ou área de impressão não têm esse efeito.",
-            "Em #4021771: =SOMASE(B3:B7;\"<>100\";C3:C7) soma C3:C7 onde B3:B7 é diferente de 100 — 50 + 20 + 35 + 15 = 120. O critério \"<>100\" vai entre aspas e o intervalo_soma pode ser diferente do intervalo avaliado.",
+            "SE(teste; verdadeiro; falso) escolhe um valor conforme a condição; E() só é verdadeiro se TODOS os argumentos forem. Em #3967468: E(C2>100; C3<600) é falso porque C2 = 100 não é maior que 100, então C4 = C2/2 = 50 e C5 = 100 + 500 + 50 = 650, não 850.",
             "MAIOR(matriz; k) devolve o k-ésimo maior valor. Em #4024499, =MAIOR(B3:B7;2) sobre 300, 253, 188, 122 e 107 retorna 253 — o segundo maior —, não 300. O item estava ERRADO."
           ],
           "incidencias": [
@@ -817,17 +817,23 @@
               "questoes": [
                 "#4024499"
               ]
+            },
+            {
+              "texto": "Excel: SE(teste; verdadeiro; falso) com E() aninhado — se uma condição falha, executa o valor falso; C5 = SOMA(C2:C4) = 650, não 850",
+              "vezes": 1,
+              "questoes": [
+                "#3967468"
+              ]
             }
           ],
           "pegadinhas": [
             "Esquecer que $ antes da coluna e da linha ($A$1) congela a referência por completo.",
-            "Confundir fórmula copiada com valor exibido: a questão pede o valor (13), não a fórmula =$A$1+B3.",
-            "Erro meu em #3814702: marquei 22 (B); o correto é 13 (C).",
-            "SOMA não admite critérios — use SOMASES para somar com condições.",
-            "CONT.SE conta células (não soma); MÉDIASES calcula média (não total).",
+            "Confundir fórmula copiada com valor exibido: a questão pede o valor (13), não a fórmula. Erro meu em #3814702: marquei 22 (B); o correto é 13 (C).",
+            "SOMA não admite critérios (use SOMASES); CONT.SE conta e MÉDIASES calcula média — nenhuma soma.",
             "Gráfico com intervalo fixo ou área de impressão não acompanha novas linhas: deve nascer da Tabela.",
             "Critério \"<>100\" significa diferente de 100, não menor que 100; e o intervalo_soma pode ser diferente do intervalo dos critérios.",
-            "MAIOR(matriz;2) é o SEGUNDO maior, não o maior da lista. Em #4024499, o enunciado dizia 300, mas o correto é 253."
+            "MAIOR(matriz;2) é o SEGUNDO maior, não o maior da lista. Em #4024499, o enunciado dizia 300, mas o correto é 253.",
+            "Cuidado com limites rígidos em SE/E: C2 = 100 NÃO é maior que 100; uma proposição falsa derruba o E() e leva ao valor falso. Em #3967468, o total é 650, não 850."
           ],
           "questoes_lista": [],
           "fora_do_resumo": [],
@@ -835,7 +841,8 @@
             "Resolução da questão #3814702 (FGV 2026) — referências relativas e absolutas no Excel; cópia de =$A$1+B1 de C1 para C3",
             "Resolução da questão #3966929 (IDECAN 2026) — SOMASES, referências estruturadas e gráfico dinâmico associado à Tabela Vendas",
             "Resolução da questão #4021771 (CEBRASPE/CESPE 2026) — SOMASE com critério \"<>100\" e intervalo_soma C3:C7",
-            "Resolução da questão #4024499 (CEBRASPE/CESPE 2026) — função MAIOR(matriz; k), k-ésimo maior valor"
+            "Resolução da questão #4024499 (CEBRASPE/CESPE 2026) — função MAIOR(matriz; k), k-ésimo maior valor",
+            "Resolução da questão #3967468 (CEBRASPE/CESPE 2026) — SE com E() aninhado e SOMA(C2:C4) = 650"
           ]
         },
         {
