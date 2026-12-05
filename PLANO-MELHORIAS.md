@@ -84,7 +84,9 @@ aparece nada; a contagem de dias está correta.
 
 ---
 
-## 5. (adiado) Git + teste rápido
+## [x] 5. Git + teste rápido (concluído)
 
-`git init`, commits e um `test_rapido.py` com assertivas para os bugs já pegos
-(`IDsIDs`, `(4 concursos)`, contador `0/36`, rótulo "no arquivo bruto").
+Repositório no GitHub Pages, commits incrementais e `test_rapido.py` com assertivas
+para os bugs já pegos (`IDsIDs`, `(4 concursos)`, rótulo "no arquivo bruto", IDs
+duplicados, contagens por disciplina, troca de seções e estado dos filtros).
+Em 5/12/2026: **579 verificações passando**.

@@ -15,7 +15,7 @@ A teoria do PDF (Estratégia, cursinhos) **não é transcrita**. Ela fica como c
 | `questoes.jsonl` | Arquivo bruto: uma linha por questão, com texto completo. Cresce livre, nunca é podado |
 | `build.py` | Gera `index.html` a partir do `mapa.json` e do bruto `questoes.jsonl` |
 | `PENDENCIAS-VALIDACAO.md` | Fila incremental de validações; não bloqueia o estudo dos assuntos já mapeados |
-| `index.html` | Página principal: árvore lateral de matérias e assuntos, busca/filtros sincronizados e ficha selecionada no painel central |
+| `index.html` | Página principal: visão geral com índice central de assuntos, ficha de um tópico por vez e lateral recolhível |
 
 A hierarquia espelha o **Anexo III** do edital: `1`, `1.1`, `1.1.1`. O edital pulou o número 6 dos conhecimentos específicos; aqui ele virou `CE-6` com uma nota explicando.
 
@@ -28,19 +28,24 @@ A hierarquia espelha o **Anexo III** do edital: `1`, `1.1`, `1.1.1`. O edital pu
    - `explicacao`: texto curto para **memorizar** o assunto (com sigla ou truque quando ajuda)
    - `incidencias`: cada ponto que já caiu com `vezes` (quantas questões) e `questoes` (quais). Questões com palavras diferentes que testam o mesmo núcleo são **unidas**, não repetidas.
    - `pegadinhas`: onde a banca erra ou onde você errou
-   - `questoes_lista` / `questoes` / `erros`: registro e contagens
+   - `questoes` / `erros`: contagens. A lista de questões é **derivada** do `questoes.jsonl` pelo campo `assunto`; não preencha `questoes_lista` à mão
    - `fora_do_resumo`: teoria do PDF que nunca apareceu nas questões
    - `fontes`: artigo da norma, edital ou questão de origem
    - `status`: `nao-mapeado` → `em-mapeamento` → `mapeado`
 
    A incidência é o que decide a revisão: na lateral há filtros por frequência
    (`3+ vezes`, `2 vezes`, `1 vez`). O que caiu 5 vezes vem primeiro; o que caiu
-   1 ou 2 vezes pode ser ignorado na revisão final.
+   1 ou 2 vezes pode ser ignorado na revisão final. Os loci do painel de
+   incidências também filtram os padrões por frequência.
 4. Rodo `python build.py` e a página índice já está atualizada.
 
 ## Interface
 
-A navegação fica numa árvore lateral com matérias e assuntos; busca e filtros se aplicam ao mapa inteiro e mantêm a árvore sincronizada. A ficha selecionada ocupa o painel central, com atalhos para **Matéria**, **Como decorar**, **Questões**, **Pegadinhas**, **Onde já caiu** e **Fontes**. A visão geral do mapa continua acessível, e em telas estreitas a árvore abre pelo menu móvel.
+Ao abrir a página, ela sempre começa no **Mapa de revisão** (visão geral), mesmo que a URL traga um `#assunto`. Nessa visão, cada matéria tem um botão **Ver assuntos**: só a matéria clicada abre, num índice central logo abaixo.
+
+Ao escolher um assunto, a ficha ocupa o painel central com um cartão-herói (título, métricas) e seis seções navegáveis: **Matéria**, **Como decorar**, **Questões**, **Pegadinhas**, **Onde já caiu** e **Fontes**. O breadcrumb no topo é clicável: "Mapa de revisão" volta à visão geral e o segundo nível abre a matéria do assunto no índice.
+
+A lateral reúne o resumo "ESTE TÓPICO", busca, filtros e ações. O botão **« Recolher** a remove durante a leitura (o painel vai de 511px para 797px em 1440px); o botão **»** no cabeçalho a traz de volta, e a preferência fica salva. Em telas estreitas, um menu móvel "☰ Matérias e assuntos" faz esse papel.
 
 Você nunca escreve JSON, Markdown, HTML nem roda validador. Só estuda com questões e cola o que respondeu.
 
@@ -61,8 +66,7 @@ Sem dependências externas. Python 3.10+.
 
 ## Memória (TDH)
 
-Todo card com incidência tem um bloco **DECORE ISSO** no topo, sempre no mesmo lugar:
-**CHAVE** (o conceito-âncora), **TRUQUE** (sigla ou regra mnemônica) e **ERRO CLÁSSICO** (a pegadinha principal).
+Todo card com incidência tem a seção **Como decorar**, com um mapa mental de âncoras e um teste de lembrança com resposta oculta até você clicar em "Revelar resposta". As âncoras vêm de **CHAVE** (conceito-âncora), **TRUQUE** (sigla ou regra mnemônica) e **ERRO CLÁSSICO** (pegadinha principal).
 
 O botão **⚡ Revisão rápida (3+ vezes)** filtra só o que caiu 3 ou mais vezes, abre esses cards e esconde tudo que não é âncora. O botão **⚠ Meus erros** mostra só os assuntos com erros e marca as questões erradas em vermelho.
 

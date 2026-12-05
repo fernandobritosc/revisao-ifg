@@ -1,12 +1,18 @@
 # Pendências de validação — Revisão-IFG
 
-**Atualizado:** 1º de dezembro de 2026
+**Atualizado:** 5 de dezembro de 2026
 
 **Uso:** checklist incremental. Pendências deste arquivo não bloqueiam o estudo dos assuntos já cobertos pelo mapa canônico.
 
 ## Estado atual
 
-O lote de layout parte do commit `c269046`, confirmado sincronizado com `origin/main` antes das alterações. A árvore lateral de matérias/assuntos e a ficha central foram integradas em `build.py`; `index.html` foi regenerado, os testes de regressão foram ampliados e o README foi atualizado. O lote foi publicado em `origin/main`; o hash completo está registrado abaixo. Nenhum dado do mapa ou das questões foi alterado.
+Sincronizado com `origin/main` em `a0ec32a`, sem alterações locais pendentes. O layout passou por sucessivos ajustes aprovados pelo usuário: breadcrumb navegável, índice de assuntos centralizado na visão geral (sem árvore na lateral), refresh sempre na visão geral, aba "Como decorar" com âncoras do próprio assunto, títulos dos trechos a partir de conceitos-chave, leitura em sequência padronizada, lateral recolhível e cards do mapa mental por assunto.
+
+Três questões de Motivação foram mapeadas em CE-7.4: `#4003740` (Herzberg), `#4013458` (Maslow) e `#3539299` (fundida em Herzberg). Os erros do usuário nestas duas últimas ficaram registrados nas pegadinhas. Fontes: Herzberg (resolução), Maslow (resolução), Chiavenato 2008 e Ribas/Salim 2015 (citadas na resolução de #3539299).
+
+**Números em 5/12/2026:** 83 assuntos · 9 tocados · 74 vazios · 9 com incidência · 62 questões · 13 erros em 5 assuntos. `python build.py` OK; `python test_rapido.py` 579 verificações OK; `normalizar_jsonl.py --check` OK; JSON/JSONL válidos; `compileall` OK nos arquivos de produção.
+
+Registro anterior (mantido para rastreabilidade):
 
 Os oito objetos `no_atual` dos arquivos de consolidação disponíveis coincidem com os respectivos nós do `mapa.json` canônico; portanto, não há alteração desses cards a copiar para a produção. O snapshot de mapa incluído no pacote está desatualizado em CC-1.9 (10 questões/`mapeado` no snapshot versus 9/`em-mapeamento` no canônico). A cópia acessível da ficha CE-4.1, do `00-controle.json` e do `README-RETOMADA.md` ainda não foi conferida contra a nova versão relatada pelo usuário.
 
