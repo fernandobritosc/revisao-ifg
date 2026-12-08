@@ -38,10 +38,16 @@ jobs:
         with:
           enablement: true
 
+      # Publicar apenas o index.html, não a raiz inteira do repositório.
+      - name: Preparar site
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+
       - name: Empacotar site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
   deploy:
     name: Publicar
