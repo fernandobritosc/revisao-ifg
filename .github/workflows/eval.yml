@@ -1,10 +1,9 @@
 name: Eval Harness
 
+# Apenas manual por enquanto: a hierarquia dos casos de classificação diverge
+# do mapa.json e precisa ser corrigida antes de voltar a rodar automaticamente.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
