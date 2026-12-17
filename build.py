@@ -1786,7 +1786,7 @@ function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
     document.body.classList.remove('nav-open');
     menuToggle.setAttribute('aria-expanded', 'false');
   }
-  if (atualizarHash) history.replaceState(null, '', `#${encodeURIComponent(assuntoSelecionado)}`);
+  if (atualizarHash) history.replaceState(null, '', `#${encodeURIComponent(assuntoSelecionado)}/decore`);
   if (voltarTopo) window.scrollTo({top: 0, behavior: 'smooth'});
   return true;
 }
@@ -1808,6 +1808,24 @@ function mostrarVisaoGeral() {
   }
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
+
+// O endereço guarda onde o aluno estava: #ASSUNTO/SECAO.
+function restaurarDoHash() {
+  const cru = decodeURIComponent(location.hash.replace(/^#/, ''));
+  if (!cru) return false;
+  const [id, secao] = cru.split('/');
+  if (!assuntosPorId.has(id)) return false;
+  if (overview) overview.hidden = true;
+  visaoGeralAtiva = false;
+  if (!selecionarAssunto(id, false, false)) return false;
+  const chave = ['materia', 'decore', 'questoes', 'pegadinhas', 'incidencias', 'fontes'].includes(secao)
+    ? secao : 'decore';
+  const card = assuntosPorId.get(id);
+  const alvo = card?.querySelector(`.topic-section-link[data-section-target^="sec-${chave}-"]`);
+  if (alvo) ativarSecao(alvo.dataset.sectionTarget, false);
+  return true;
+}
+window.addEventListener('hashchange', restaurarDoHash);
 
 // A lateral pode sair de cena durante a leitura e voltar com um clique.
 function alternarLateral(recolher) {
@@ -1866,6 +1884,11 @@ function ativarSecao(target, rolar = true) {
     const modo = m.dataset.mode;
     m.classList.toggle('ativo', modo === 'incidencias' ? target.includes('incidencias') : !target.includes('incidencias'));
   });
+  if (assuntoSelecionado && alvo.closest('.topico')?.classList.contains('selecionado')) {
+    const chave = ['materia', 'decore', 'questoes', 'pegadinhas', 'incidencias', 'fontes']
+      .find(k => target.includes('sec-' + k + '-')) || 'decore';
+    history.replaceState(null, '', `#${encodeURIComponent(assuntoSelecionado)}/${chave}`);
+  }
   if (rolar) alvo.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 document.querySelectorAll('.topic-section-link').forEach(botao => {
@@ -2234,15 +2257,14 @@ marcar(botoesScore, b => b.classList.contains('ativo'));
 btnErros.setAttribute('aria-pressed', 'false');
 btnRevisao.setAttribute('aria-pressed', 'false');
 btnHoje?.setAttribute('aria-pressed', 'false');
-// Um refresh sempre abre na visão geral — nunca "cai" dentro de um tópico.
-// O hash antigo é descartado por mostrarVisaoGeral().
-mostrarVisaoGeral();
-// Cada ficha abre na vista "Como decorar" — a matéria e a evidência ficam
-// acessíveis pelas abas, sem empilhar três conteúdos na mesma tela.
+// Refresh volta ao assunto e à seção guardados na URL; sem hash, abre a visão geral.
+if (!restaurarDoHash()) mostrarVisaoGeral();
+// Cada ficha abre em "Como decorar" por padrão; a URL pode sobrescrever a seção.
 document.querySelectorAll('.app-tab,.mode-tab').forEach(b => {
   b.setAttribute('aria-pressed', String(b.classList.contains('ativo')));
 });
 document.querySelectorAll('.cartao').forEach(cartao => {
+  if (cartao.closest('.topico.selecionado')) return;
   const inicial = cartao.querySelector('.topic-section-link[data-section-target^="sec-decore-"]');
   if (inicial) ativarSecao(inicial.dataset.sectionTarget, false);
 });
