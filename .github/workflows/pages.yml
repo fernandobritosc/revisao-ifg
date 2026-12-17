@@ -33,6 +33,9 @@ jobs:
       - name: Teste rápido
         run: python test_rapido.py
 
+      - name: Formato dos cards
+        run: python validar_cards.py
+
       - name: Configurar Pages
         uses: actions/configure-pages@v5
         with:

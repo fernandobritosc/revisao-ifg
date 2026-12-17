@@ -9,8 +9,7 @@ abrir o projeto, a essência está aqui.
 1. O usuário **aprende com questões**, não com PDF. O mapa existe para **revisar e memorizar**.
 2. **Bruto se acumula** (`questoes.jsonl`); **explicação se comprime** (cartão com teto).
 3. **Fonte vem da resolução da questão** — nunca invente artigo, lei, manual ou edição.
-4. Cartão com teto (5 incidências / 7 pegadinhas / 6 parágrafos); excedente em
-   "Ver mais" **dentro dele**. Nunca diga "está no bruto" se estiver no `mapa.json`.
+4. Todo card usa o **formato 2** (§4 e §6), inclusive o de **assunto novo**.
 5. Após qualquer mudança, **rode `python build.py` e confira no navegador** —
    ligando **e desligando** cada filtro.
 
@@ -55,14 +54,28 @@ A hierarquia espelha o edital: `CC-1.1`, `CC-2.3`, `CE-7.5` etc. O edital pulou 
 2. **Gravar o bruto**: acrescente uma linha em `questoes.jsonl` com o texto completo que o usuário colou (`bruto`), mais `id`, `assunto`, `banca`, `ano`, `cargo`, `acerto`, e — quando existirem — `resposta_dada` e `gabarito`. Sem cortes.
    O formato é **um só** (ver §6.1): os dois campos de letra podem ser `null`, mas devem existir na linha. Rode `python normalizar_jsonl.py` depois de acrescentar: ele padroniza a ordem dos campos, cria os `null` que faltarem e falha se houver `id` duplicado. **Nunca edite o campo `bruto` com esse script** — ele não toca no conteúdo, só no formato.
 3. **Classificar**: escolha o nó do edital (`id` no `mapa.json`). Se não houver nó adequado, crie um com numeração coerente e avise.
+**Assunto novo** (sem card): siga os mesmos passos e já crie o card no formato 2.
+
 4. **Comparar o núcleo** com as `incidencias` existentes do nó:
    - **Mesmo núcleo com palavras diferentes** → some `+1` em `vezes`, inclua o ID em `questoes` e registre a variação curta se trouxer nuance nova. **Não crie outro ponto.**
    - **Núcleo novo** → crie incidência com `vezes: 1`.
 5. **Atualizar** `questoes`, `erros`, `fontes`. **Não digite `questoes_lista`**: desde a mudança do `build.py`, a lista de "Questões" de cada card é **derivada do `questoes.jsonl`** pelo campo `assunto` — o `mapa.json` é a fonte do texto, o bruto é a fonte das questões. Digitar as duas coisas à mão é o que gerava divergência de formato entre `#2016286` (nas incidências) e `#2016286 · AOCP 2022 · …` (na lista). Se existir uma linha legada no `mapa.json` cujo ID não esteja no bruto, o build a preserva no fim, para nada se perder.
-6. **Garantir o bloco `decore`** com `chave`, `truque`, `erro` e a `explicacao` curta (3–4 parágrafos, com sigla quando ajudar). É obrigatório para todo card com incidência.
-7. **Fechar**: `python build.py`. Nunca escreva HTML na mão.
+6. **Reescrever o card no formato 2** (`"formato": 2`). Não emende: junte o que já havia com a questão nova.
+   - `materia`: é onde o aluno ENTENDE. De 1 a 4 blocos `{titulo, regra, porque, exemplo, cai_assim}`, até 240 caracteres por campo.
+     Ideia repetida melhora o bloco existente. O exemplo ilustra e não acrescenta regra. O porquê vem da resolução.
+     Se o assunto não couber em 4 blocos, proponha dividi-lo em subtópicos.
+   - `mapa`: `{centro, ramos: [{titulo, itens, ordem?, alerta?}]}`. De 2 a 5 ramos, até 5 itens de 40 caracteres.
+     Só palavras-chave, sem frases. `ordem` para sequência; `alerta` para o que a banca troca.
+   - `explicacao`: resumo de até 4 linhas de 200 caracteres, a regra central primeiro.
+   - `decore`: `chave`, `truque`, `erro`. `pegadinhas`: até 4, que façam sentido sem a questão na frente.
+   - `pergunta`: `{pergunta, resposta}`, uma pergunta curta.
+   - Se errou: `meu_erro`: `{questao, marquei, por_que, certa, como_nao_cair}`.
+   - Nunca escreva "gabarito A" nem anotação interna no card.
+   - Estes limites substituem os tetos das regras 4 e da seção 5 nos cards do formato 2.
+7. **Fechar**: `python validar_cards.py` e `python build.py`. Se o validador reprovar, corrija antes de enviar. Nunca escreva HTML na mão.
 8. **Deploy**: envie as alterações ao repositório remoto (`git add -A`, `git commit`, `git push`) para o GitHub Pages refletir a mudança; faça isso antes de responder.
-9. **Responder** ao usuário dizendo: onde a questão caiu, o que foi fundido ou criado, e a contagem atual. Nada mais.
+9. **Responder ensinando.** Se errou: o que marcou, por que está errado, qual a certa e como não cair de novo.
+   Depois, em uma linha, onde a questão foi registrada. Termine com a `pergunta`, sem mostrar a resposta.
 
 Status: `nao-mapeado` → `em-mapeamento` → `mapeado`. Só mude para `mapeado` quando o usuário disser explicitamente `fechou <id>`.
 
@@ -100,15 +113,10 @@ eventual, nunca como fonte do cartão.
 ## 5. Regras de volume e memória (usuário tem TDH)
 
 - Bruto se acumula; explicação se comprime.
-- Cartão com **teto fixo**: no máximo **5 incidências visíveis** (sempre as de maior `vezes`), **7 pegadinhas** e **6 parágrafos** de explicação. O excesso de incidências e de pegadinhas aparece numa cauda recolhida ("Ver mais N...") **dentro do próprio cartão**, nunca atrás de aviso que diga "no arquivo bruto". Nada é apagado: o texto integral da questão está no `questoes.jsonl`.
-- **Os parágrafos visíveis são os de maior relevância**, não os primeiros digitados. Ordem: incidência com `vezes` alta → erro recente do usuário → mudança normativa nova (ex.: EC 138/2025) → o restante. Ao acrescentar um parágrafo, **reordene o array `explicacao`** para manter os 6 mais importantes no topo. (`CC-2.1` já está nessa ordem.)
-- **Como a incidência aparece no cartão (é o que o `build.py` faz):** as **5 incidências de maior `vezes`** ficam visíveis; todas as demais vão para a cauda `Ver mais N ponto(s) de menor incidência`, **dentro** do cartão. Não existe filtro escondendo `1x`: se um ponto entrou no `mapa.json`, ele é renderizado — visível ou na cauda.
-  - Um ponto `1x` **pode** ficar visível, mas só se estiver entre os 5 maiores. Ainda assim, prefira **fundir** num núcleo existente (somando `vezes` e o ID) em vez de abrir ponto novo: ponto `1x` só vale linha própria quando traz um **núcleo claramente distinto**.
-  - Ao passar de ~7 incidências num assunto, agrupe as `1x` numa incidência única do tipo "caiu uma vez" com os IDs — o cartão continua enxuto sem que a regra escrita minta para quem vier depois.
+- O tamanho do card é o do **formato 2** (§4, passo 6), conferido por `validar_cards.py`.
+- Incidências continuam registradas: as 5 maiores ficam visíveis e as demais em "Ver mais".
 - Não existe limite de questões: cada uma gera uma linha no bruto. Quem cresce é o arquivo, não o cartão.
 - **Saturação:** depois de ~25–30 questões no mesmo assunto, se a maioria apenas reconfirma núcleos já registrados, diga ao usuário que o assunto está mapeado e sugira `fechou <id>` — parar de questionalo é parte do método.
-- Toda explicação tem âncora visual: **CHAVE** (conceito), **TRUQUE** (sigla/regra), **ERRO CLÁSSICO** (pegadinha principal).
-- Frases curtas, termos em negrito, sigla quando possível. Nada de parágrafos longos de teoria.
 - O botão **⚡ Revisão rápida (3+ vezes)** filtra só o que caiu 3+ vezes e esconde tudo que não é âncora. É a visão de revisão do usuário.
 - Incidência decide prioridade: o que caiu 5 vezes vem primeiro; 1 ou 2 vezes pode ser ignorado na revisão final.
 
@@ -150,35 +158,105 @@ Estes erros já aconteceram e o usuário os pegou. Não repita:
   contadores zerados, toggles que não abrem e `innerText` com IDs indevidos. Teste
   cada filtro **liga e desliga**, não só liga.
 
-## 6. Formato de dados — modelo canônico
+## 6. Formato de dados — modelo canônico (formato 2)
 
-Exemplo simplificado (valores reais e atualizados sempre em `mapa.json`), use como referência de formato:
+Exemplo abreviado do CE-7.5 (um item por lista):
 
 ```json
 {
-  "id": "CE-1.1",
-  "titulo": "Aspectos gerais da redação oficial",
+  "id": "CE-7.5",
+  "titulo": "Recrutamento e seleção",
   "status": "em-mapeamento",
-  "questoes": 7,
+  "questoes": 3,
   "erros": 1,
+  "revisado_em": null,
   "decore": {
-    "chave": "CLAREZA + IMPERSOALIDADE",
-    "truque": "C-O-C-C-I-F-N = Clareza, Objetividade, Concisão, Coesão, Impessoalidade, Formalidade, Norma-padrão",
-    "erro": "Culta ≠ rebuscada. Nunca aceite 'estilo', 'originalidade', 'detalhamento', 'pessoalidade' ou figuras literárias. O certo é C: consulta ao dicionário."
+    "chave": "RECRUTAR = ATRAIR · SELECIONAR = FILTRAR",
+    "truque": "Público: Necessidade → Vaga → Edital → Inscrições → Homologação",
+    "erro": "Provas, admissão ou estágio probatório dentro de 'recrutamento'."
   },
-  "explicacao": ["parágrafo curto 1", "parágrafo curto 2"],
+  "explicacao": [
+    "Recrutamento atrai candidatos; seleção escolhe entre eles."
+  ],
   "incidencias": [
     {
-      "texto": "Lista dos 7 atributos do MRPR (C-O-C-C-I-F-N)",
-      "vezes": 3,
-      "questoes": ["#3803997", "#3563761", "#3564013"]
+      "texto": "Recrutamento externo: candidatos vindos de fora preenchem a vaga e agregam novas habilidades, perspectivas e renovação",
+      "vezes": 1,
+      "questoes": [
+        "#3255257"
+      ]
     }
   ],
-  "pegadinhas": ["pegadinha curta"],
+  "pegadinhas": [
+    "Admissão ou estágio probatório não são recrutamento."
+  ],
   "questoes_lista": [],
   "fora_do_resumo": [],
-  "fontes": ["MRPR 3ª ed., item 3.1", "MRPR 3ª ed., item 3.6", "CF/88 art. 37"],
-  "notas": "Contexto opcional."
+  "fontes": [
+    "Questão #3255257 — Instituto AOCP 2023; recrutamento externo"
+  ],
+  "formato": 2,
+  "meu_erro": {
+    "questao": "#2868429",
+    "marquei": "A — sequência que vai até o estágio probatório",
+    "por_que": "Começa certo, mas inclui admissão e estágio probatório, que já passaram do recrutamento.",
+    "certa": "C — da necessidade à homologação das inscrições",
+    "como_nao_cair": "Leia até o FIM da alternativa: admissão ou estágio = passou do ponto."
+  },
+  "pergunta": {
+    "pergunta": "No setor público, qual é a última fase do recrutamento citada na questão?",
+    "resposta": "A homologação das inscrições."
+  },
+  "materia": [
+    {
+      "titulo": "Recrutamento × seleção",
+      "regra": "Recrutar é atrair candidatos; selecionar é escolher entre eles.",
+      "porque": "O recrutamento aumenta a entrada; a seleção filtra.",
+      "exemplo": "Publicar edital e receber inscrições é recrutar. Aplicar prova e classificar é selecionar.",
+      "cai_assim": "Prova, entrevista ou teste aparecem como se fossem recrutamento."
+    }
+  ],
+  "mapa": {
+    "centro": "RECRUTAR = ATRAIR",
+    "ramos": [
+      {
+        "titulo": "Público (em ordem)",
+        "ordem": true,
+        "itens": [
+          "Necessidade",
+          "Vaga em lei",
+          "Edital",
+          "Inscrições",
+          "Homologação"
+        ]
+      },
+      {
+        "titulo": "Interno",
+        "itens": [
+          "Já conhecidos",
+          "Treinados e avaliados",
+          "Motiva"
+        ]
+      },
+      {
+        "titulo": "Externo",
+        "itens": [
+          "Ideias novas",
+          "Custa e demora mais",
+          "Pode descontentar"
+        ]
+      },
+      {
+        "titulo": "NÃO é recrutar",
+        "alerta": true,
+        "itens": [
+          "Prova e entrevista",
+          "Admissão",
+          "Estágio probatório"
+        ]
+      }
+    ]
+  }
 }
 ```
 

@@ -1,3 +1,7 @@
+# Revisão IFG
+
+Antes de registrar questão ou mexer em card, leia e siga `AGENTS.md`. Para este projeto, ele vale mais que as instruções genéricas abaixo.
+
 # Ruflo — Claude Code Configuration
 
 ## Rules

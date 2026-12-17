@@ -13,8 +13,8 @@ Use para trabalhar em `C:\IFG\revisao-ifg`.
 3. Gravar bruto em `questoes.jsonl`.
 4. Classificar no no do edital.
 5. Fundir mesmo nucleo (`+1`, ID, nuance) ou criar incidencia.
-6. Atualizar `questoes`, `erros`, `fontes`, `decore`, `explicacao`.
-7. `python normalizar_jsonl.py`, `python build.py`, `python test_rapido.py`.
+6. Atualizar `questoes`, `erros`, `fontes` e reescrever o card no formato 2 (`AGENTS.md` §4), inclusive em assunto novo.
+7. `python normalizar_jsonl.py`, `python validar_cards.py`, `python build.py`, `python test_rapido.py`. Se errou, responder ensinando o erro.
 8. git commit/push.
 9. **harness**: se erro recorrente, propor patch; humano aprova.
 

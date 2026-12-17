@@ -1319,7 +1319,7 @@
                 "Chamar premiação financeira por metas individuais de Teoria Y (erro meu em #3626127: marquei B; gabarito C) — Y é autonomia, participação e desenvolvimento.",
                 "Confundir realização com poder (comando/influência) ou afiliação (aprovação dos pares): realização é desafio difícil + reconhecimento.",
                 "Trocar os componentes da motivação por técnicas (participação, desafio, autonomia) ou por controle/supervisão: são intensidade, direção e persistência (erro meu #2853353).",
-                  "Dizer que satisfação depende dos higiênicos: Herzberg = motivacionais elevam satisfação, higiênicos só evitam insatisfação (erro #3145583)."
+                "Dizer que satisfação depende dos higiênicos: Herzberg = motivacionais elevam satisfação, higiênicos só evitam insatisfação (erro #3145583)."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
@@ -1344,16 +1344,15 @@
               "erros": 1,
               "revisado_em": null,
               "decore": {
-                "chave": "RECRUTAMENTO INTERNO × EXTERNO",
-                "truque": "Dentro = interno: conhecidos, treinados, avaliados, motiva; fora = externo: novos talentos; setor público = concurso; recrutamento divulga/chama, seleção filtra/escolhe",
-                "erro": "Trocar vantagens/custos; confundir recrutamento com seleção/pós-contratação; achar que descrição de cargos não influi; anúncios/agências/escolas são externas"
+                "chave": "RECRUTAR = ATRAIR · SELECIONAR = FILTRAR",
+                "truque": "Público: Necessidade → Vaga → Edital → Inscrições → Homologação",
+                "erro": "Provas, admissão ou estágio probatório dentro de 'recrutamento'."
               },
               "explicacao": [
-                "Recrutamento externo funciona com candidatos vindos de fora. Havendo vaga, a organização procura preenchê-la com pessoas estranhas, ou seja, candidatos externos (Chiavenato, 2025).",
-                "No mercado em procura, a empresa busca ativamente novos colaboradores fora: isso traz novas habilidades, perspectivas inovadoras e pode rejuvenescender a força de trabalho.",
-                "A estratégia pode ser mais cara e demorada e causar descontentamento entre os atuais, mas é a adequada para agregar novos talentos; por isso o gabarito é A.",
-                "Downsizing reduz empregados para cortar custos; promoção interna é recrutamento interno; esperar ou evitar contratações perde oportunidades e sobrecarrega a equipe atual.",
-                "Recrutamento interno: candidatos já conhecidos, treinados e avaliados quanto ao desempenho; melhor aproveitamento e motivação. A descrição de cargos relaciona tarefas, deveres e responsabilidades e influi no recrutamento."
+                "Recrutamento atrai candidatos; seleção escolhe entre eles.",
+                "No setor público: necessidade → vaga prevista em lei → edital → inscrições → homologação das inscrições.",
+                "Interno: gente já conhecida, treinada e avaliada; motiva.",
+                "Externo: gente de fora; traz novas habilidades, mas custa mais, demora e pode descontentar quem já está."
               ],
               "incidencias": [
                 {
@@ -1379,25 +1378,104 @@
                 }
               ],
               "pegadinhas": [
-                "Confundir `mercado em procura` com escassez de mão de obra e priorizar promoção interna — gabarito A.",
-                "Escolher `downsizing` — redução de empregados para cortar custos, não recrutamento.",
-                "Esperar o melhor momento ou evitar contratações — perda de oportunidades e sobrecarga da equipe.",
-                "Achar que recrutamento externo é só caro e demorado — ignora novas habilidades e inovação.",
-                "`externo motiva desenvolvimento` — quem motiva é o interno; `externo baixo custo e aproveita capital intelectual` — é mais custoso/oneroso e não aproveita o capital interno.",
-                "`descrição de cargos não influi` — influi; `anúncios, agências, escolas/universidades` são técnicas externas, não internas.",
-                "Confundir `recrutamento` com `seleção` — recrutamento divulga/chama; seleção filtra/escolhe/decide.",
-                "Incluir `estágio probatório`, `adaptação`, `aprendizagem no cargo`, `análise de currículo`, `entrevista`, `testes psicológicos` como fases do recrutamento — são seleção/pós-contratação; gabarito C."
+                "Admissão ou estágio probatório não são recrutamento.",
+                "Dizer que o recrutamento externo motiva os atuais: quem motiva é o interno.",
+                "Anúncios, agências e universidades são técnicas externas.",
+                "Downsizing é corte de pessoal, não recrutamento."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
               "fontes": [
-                "Questão #3255257 — Instituto AOCP 2023 — gabarito A; recrutamento externo",
-                "Questão #2029849 — Instituto AOCP 2022 — gabarito C; vantagens do recrutamento interno; descrição de cargos; técnicas externas",
-                "Questão #2868429 — Instituto AOCP 2022 — gabarito C; fases do recrutamento no setor público; usuário A `acerto=false`; CF/1988 art. 37, II; Chiavenato 2014 (recrutamento × seleção)",
+                "Questão #3255257 — Instituto AOCP 2023; recrutamento externo",
+                "Questão #2029849 — Instituto AOCP 2022; vantagens do recrutamento interno; descrição de cargos; técnicas externas",
                 "CF/88 art. 37, II — investidura depende de aprovação prévia em concurso público",
                 "CHIAVENATO, Idalberto. Recursos humanos: o capital humano das organizações. 11. ed. [3ª Reimp.]. São Paulo: Atlas, 2025.",
-                "CHIAVENATO, Idalberto. Gestão de pessoas. 3.ed. Rio de Janeiro: Elsevier, 2010."
-              ]
+                "CHIAVENATO, Idalberto. Gestão de pessoas. 3.ed. Rio de Janeiro: Elsevier, 2010.",
+                "Questão #2868429 — Instituto AOCP 2022; fases do recrutamento no setor público; CF/88 art. 37, II"
+              ],
+              "formato": 2,
+              "meu_erro": {
+                "questao": "#2868429",
+                "marquei": "A — sequência que vai até o estágio probatório",
+                "por_que": "Começa certo, mas inclui admissão e estágio probatório, que já passaram do recrutamento.",
+                "certa": "C — da necessidade à homologação das inscrições",
+                "como_nao_cair": "Leia até o FIM da alternativa: admissão ou estágio = passou do ponto."
+              },
+              "pergunta": {
+                "pergunta": "No setor público, qual é a última fase do recrutamento citada na questão?",
+                "resposta": "A homologação das inscrições."
+              },
+              "materia": [
+                {
+                  "titulo": "Recrutamento × seleção",
+                  "regra": "Recrutar é atrair candidatos; selecionar é escolher entre eles.",
+                  "porque": "O recrutamento aumenta a entrada; a seleção filtra.",
+                  "exemplo": "Publicar edital e receber inscrições é recrutar. Aplicar prova e classificar é selecionar.",
+                  "cai_assim": "Prova, entrevista ou teste aparecem como se fossem recrutamento."
+                },
+                {
+                  "titulo": "Fases no setor público",
+                  "regra": "Necessidade → vaga prevista em lei → edital → inscrições → homologação das inscrições.",
+                  "porque": "O ingresso depende, em regra, de concurso (CF, art. 37, II), e o concurso precisa atrair os candidatos antes de avaliá-los.",
+                  "exemplo": "Um órgão constata a falta de pessoal, confirma a vaga, publica o edital, recebe e homologa as inscrições.",
+                  "cai_assim": "A alternativa começa certa e termina em admissão ou estágio probatório."
+                },
+                {
+                  "titulo": "Recrutamento interno",
+                  "regra": "Preenche a vaga com quem já está na organização.",
+                  "porque": "São pessoas já conhecidas, treinadas e avaliadas, e a chance de crescer motiva.",
+                  "exemplo": "Promover um servidor da própria equipe.",
+                  "cai_assim": "Vantagens do interno são atribuídas ao externo."
+                },
+                {
+                  "titulo": "Recrutamento externo",
+                  "regra": "Busca candidatos de fora da organização.",
+                  "porque": "Traz habilidades e perspectivas novas, mas pode custar mais, demorar e descontentar quem já está.",
+                  "exemplo": "Abrir a vaga a quem não trabalha na organização.",
+                  "cai_assim": "Dizem que é barato ou que aproveita o capital interno."
+                }
+              ],
+              "mapa": {
+                "centro": "RECRUTAR = ATRAIR",
+                "ramos": [
+                  {
+                    "titulo": "Público (em ordem)",
+                    "ordem": true,
+                    "itens": [
+                      "Necessidade",
+                      "Vaga em lei",
+                      "Edital",
+                      "Inscrições",
+                      "Homologação"
+                    ]
+                  },
+                  {
+                    "titulo": "Interno",
+                    "itens": [
+                      "Já conhecidos",
+                      "Treinados e avaliados",
+                      "Motiva"
+                    ]
+                  },
+                  {
+                    "titulo": "Externo",
+                    "itens": [
+                      "Ideias novas",
+                      "Custa e demora mais",
+                      "Pode descontentar"
+                    ]
+                  },
+                  {
+                    "titulo": "NÃO é recrutar",
+                    "alerta": true,
+                    "itens": [
+                      "Prova e entrevista",
+                      "Admissão",
+                      "Estágio probatório"
+                    ]
+                  }
+                ]
+              }
             },
             {
               "id": "CE-7.6",

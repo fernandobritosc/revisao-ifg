@@ -540,6 +540,39 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     else:
         memoria_html = ''
 
+    mapa = node.get("mapa")
+    if mapa:
+        ramos = ""
+        for r in mapa.get("ramos", []):
+            tag = "ol" if r.get("ordem") else "ul"
+            itens = "".join(f"<li>{esc(i)}</li>" for i in r.get("itens", []))
+            alerta = " alerta" if r.get("alerta") else ""
+            ramos += f'<div class="mm-ramo{alerta}"><h4>{esc(r.get("titulo", ""))}</h4><{tag}>{itens}</{tag}></div>'
+        estilo = (
+            "<style>.mm{text-align:center}.mm-centro{display:inline-block;padding:12px 22px;border:3px solid currentColor;border-radius:99px;font-weight:800}"
+            ".mm-tronco{width:3px;height:22px;background:currentColor;margin:auto;opacity:.4}"
+            ".mm-ramos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;border-top:3px solid rgba(128,128,128,.4);padding-top:14px;text-align:left}"
+            ".mm-ramo{border:1px solid rgba(128,128,128,.4);border-top:5px solid #2f7d5b;border-radius:10px;padding:10px 12px}"
+            ".mm-ramo.alerta{border-top-color:#c0392b}.mm-ramo h4{margin:0 0 6px}.mm-ramo ul,.mm-ramo ol{margin:0;padding-left:18px}</style>"
+        )
+        memoria_html = (
+            f'<div class="study-board">{estilo}<div class="study-board-head"><strong>Mapa mental</strong></div>'
+            f'<div class="mm"><div class="mm-centro">{esc(mapa.get("centro", ""))}</div><div class="mm-tronco"></div>'
+            f'<div class="mm-ramos">{ramos}</div></div></div>'
+        )
+
+    meu_erro = node.get("meu_erro")
+    if meu_erro:
+        linhas_erro = "".join(
+            f"<p><b>{rotulo}:</b> {esc(meu_erro.get(k, ''))}</p>"
+            for rotulo, k in (("Marquei", "marquei"), ("Por que está errado", "por_que"),
+                              ("Certa", "certa"), ("Para não cair de novo", "como_nao_cair"))
+        )
+        memoria_html = (
+            '<div class="study-board"><div class="study-board-head"><strong>Seu último erro</strong>'
+            f'<span>{esc(meu_erro.get("questao", ""))}</span></div>{linhas_erro}</div>' + memoria_html
+        )
+
     # --- Incidence dashboard with filters ---
     inc_dashboard = ""
     if tem_incidencias:
@@ -592,7 +625,16 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
 
     # --- Recall quiz ---
     recall_html = ""
-    if tem_decore:
+    pergunta = node.get("pergunta")
+    if pergunta:
+        recall_html = (
+            f'<div class="recall" id="recall-{prefixo}"><div>'
+            '<div class="recall-label">Teste de lembrança · sem olhar</div>'
+            f'<div class="recall-question">{esc(pergunta.get("pergunta", ""))}</div>'
+            f'<div class="recall-answer">{esc(pergunta.get("resposta", ""))}</div></div>'
+            '<button class="reveal" type="button" aria-expanded="false">Revelar resposta</button></div>'
+        )
+    elif tem_decore:
         # O teste recupera o conceito-âncora, curto; a resposta só aparece ao revelar.
         resposta = (
             str(decore.get("chave") or "").strip()
@@ -687,6 +729,19 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     else:
         materia_corpo = '<p class="vazio">Sem explicações cadastradas para este assunto.</p>'
 
+    blocos = node.get("materia")
+    if blocos:
+        materia_corpo = "<div class='lesson-list'>" + "".join(
+            '<article class="lesson-card"><div class="lesson-card-head">'
+            f'<span class="lesson-number">{i:02d}</span><div><h3>{esc(b.get("titulo", ""))}</h3></div></div>'
+            '<div class="lesson-copy">' + "".join(
+                f'<p><b>{rotulo}:</b> {_negrito(b.get(k, ""))}</p>'
+                for rotulo, k in (("Regra", "regra"), ("Por quê", "porque"),
+                                  ("Exemplo", "exemplo"), ("Cai assim", "cai_assim"))
+            ) + '</div></article>'
+            for i, b in enumerate(blocos, 1)
+        ) + "</div>"
+
     questoes_registros = _registros_do_assunto(node, bruto)
     questoes_corpo = _lista_marcada(questoes_registros, "Nenhuma questão colada ainda.")
     pegadinhas = [str(p) for p in (node.get("pegadinhas") or []) if str(p).strip()]
@@ -716,7 +771,7 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     sec_decore = _secao(
         "decore", "Como decorar", "COMO DECORAR · EM BLOCOS",
         "Entenda a regra. Depois, memorize.",
-        "Três âncoras curtas e diferentes — conceito, regra e pegadinha — e uma pergunta para você recuperar o conceito de memória antes de revelar.",
+        "Veja o mapa, feche os olhos e reconstrua os ramos. Depois responda à pergunta antes de revelar.",
         (memoria_html or '<p class="vazio">Sem material de memorização cadastrado.</p>')
         + recall_html,
     )
