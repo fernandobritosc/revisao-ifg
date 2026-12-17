@@ -1340,26 +1340,27 @@
               "id": "CE-7.5",
               "titulo": "Recrutamento e seleção",
               "status": "em-mapeamento",
-              "questoes": 5,
+              "questoes": 6,
               "erros": 1,
               "revisado_em": null,
               "decore": {
                 "chave": "RECRUTAR = ATRAIR · OFERTA = VAGAS > PESSOAS",
                 "truque": "Público: Necessidade → Vaga → Edital → Inscrições → Homologação · Oferta: vagas > pessoas, interno; procura: vagas < pessoas, externo",
-                "erro": "Provas/admissão dentro de recrutamento; confundir MT com MRH ou inverter oferta e procura."
+                "erro": "Provas/admissão dentro de recrutamento; confundir MT com MRH; inverter oferta/procura; dizer que externo reduz custo."
               },
               "explicacao": [
                 "Recrutamento atrai candidatos; seleção escolhe entre eles.",
                 "No setor público: necessidade → vaga prevista em lei → edital → inscrições → homologação das inscrições.",
-                "Interno: gente já conhecida, treinada e avaliada; motiva. Externo: gente de fora; traz habilidades, mas custa mais, demora e pode descontentar.",
+                "Interno: gente já conhecida, treinada e avaliada; motiva. Externo: gente de fora; traz habilidades, mas custa mais, demora, é menos seguro e pode descontentar.",
                 "MT em oferta: mais vagas, recrutamento interno, pessoas/bem-estar. MT em procura: vagas escassas, sem competição, recrutamento externo/substituição. MRH em oferta: seleção rígida."
               ],
               "incidencias": [
                 {
-                  "texto": "Recrutamento externo: candidatos vindos de fora preenchem a vaga e agregam novas habilidades, perspectivas e renovação",
-                  "vezes": 1,
+                  "texto": "Recrutamento externo: candidatos vindos de fora preenchem a vaga e agregam novas habilidades, perspectivas e renovação; desvantagens: mais caro, mais demorado, menos seguro e aumenta custo de orientação",
+                  "vezes": 2,
                   "questoes": [
-                    "#3255257"
+                    "#3255257",
+                    "#2095562"
                   ]
                 },
                 {
@@ -1389,7 +1390,9 @@
                 "Admissão ou estágio probatório não são recrutamento; variedade não é padronizar fases.",
                 "Anúncios, agências e universidades são externas; externo não motiva quem já está.",
                 "MT em oferta não traz seleção rígida: rigor é no MRH em oferta; MT em procura não é orientação para pessoas/bem-estar.",
-                "Downsizing é corte; recrutamento moderno foca capital humano, não rotina burocrática."
+                "Downsizing é corte; recrutamento moderno foca capital humano, não rotina burocrática.",
+                "Afirmar que recrutamento externo diminui custos de orientação — aumenta custos; é mais caro, demorado e menos seguro.",
+                "Rotatividade = entradas e saídas; absenteísmo = faltas e atrasos; recrutamento interno = promover/transferir."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
@@ -1404,6 +1407,9 @@
                 "Questão #2174387 — Instituto AOCP 2022; MT oferta × MT procura; relações com recrutamento interno/externo e bem-estar; Chiavenato 2015",
                 "CHIAVENATO, Idalberto. Administração nos novos tempos. 4. ed. São Paulo: Atlas, 2020.",
                 "CHIAVENATO, Idalberto. Introdução à teoria geral da administração. 7. ed. Rio de Janeiro: Elsevier, 2015.",
+                "Questão #2095562 — Instituto AOCP 2022; desvantagens do recrutamento externo; rotatividade; absenteísmo; recrutamento interno",
+                "CHIAVENATO, Idalberto. Planejamento, recrutamento e seleção de pessoal. 8. ed. Barueri: Manole, 2015.",
+                "VILAS BOAS, Ana Alice; ANDRADE, Rui Otávio Bernardes. Gestão estratégica de pessoas. Rio de Janeiro: Elsevier, 2009, p. 38.",
                 "LACOMBE, Francisco José Masset. Recursos humanos: princípios e tendências. São Paulo: Saraiva Educação, 2021."
               ],
               "formato": 2,
@@ -1415,8 +1421,8 @@
                 "como_nao_cair": "Leia até o FIM da alternativa: admissão ou estágio = passou do ponto."
               },
               "pergunta": {
-                "pergunta": "No mercado de trabalho em procura, quem concorre pelas vagas?",
-                "resposta": "Os candidatos; as empresas não competem entre si."
+                "pergunta": "Qual é uma desvantagem do recrutamento externo?",
+                "resposta": "Maior custo de orientação; é mais caro, demorado e menos seguro."
               },
               "materia": [
                 {
@@ -1436,9 +1442,9 @@
                 {
                   "titulo": "Interno × externo",
                   "regra": "Interno preenche com quem já está; externo busca candidatos de fora.",
-                  "porque": "Interno aproveita gente conhecida, treinada e avaliada e motiva; externo traz habilidades novas, mas custa mais e pode descontentar.",
-                  "exemplo": "Promover um servidor da equipe ou abrir a vaga a quem não trabalha na organização.",
-                  "cai_assim": "Atribuem ao externo as vantagens do interno ou dizem que externo é barato."
+                  "porque": "Interno aproveita gente conhecida, treinada e avaliada e motiva; externo traz habilidades novas, mas custa mais, demora e é menos seguro.",
+                  "exemplo": "Promover da equipe ou contratar de fora, com maior custo de orientação.",
+                  "cai_assim": "Dizer que externo reduz custos de orientação — é desvantagem; externo é mais caro."
                 },
                 {
                   "titulo": "Mercado de trabalho",
@@ -1474,8 +1480,9 @@
                     "titulo": "Externo",
                     "itens": [
                       "Ideias novas",
-                      "Custa e demora mais",
-                      "Pode descontentar"
+                      "Mais caro e demorado",
+                      "Menos seguro",
+                      "Custo de orientação ↑"
                     ]
                   },
                   {
