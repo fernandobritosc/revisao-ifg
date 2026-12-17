@@ -540,14 +540,10 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     else:
         memoria_html = ''
 
-    mapa = node.get("mapa")
-    if mapa:
-        ramos = ""
-        for r in mapa.get("ramos", []):
-            tag = "ol" if r.get("ordem") else "ul"
-            itens = "".join(f"<li>{esc(i)}</li>" for i in r.get("itens", []))
-            alerta = " alerta" if r.get("alerta") else ""
-            ramos += f'<div class="mm-ramo{alerta}"><h4>{esc(r.get("titulo", ""))}</h4><{tag}>{itens}</{tag}></div>'
+    mapas = node.get("mapas")
+    if not isinstance(mapas, list) or not mapas:
+        mapas = [node.get("mapa")] if node.get("mapa") else []
+    if mapas:
         estilo = (
             "<style>.mm{text-align:center}.mm-centro{display:inline-block;padding:12px 22px;border:3px solid currentColor;border-radius:99px;font-weight:800}"
             ".mm-tronco{width:3px;height:22px;background:currentColor;margin:auto;opacity:.4}"
@@ -555,11 +551,28 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
             ".mm-ramo{border:1px solid rgba(128,128,128,.4);border-top:5px solid #2f7d5b;border-radius:10px;padding:10px 12px}"
             ".mm-ramo.alerta{border-top-color:#c0392b}.mm-ramo h4{margin:0 0 6px}.mm-ramo ul,.mm-ramo ol{margin:0;padding-left:18px}</style>"
         )
-        memoria_html = (
-            f'<div class="study-board">{estilo}<div class="study-board-head"><strong>Mapa mental</strong></div>'
-            f'<div class="mm"><div class="mm-centro">{esc(mapa.get("centro", ""))}</div><div class="mm-tronco"></div>'
-            f'<div class="mm-ramos">{ramos}</div></div></div>'
-        )
+        pedacos = []
+        for indice, mapa in enumerate(mapas, 1):
+            if not isinstance(mapa, dict):
+                continue
+            ramos = ""
+            for r in mapa.get("ramos", []):
+                tag = "ol" if r.get("ordem") else "ul"
+                itens = "".join(f"<li>{esc(i)}</li>" for i in r.get("itens", []))
+                alerta = " alerta" if r.get("alerta") else ""
+                ramos += f'<div class="mm-ramo{alerta}"><h4>{esc(r.get("titulo", ""))}</h4><{tag}>{itens}</{tag}></div>'
+            titulo = str(mapa.get("titulo") or "").strip()
+            rotulo = (
+                f"Mapa mental: {esc(titulo)}" if titulo
+                else ("Mapa mental" if len(mapas) == 1 else f"Mapa mental {indice}")
+            )
+            pedacos.append(
+                f'<div class="study-board">{estilo if indice == 1 else ""}'
+                f'<div class="study-board-head"><strong>{rotulo}</strong></div>'
+                f'<div class="mm"><div class="mm-centro">{esc(mapa.get("centro", ""))}</div><div class="mm-tronco"></div>'
+                f'<div class="mm-ramos">{ramos}</div></div></div>'
+            )
+        memoria_html = "".join(pedacos)
 
     meu_erro = node.get("meu_erro")
     if meu_erro:

@@ -16,6 +16,25 @@ def nos(o):
             yield from nos(v)
 
 
+def mapa_ok(m):
+    if not isinstance(m, dict):
+        return False
+    titulo = str(m.get("titulo") or "")
+    if len(titulo) > 60:
+        return False
+    ramos = m.get("ramos", [])
+    return (
+        bool(str(m.get("centro") or "").strip())
+        and 2 <= len(ramos) <= 5
+        and all(
+            isinstance(r, dict)
+            and 1 <= len(r.get("itens", [])) <= 5
+            and all(len(str(x)) <= 40 for x in r.get("itens", []))
+            for r in ramos
+        )
+    )
+
+
 def main():
     with open("mapa.json", encoding="utf-8") as f:
         mapa = json.load(f)
@@ -47,9 +66,11 @@ def main():
         textos = [str(t) for b in blocos for t in b.values()]
         if any(len(t) > 240 or PROIBIDO.search(t) for t in textos):
             falhas.append(f"{i}: texto da materia longo demais ou com anotacao interna")
-        ramos = n.get("mapa", {}).get("ramos", [])
-        if (not n.get("mapa", {}).get("centro") or not 2 <= len(ramos) <= 5
-                or any(not 1 <= len(r.get("itens", [])) <= 5 or any(len(x) > 40 for x in r["itens"]) for r in ramos)):
+        mapas = n.get("mapas")
+        if isinstance(mapas, list):
+            if not mapas or any(not mapa_ok(m) for m in mapas):
+                falhas.append(f"{i}: mapas precisa de 1+ mapas com centro e 2 a 5 ramos curtos")
+        elif not mapa_ok(n.get("mapa")):
             falhas.append(f"{i}: mapa precisa de centro e 2 a 5 ramos com itens curtos")
         if not n.get("pergunta"):
             falhas.append(f"{i}: falta a pergunta de lembranca")

@@ -66,6 +66,7 @@ A hierarquia espelha o edital: `CC-1.1`, `CC-2.3`, `CE-7.5` etc. O edital pulou 
      Se o assunto não couber em 4 blocos, proponha dividi-lo em subtópicos.
    - `mapa`: `{centro, ramos: [{titulo, itens, ordem?, alerta?}]}`. De 2 a 5 ramos, até 5 itens de 40 caracteres.
      Só palavras-chave, sem frases. `ordem` para sequência; `alerta` para o que a banca troca.
+   - Se a ideia não couber no mapa existente, use `mapas: [{titulo?, centro, ramos}, ...]`: cada mapa segue os mesmos limites e aparece com seu título em `Como decorar`. Não jogue assunto sem relação dentro de um mapa só para caber. `mapa` continua valendo quando há um único mapa.
    - `explicacao`: resumo de até 4 linhas de 200 caracteres, a regra central primeiro.
    - `decore`: `chave`, `truque`, `erro`. `pegadinhas`: até 4, que façam sentido sem a questão na frente.
    - `pergunta`: `{pergunta, resposta}`, uma pergunta curta.
