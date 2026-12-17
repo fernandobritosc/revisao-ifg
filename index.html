@@ -747,7 +747,10 @@ function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
     document.body.classList.remove('nav-open');
     menuToggle.setAttribute('aria-expanded', 'false');
   }
-  if (atualizarHash) history.replaceState(null, '', `#${encodeURIComponent(assuntoSelecionado)}/decore`);
+  if (atualizarHash) {
+    history.replaceState(null, '', `#${encodeURIComponent(assuntoSelecionado)}/decore`);
+    sincronizarUrl();
+  }
   if (voltarTopo) window.scrollTo({top: 0, behavior: 'smooth'});
   return true;
 }
@@ -763,6 +766,7 @@ function mostrarVisaoGeral() {
   });
   if (overview) overview.hidden = false;
   history.replaceState(null, '', location.pathname + location.search);
+  sincronizarUrl();
   if (menuToggle && window.matchMedia('(max-width: 720px)').matches) {
     document.body.classList.remove('nav-open');
     menuToggle.setAttribute('aria-expanded', 'false');
@@ -849,6 +853,7 @@ function ativarSecao(target, rolar = true) {
     const chave = ['materia', 'decore', 'questoes', 'pegadinhas', 'incidencias', 'fontes']
       .find(k => target.includes('sec-' + k + '-')) || 'decore';
     history.replaceState(null, '', `#${encodeURIComponent(assuntoSelecionado)}/${chave}`);
+    sincronizarUrl();
   }
   if (rolar) alvo.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
@@ -950,6 +955,48 @@ function atualizarVazioGeral(temFiltro = false) {
   }
 }
 
+function sincronizarUrl() {
+  const p = new URLSearchParams();
+  const q = (busca?.value || '').trim();
+  if (q) p.set('q', q);
+  if (filtro !== 'todos') p.set('status', filtro);
+  if (freq !== 'todas') p.set('freq', freq);
+  if (scoreFiltro !== 'todos') p.set('score', scoreFiltro);
+  if (soErros) p.set('erros', '1');
+  if (soHoje) p.set('hoje', '1');
+  if (document.body.classList.contains('modo-revisao')) p.set('rev', '1');
+  const query = p.toString();
+  history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+}
+
+function restaurarFiltrosDaUrl() {
+  const p = new URLSearchParams(location.search);
+  const status = ['todos', 'mapeado', 'pendente'];
+  const freqs = ['todas', '3+', '2x', '1x'];
+  const scores = ['todos', 'alto'];
+  const s = p.get('status');
+  const f = p.get('freq');
+  const sc = p.get('score');
+  filtro = status.includes(s) ? s : 'todos';
+  freq = freqs.includes(f) ? f : 'todas';
+  scoreFiltro = scores.includes(sc) ? sc : 'todos';
+  soErros = p.get('erros') === '1';
+  soHoje = p.get('hoje') === '1';
+  if (busca) busca.value = p.get('q') || '';
+  const revisao = p.get('rev') === '1';
+  document.body.classList.toggle('modo-revisao', revisao);
+  const btnRev = document.getElementById('revisao-rapida');
+  btnRev?.classList.toggle('ligado', revisao);
+  btnRev?.setAttribute('aria-pressed', String(revisao));
+  btnErros.classList.toggle('ligado', soErros);
+  btnErros.setAttribute('aria-pressed', String(soErros));
+  btnHoje?.classList.toggle('ligado', soHoje);
+  btnHoje?.setAttribute('aria-pressed', String(soHoje));
+  marcar(botoesStatus, b => b.dataset.filtro === filtro);
+  marcar(botoesFreq, b => b.dataset.freq === freq);
+  marcar(botoesScore, b => b.dataset.scoreFiltro === scoreFiltro);
+}
+
 function aplicar() {
   const q = normalizarBusca(busca.value.trim());
   document.querySelectorAll('.topico').forEach(el => {
@@ -986,7 +1033,7 @@ function aplicar() {
     const atual = assuntosPorId.get(assuntoSelecionado);
     if (!atual || atual.hidden) {
       const proximo = assuntos.find(t => !t.hidden);
-      if (proximo) selecionarAssunto(proximo.dataset.assunto, false, false);
+      if (proximo) selecionarAssunto(proximo.dataset.assunto, true, false);
       else limparSelecao();
     }
   }
@@ -994,6 +1041,7 @@ function aplicar() {
   const resultado = document.getElementById('resultado');
   if (resultado) resultado.textContent = temFiltro ? visiveis + ' assunto(s) encontrado(s)' : '';
   atualizarVazioGeral(temFiltro);
+  sincronizarUrl();
 }
 busca.addEventListener('input', aplicar);
 document.querySelectorAll('.marcar-revisado').forEach(botao => {
@@ -1218,7 +1266,8 @@ marcar(botoesScore, b => b.classList.contains('ativo'));
 btnErros.setAttribute('aria-pressed', 'false');
 btnRevisao.setAttribute('aria-pressed', 'false');
 btnHoje?.setAttribute('aria-pressed', 'false');
-// Refresh volta ao assunto e à seção guardados na URL; sem hash, abre a visão geral.
+// Refresh restaura busca/filtros e o assunto/seção guardados na URL.
+restaurarFiltrosDaUrl();
 if (!restaurarDoHash()) mostrarVisaoGeral();
 // Cada ficha abre em "Como decorar" por padrão; a URL pode sobrescrever a seção.
 document.querySelectorAll('.app-tab,.mode-tab').forEach(b => {
