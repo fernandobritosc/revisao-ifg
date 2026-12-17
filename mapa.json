@@ -1340,19 +1340,19 @@
               "id": "CE-7.5",
               "titulo": "Recrutamento e seleção",
               "status": "em-mapeamento",
-              "questoes": 3,
+              "questoes": 4,
               "erros": 1,
               "revisado_em": null,
               "decore": {
-                "chave": "RECRUTAR = ATRAIR · SELECIONAR = FILTRAR",
-                "truque": "Público: Necessidade → Vaga → Edital → Inscrições → Homologação",
-                "erro": "Provas, admissão ou estágio probatório dentro de 'recrutamento'."
+                "chave": "RECRUTAR = ATRAIR · OFERTA = VAGAS > PESSOAS",
+                "truque": "Público: Necessidade → Vaga → Edital → Inscrições → Homologação · MT em oferta = vagas > pessoas",
+                "erro": "Provas/admissão dentro de recrutamento; confundir mercado de trabalho (vagas) com mercado de RH (pessoas)."
               },
               "explicacao": [
                 "Recrutamento atrai candidatos; seleção escolhe entre eles.",
                 "No setor público: necessidade → vaga prevista em lei → edital → inscrições → homologação das inscrições.",
-                "Interno: gente já conhecida, treinada e avaliada; motiva.",
-                "Externo: gente de fora; traz novas habilidades, mas custa mais, demora e pode descontentar quem já está."
+                "Interno: gente já conhecida, treinada e avaliada; motiva. Externo: gente de fora; traz habilidades, mas custa mais, demora e pode descontentar.",
+                "Mercado de trabalho em oferta: mais vagas que pessoas; candidato escolhe, sobe rotatividade e absenteísmo. Mercado de RH em oferta: muitos candidatos, seleção rígida."
               ],
               "incidencias": [
                 {
@@ -1375,13 +1375,20 @@
                   "questoes": [
                     "#2868429"
                   ]
+                },
+                {
+                  "texto": "Mercado de trabalho em oferta: vagas superam pessoas; candidato escolhe, rotatividade e absenteísmo sobem; mercado de RH em oferta traz seleção mais rígida",
+                  "vezes": 1,
+                  "questoes": [
+                    "#2174379"
+                  ]
                 }
               ],
               "pegadinhas": [
-                "Admissão ou estágio probatório não são recrutamento.",
-                "Dizer que o recrutamento externo motiva os atuais: quem motiva é o interno.",
-                "Anúncios, agências e universidades são técnicas externas.",
-                "Downsizing é corte de pessoal, não recrutamento."
+                "Admissão ou estágio probatório não são recrutamento; variedade não é padronizar fases.",
+                "Anúncios, agências e universidades são externas; externo não motiva quem já está.",
+                "Mercado de trabalho em oferta não traz seleção rígida: rigor vale no mercado de RH em oferta.",
+                "Downsizing é corte; recrutamento moderno foca capital humano, não rotina burocrática."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
@@ -1391,7 +1398,10 @@
                 "CF/88 art. 37, II — investidura depende de aprovação prévia em concurso público",
                 "CHIAVENATO, Idalberto. Recursos humanos: o capital humano das organizações. 11. ed. [3ª Reimp.]. São Paulo: Atlas, 2025.",
                 "CHIAVENATO, Idalberto. Gestão de pessoas. 3.ed. Rio de Janeiro: Elsevier, 2010.",
-                "Questão #2868429 — Instituto AOCP 2022; fases do recrutamento no setor público; CF/88 art. 37, II"
+                "Questão #2868429 — Instituto AOCP 2022; fases do recrutamento no setor público; CF/88 art. 37, II",
+                "Questão #2174379 — Instituto AOCP 2022; mercado de trabalho em oferta; Chiavenato 2020/2015; Lacombe 2021",
+                "CHIAVENATO, Idalberto. Administração nos novos tempos. 4. ed. São Paulo: Atlas, 2020.",
+                "LACOMBE, Francisco José Masset. Recursos humanos: princípios e tendências. São Paulo: Saraiva Educação, 2021."
               ],
               "formato": 2,
               "meu_erro": {
@@ -1402,8 +1412,8 @@
                 "como_nao_cair": "Leia até o FIM da alternativa: admissão ou estágio = passou do ponto."
               },
               "pergunta": {
-                "pergunta": "No setor público, qual é a última fase do recrutamento citada na questão?",
-                "resposta": "A homologação das inscrições."
+                "pergunta": "Quando o mercado de trabalho está em oferta, o que acontece com as oportunidades?",
+                "resposta": "Elas ficam mais numerosas que a procura; o candidato escolhe."
               },
               "materia": [
                 {
@@ -1421,18 +1431,18 @@
                   "cai_assim": "A alternativa começa certa e termina em admissão ou estágio probatório."
                 },
                 {
-                  "titulo": "Recrutamento interno",
-                  "regra": "Preenche a vaga com quem já está na organização.",
-                  "porque": "São pessoas já conhecidas, treinadas e avaliadas, e a chance de crescer motiva.",
-                  "exemplo": "Promover um servidor da própria equipe.",
-                  "cai_assim": "Vantagens do interno são atribuídas ao externo."
+                  "titulo": "Interno × externo",
+                  "regra": "Interno preenche com quem já está; externo busca candidatos de fora.",
+                  "porque": "Interno aproveita gente conhecida, treinada e avaliada e motiva; externo traz habilidades novas, mas custa mais e pode descontentar.",
+                  "exemplo": "Promover um servidor da equipe ou abrir a vaga a quem não trabalha na organização.",
+                  "cai_assim": "Atribuem ao externo as vantagens do interno ou dizem que externo é barato."
                 },
                 {
-                  "titulo": "Recrutamento externo",
-                  "regra": "Busca candidatos de fora da organização.",
-                  "porque": "Traz habilidades e perspectivas novas, mas pode custar mais, demorar e descontentar quem já está.",
-                  "exemplo": "Abrir a vaga a quem não trabalha na organização.",
-                  "cai_assim": "Dizem que é barato ou que aproveita o capital interno."
+                  "titulo": "Mercado de trabalho",
+                  "regra": "Em oferta, vagas superam pessoas; em procura, pessoas superam vagas.",
+                  "porque": "A oferta de empregos influencia práticas de RH: rotatividade, absenteísmo e poder de escolha do candidato.",
+                  "exemplo": "Muitas vagas e poucos candidatos: o profissional escolhe onde trabalhar; o rigor cabe quando há excesso de candidatos.",
+                  "cai_assim": "Dizem que oferta de mercado de trabalho traz seleção rígida — rigor é no mercado de RH em oferta."
                 }
               ],
               "mapa": {
@@ -1472,6 +1482,15 @@
                       "Prova e entrevista",
                       "Admissão",
                       "Estágio probatório"
+                    ]
+                  },
+                  {
+                    "titulo": "Mercado",
+                    "itens": [
+                      "MT em oferta",
+                      "Mais vagas que pessoas",
+                      "Candidato escolhe",
+                      "Rotatividade ↑"
                     ]
                   }
                 ]
