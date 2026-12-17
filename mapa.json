@@ -1340,19 +1340,19 @@
               "id": "CE-7.5",
               "titulo": "Recrutamento e seleção",
               "status": "em-mapeamento",
-              "questoes": 6,
-              "erros": 1,
+              "questoes": 7,
+              "erros": 2,
               "revisado_em": null,
               "decore": {
-                "chave": "RECRUTAR = ATRAIR · OFERTA = VAGAS > PESSOAS",
-                "truque": "Público: Necessidade → Vaga → Edital → Inscrições → Homologação · Oferta: vagas > pessoas, interno; procura: vagas < pessoas, externo",
-                "erro": "Provas/admissão dentro de recrutamento; confundir MT com MRH; inverter oferta/procura; dizer que externo reduz custo."
+                "chave": "RECRUTAR = ATRAIR · AVALIAR = 3 MEDIDAS",
+                "truque": "Público: Necessidade → Vaga → Edital → Inscrições → Homologação · Avaliação: Global / Recrutador / Método",
+                "erro": "Confundir MT com MRH ou avaliação com RH/linha; provas/admissão dentro de recrutamento."
               },
               "explicacao": [
                 "Recrutamento atrai candidatos; seleção escolhe entre eles.",
                 "No setor público: necessidade → vaga prevista em lei → edital → inscrições → homologação das inscrições.",
-                "Interno: gente já conhecida, treinada e avaliada; motiva. Externo: gente de fora; traz habilidades, mas custa mais, demora, é menos seguro e pode descontentar.",
-                "MT em oferta: mais vagas, recrutamento interno, pessoas/bem-estar. MT em procura: vagas escassas, sem competição, recrutamento externo/substituição. MRH em oferta: seleção rígida."
+                "Interno: conhecidos/treinados/avaliados, motiva. Externo: novas habilidades, mas mais caro, demorado e menos seguro.",
+                "Avaliação: globais (prazo/custo), recrutador (recomendados admitidos), método (qualidade/turnover). MT oferta: internos/bem-estar; procura: externo/substituição."
               ],
               "incidencias": [
                 {
@@ -1384,6 +1384,13 @@
                     "#2174379",
                     "#2174387"
                   ]
+                },
+                {
+                  "texto": "Avaliação do recrutamento: medidas globais (prazo/custo/permanência), orientadas ao recrutador (recomendados admitidos, custo por entrevista) e ao método (qualidade, turnover, custo por candidato)",
+                  "vezes": 1,
+                  "questoes": [
+                    "#1717822"
+                  ]
                 }
               ],
               "pegadinhas": [
@@ -1392,7 +1399,9 @@
                 "MT em oferta não traz seleção rígida: rigor é no MRH em oferta; MT em procura não é orientação para pessoas/bem-estar.",
                 "Downsizing é corte; recrutamento moderno foca capital humano, não rotina burocrática.",
                 "Afirmar que recrutamento externo diminui custos de orientação — aumenta custos; é mais caro, demorado e menos seguro.",
-                "Rotatividade = entradas e saídas; absenteísmo = faltas e atrasos; recrutamento interno = promover/transferir."
+                "Rotatividade = entradas e saídas; absenteísmo = faltas e atrasos; recrutamento interno = promover/transferir.",
+                "Critérios de avaliação do recrutamento não são RH/linha, perfil individual ou ambiente: são globais, recrutador e método.",
+                "Medidas globais: cargos preenchidos no prazo/custo; recrutador: % recomendados admitidos; método: qualidade e turnover."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
@@ -1410,19 +1419,21 @@
                 "Questão #2095562 — Instituto AOCP 2022; desvantagens do recrutamento externo; rotatividade; absenteísmo; recrutamento interno",
                 "CHIAVENATO, Idalberto. Planejamento, recrutamento e seleção de pessoal. 8. ed. Barueri: Manole, 2015.",
                 "VILAS BOAS, Ana Alice; ANDRADE, Rui Otávio Bernardes. Gestão estratégica de pessoas. Rio de Janeiro: Elsevier, 2009, p. 38.",
-                "LACOMBE, Francisco José Masset. Recursos humanos: princípios e tendências. São Paulo: Saraiva Educação, 2021."
+                "LACOMBE, Francisco José Masset. Recursos humanos: princípios e tendências. São Paulo: Saraiva Educação, 2021.",
+                "Questão #1717822 — Instituto AOCP 2021; critérios de avaliação do recrutamento",
+                "CHIAVENATO, Idalberto. Recursos humanos. 6 ed. São Paulo: Atlas, 2000."
               ],
               "formato": 2,
               "meu_erro": {
-                "questao": "#2868429",
-                "marquei": "A — sequência que vai até o estágio probatório",
-                "por_que": "Começa certo, mas inclui admissão e estágio probatório, que já passaram do recrutamento.",
-                "certa": "C — da necessidade à homologação das inscrições",
-                "como_nao_cair": "Leia até o FIM da alternativa: admissão ou estágio = passou do ponto."
+                "questao": "#1717822",
+                "marquei": "E — critérios voltados ao RH, à linha e ao recrutamento",
+                "por_que": "A banca pede critérios de medida: globais, orientados ao recrutador e ao método; RH/linha não são critérios.",
+                "certa": "C — globais, orientados ao recrutador e ao método",
+                "como_nao_cair": "Ao ver “critérios de medida”, pense em três medidas: organização, quem recruta e método."
               },
               "pergunta": {
-                "pergunta": "Qual é uma desvantagem do recrutamento externo?",
-                "resposta": "Maior custo de orientação; é mais caro, demorado e menos seguro."
+                "pergunta": "Quais são os três critérios para avaliar o recrutamento?",
+                "resposta": "Globais, orientados ao recrutador e orientados ao método."
               },
               "materia": [
                 {
@@ -1452,59 +1463,100 @@
                   "porque": "Na oferta, empresa compete, investe em pessoas e bem-estar; na procura, candidatos competem e empresa aumenta exigências e substitui pessoal.",
                   "exemplo": "Oferta: ênfase no recrutamento interno e em benefícios. Procura: recrutamento externo para substituir por melhor qualificação.",
                   "cai_assim": "Inverter as colunas: atribuir rigor e substituição à oferta, ou bem-estar à procura."
+                },
+                {
+                  "titulo": "Avaliação do recrutamento",
+                  "regra": "Três critérios: medidas globais, orientadas ao recrutador e orientadas ao método.",
+                  "porque": "A avaliação mostra se o processo cumpre a finalidade e a que custo; recrutar é estratégico.",
+                  "exemplo": "Global: cargos preenchidos no prazo e a baixo custo. Recrutador: % de recomendados admitidos. Método: qualidade e turnover.",
+                  "cai_assim": "Dizer que os critérios são RH, linha, perfil individual ou ambiente organizacional."
                 }
               ],
-              "mapa": {
-                "centro": "RECRUTAR = ATRAIR",
-                "ramos": [
-                  {
-                    "titulo": "Público (em ordem)",
-                    "ordem": true,
-                    "itens": [
-                      "Necessidade",
-                      "Vaga em lei",
-                      "Edital",
-                      "Inscrições",
-                      "Homologação"
-                    ]
-                  },
-                  {
-                    "titulo": "Interno",
-                    "itens": [
-                      "Já conhecidos",
-                      "Treinados e avaliados",
-                      "Motiva"
-                    ]
-                  },
-                  {
-                    "titulo": "Externo",
-                    "itens": [
-                      "Ideias novas",
-                      "Mais caro e demorado",
-                      "Menos seguro",
-                      "Custo de orientação ↑"
-                    ]
-                  },
-                  {
-                    "titulo": "NÃO é recrutar",
-                    "alerta": true,
-                    "itens": [
-                      "Prova e entrevista",
-                      "Admissão",
-                      "Estágio probatório"
-                    ]
-                  },
-                  {
-                    "titulo": "Mercado",
-                    "itens": [
-                      "MT oferta: mais vagas",
-                      "Interno + bem-estar",
-                      "MT procura: menos vagas",
-                      "Externo + substituição"
-                    ]
-                  }
-                ]
-              }
+              "mapas": [
+                {
+                  "centro": "RECRUTAR = ATRAIR",
+                  "ramos": [
+                    {
+                      "titulo": "Público (em ordem)",
+                      "ordem": true,
+                      "itens": [
+                        "Necessidade",
+                        "Vaga em lei",
+                        "Edital",
+                        "Inscrições",
+                        "Homologação"
+                      ]
+                    },
+                    {
+                      "titulo": "Interno",
+                      "itens": [
+                        "Já conhecidos",
+                        "Treinados e avaliados",
+                        "Motiva"
+                      ]
+                    },
+                    {
+                      "titulo": "Externo",
+                      "itens": [
+                        "Ideias novas",
+                        "Mais caro e demorado",
+                        "Menos seguro",
+                        "Custo de orientação ↑"
+                      ]
+                    },
+                    {
+                      "titulo": "NÃO é recrutar",
+                      "alerta": true,
+                      "itens": [
+                        "Prova e entrevista",
+                        "Admissão",
+                        "Estágio probatório"
+                      ]
+                    },
+                    {
+                      "titulo": "Mercado",
+                      "itens": [
+                        "MT oferta: mais vagas",
+                        "Interno + bem-estar",
+                        "MT procura: menos vagas",
+                        "Externo + substituição"
+                      ]
+                    }
+                  ],
+                  "titulo": "Recrutamento e seleção"
+                },
+                {
+                  "titulo": "Avaliação do recrutamento",
+                  "centro": "MEDIR RECRUTAMENTO",
+                  "ramos": [
+                    {
+                      "titulo": "Globais",
+                      "itens": [
+                        "Prazos",
+                        "Custo",
+                        "Permanência >1 ano"
+                      ]
+                    },
+                    {
+                      "titulo": "Recrutador",
+                      "itens": [
+                        "% recomendados",
+                        "Admitidos",
+                        "Custo por entrevista"
+                      ]
+                    },
+                    {
+                      "titulo": "Método",
+                      "itens": [
+                        "Qualidade",
+                        "Desempenho",
+                        "Turnover",
+                        "Custo por candidato"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "id": "CE-7.6",
