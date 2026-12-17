@@ -1340,19 +1340,19 @@
               "id": "CE-7.5",
               "titulo": "Recrutamento e seleção",
               "status": "em-mapeamento",
-              "questoes": 4,
+              "questoes": 5,
               "erros": 1,
               "revisado_em": null,
               "decore": {
                 "chave": "RECRUTAR = ATRAIR · OFERTA = VAGAS > PESSOAS",
-                "truque": "Público: Necessidade → Vaga → Edital → Inscrições → Homologação · MT em oferta = vagas > pessoas",
-                "erro": "Provas/admissão dentro de recrutamento; confundir mercado de trabalho (vagas) com mercado de RH (pessoas)."
+                "truque": "Público: Necessidade → Vaga → Edital → Inscrições → Homologação · Oferta: vagas > pessoas, interno; procura: vagas < pessoas, externo",
+                "erro": "Provas/admissão dentro de recrutamento; confundir MT com MRH ou inverter oferta e procura."
               },
               "explicacao": [
                 "Recrutamento atrai candidatos; seleção escolhe entre eles.",
                 "No setor público: necessidade → vaga prevista em lei → edital → inscrições → homologação das inscrições.",
                 "Interno: gente já conhecida, treinada e avaliada; motiva. Externo: gente de fora; traz habilidades, mas custa mais, demora e pode descontentar.",
-                "Mercado de trabalho em oferta: mais vagas que pessoas; candidato escolhe, sobe rotatividade e absenteísmo. Mercado de RH em oferta: muitos candidatos, seleção rígida."
+                "MT em oferta: mais vagas, recrutamento interno, pessoas/bem-estar. MT em procura: vagas escassas, sem competição, recrutamento externo/substituição. MRH em oferta: seleção rígida."
               ],
               "incidencias": [
                 {
@@ -1377,17 +1377,18 @@
                   ]
                 },
                 {
-                  "texto": "Mercado de trabalho em oferta: vagas superam pessoas; candidato escolhe, rotatividade e absenteísmo sobem; mercado de RH em oferta traz seleção mais rígida",
-                  "vezes": 1,
+                  "texto": "Mercado de trabalho: oferta = vagas > pessoas, recrutamento interno, pessoas/bem-estar; procura = vagas < pessoas, sem competição entre empresas, recrutamento externo e substituição; MRH em oferta = seleção rígida",
+                  "vezes": 2,
                   "questoes": [
-                    "#2174379"
+                    "#2174379",
+                    "#2174387"
                   ]
                 }
               ],
               "pegadinhas": [
                 "Admissão ou estágio probatório não são recrutamento; variedade não é padronizar fases.",
                 "Anúncios, agências e universidades são externas; externo não motiva quem já está.",
-                "Mercado de trabalho em oferta não traz seleção rígida: rigor vale no mercado de RH em oferta.",
+                "MT em oferta não traz seleção rígida: rigor é no MRH em oferta; MT em procura não é orientação para pessoas/bem-estar.",
                 "Downsizing é corte; recrutamento moderno foca capital humano, não rotina burocrática."
               ],
               "questoes_lista": [],
@@ -1400,7 +1401,9 @@
                 "CHIAVENATO, Idalberto. Gestão de pessoas. 3.ed. Rio de Janeiro: Elsevier, 2010.",
                 "Questão #2868429 — Instituto AOCP 2022; fases do recrutamento no setor público; CF/88 art. 37, II",
                 "Questão #2174379 — Instituto AOCP 2022; mercado de trabalho em oferta; Chiavenato 2020/2015; Lacombe 2021",
+                "Questão #2174387 — Instituto AOCP 2022; MT oferta × MT procura; relações com recrutamento interno/externo e bem-estar; Chiavenato 2015",
                 "CHIAVENATO, Idalberto. Administração nos novos tempos. 4. ed. São Paulo: Atlas, 2020.",
+                "CHIAVENATO, Idalberto. Introdução à teoria geral da administração. 7. ed. Rio de Janeiro: Elsevier, 2015.",
                 "LACOMBE, Francisco José Masset. Recursos humanos: princípios e tendências. São Paulo: Saraiva Educação, 2021."
               ],
               "formato": 2,
@@ -1412,8 +1415,8 @@
                 "como_nao_cair": "Leia até o FIM da alternativa: admissão ou estágio = passou do ponto."
               },
               "pergunta": {
-                "pergunta": "Quando o mercado de trabalho está em oferta, o que acontece com as oportunidades?",
-                "resposta": "Elas ficam mais numerosas que a procura; o candidato escolhe."
+                "pergunta": "No mercado de trabalho em procura, quem concorre pelas vagas?",
+                "resposta": "Os candidatos; as empresas não competem entre si."
               },
               "materia": [
                 {
@@ -1439,10 +1442,10 @@
                 },
                 {
                   "titulo": "Mercado de trabalho",
-                  "regra": "Em oferta, vagas superam pessoas; em procura, pessoas superam vagas.",
-                  "porque": "A oferta de empregos influencia práticas de RH: rotatividade, absenteísmo e poder de escolha do candidato.",
-                  "exemplo": "Muitas vagas e poucos candidatos: o profissional escolhe onde trabalhar; o rigor cabe quando há excesso de candidatos.",
-                  "cai_assim": "Dizem que oferta de mercado de trabalho traz seleção rígida — rigor é no mercado de RH em oferta."
+                  "regra": "Oferta: mais vagas que pessoas. Procura: menos vagas que pessoas.",
+                  "porque": "Na oferta, empresa compete, investe em pessoas e bem-estar; na procura, candidatos competem e empresa aumenta exigências e substitui pessoal.",
+                  "exemplo": "Oferta: ênfase no recrutamento interno e em benefícios. Procura: recrutamento externo para substituir por melhor qualificação.",
+                  "cai_assim": "Inverter as colunas: atribuir rigor e substituição à oferta, ou bem-estar à procura."
                 }
               ],
               "mapa": {
@@ -1487,10 +1490,10 @@
                   {
                     "titulo": "Mercado",
                     "itens": [
-                      "MT em oferta",
-                      "Mais vagas que pessoas",
-                      "Candidato escolhe",
-                      "Rotatividade ↑"
+                      "MT oferta: mais vagas",
+                      "Interno + bem-estar",
+                      "MT procura: menos vagas",
+                      "Externo + substituição"
                     ]
                   }
                 ]
