@@ -758,7 +758,14 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     questoes_registros = _registros_do_assunto(node, bruto)
     questoes_corpo = _lista_marcada(questoes_registros, "Nenhuma questão colada ainda.")
     pegadinhas = [str(p) for p in (node.get("pegadinhas") or []) if str(p).strip()]
-    pegadinhas_corpo = _lista_marcada(pegadinhas, "Nenhuma pegadinha registrada ainda.")
+    pegadinhas_visiveis = pegadinhas[:4]
+    pegadinhas_excedente = pegadinhas[4:]
+    pegadinhas_corpo = _lista_marcada(pegadinhas_visiveis, "Nenhuma pegadinha registrada ainda.")
+    if pegadinhas_excedente:
+        pegadinhas_corpo += (
+            f'<details class="cauda"><summary>Ver mais {len(pegadinhas_excedente)} pegadinha(s)...</summary>'
+            f'<div class="dobra-conteudo">{_lista_marcada(pegadinhas_excedente, "")}</div></details>'
+        )
     fontes = [str(f) for f in (node.get("fontes") or []) if str(f).strip()]
     fontes_corpo = _lista_marcada(fontes, "Nenhuma fonte registrada ainda.")
 

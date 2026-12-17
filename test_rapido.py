@@ -227,7 +227,7 @@ def teste_tetos(mapa: dict, html_gerado: str) -> None:
                 f"{node.get('id')}: excedente de incidências vai para a cauda recolhida",
             )
 
-    # pegadinhas: teto de 7 visíveis + cauda
+    # pegadinhas: 4 visíveis + excedente em "Ver mais N" dentro da seção
     for node in todas_as_folhas(mapa):
         pegadinhas = node.get("pegadinhas", []) or []
         checar(

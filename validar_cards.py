@@ -54,8 +54,6 @@ def main():
         exp, peg = n.get("explicacao", []), n.get("pegadinhas", [])
         if len(exp) > 4 or any(len(p) > 200 for p in exp):
             falhas.append(f"{i}: explicacao passa de 4 linhas de 200 caracteres")
-        if len(peg) > 4:
-            falhas.append(f"{i}: mais de 4 pegadinhas")
         visivel = exp + peg + list(n.get("decore", {}).values())
         if any(PROIBIDO.search(t) for t in visivel + n.get("fontes", [])):
             falhas.append(f"{i}: letra de gabarito solta ou anotacao interna")

@@ -68,7 +68,7 @@ A hierarquia espelha o edital: `CC-1.1`, `CC-2.3`, `CE-7.5` etc. O edital pulou 
      Só palavras-chave, sem frases. `ordem` para sequência; `alerta` para o que a banca troca.
    - Se a ideia não couber no mapa existente, use `mapas: [{titulo?, centro, ramos}, ...]`: cada mapa segue os mesmos limites e aparece com seu título em `Como decorar`. Não jogue assunto sem relação dentro de um mapa só para caber. `mapa` continua valendo quando há um único mapa.
    - `explicacao`: resumo de até 4 linhas de 200 caracteres, a regra central primeiro.
-   - `decore`: `chave`, `truque`, `erro`. `pegadinhas`: até 4, que façam sentido sem a questão na frente.
+   - `decore`: `chave`, `truque`, `erro`. `pegadinhas`: quantas forem necessárias, que façam sentido sem a questão na frente; as 4 primeiras ficam visíveis e o excedente vai em `Ver mais N` dentro da própria seção.
    - `pergunta`: `{pergunta, resposta}`, uma pergunta curta.
    - Se errou: `meu_erro`: `{questao, marquei, por_que, certa, como_nao_cair}`.
    - Nunca escreva "gabarito A" nem anotação interna no card.
