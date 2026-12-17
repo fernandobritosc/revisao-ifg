@@ -59,8 +59,8 @@ def main():
             falhas.append(f"{i}: letra de gabarito solta ou anotacao interna")
         blocos = n.get("materia", [])
         campos_bloco = ("titulo", "regra", "porque", "exemplo", "cai_assim")
-        if not 1 <= len(blocos) <= 4 or not all(b.get(c) for b in blocos for c in campos_bloco):
-            falhas.append(f"{i}: materia precisa de 1 a 4 blocos completos")
+        if not blocos or not all(b.get(c) for b in blocos for c in campos_bloco):
+            falhas.append(f"{i}: materia precisa de 1+ blocos completos")
         textos = [str(t) for b in blocos for t in b.values()]
         if any(len(t) > 240 or PROIBIDO.search(t) for t in textos):
             falhas.append(f"{i}: texto da materia longo demais ou com anotacao interna")

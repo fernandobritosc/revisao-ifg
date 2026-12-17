@@ -61,7 +61,7 @@ A hierarquia espelha o edital: `CC-1.1`, `CC-2.3`, `CE-7.5` etc. O edital pulou 
    - **Núcleo novo** → crie incidência com `vezes: 1`.
 5. **Atualizar** `questoes`, `erros`, `fontes`. **Não digite `questoes_lista`**: desde a mudança do `build.py`, a lista de "Questões" de cada card é **derivada do `questoes.jsonl`** pelo campo `assunto` — o `mapa.json` é a fonte do texto, o bruto é a fonte das questões. Digitar as duas coisas à mão é o que gerava divergência de formato entre `#2016286` (nas incidências) e `#2016286 · AOCP 2022 · …` (na lista). Se existir uma linha legada no `mapa.json` cujo ID não esteja no bruto, o build a preserva no fim, para nada se perder.
 6. **Reescrever o card no formato 2** (`"formato": 2`). Não emende: junte o que já havia com a questão nova.
-   - `materia`: é onde o aluno ENTENDE. De 1 a 4 blocos `{titulo, regra, porque, exemplo, cai_assim}`, até 240 caracteres por campo.
+   - `materia`: é onde o aluno ENTENDE. Use quantos blocos `{titulo, regra, porque, exemplo, cai_assim}` forem necessários, até 240 caracteres por campo; os 4 primeiros ficam visíveis e o excedente vai em `Ver mais N` dentro da própria aba Matéria. `materia` não se confunde com `Como decorar`: aqui é entendimento; lá é memorização.
      Ideia repetida melhora o bloco existente. O exemplo ilustra e não acrescenta regra. O porquê vem da resolução.
      Se o assunto não couber em 4 blocos, proponha dividi-lo em subtópicos.
    - `mapa`: `{centro, ramos: [{titulo, itens, ordem?, alerta?}]}`. De 2 a 5 ramos, até 5 itens de 40 caracteres.

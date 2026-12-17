@@ -742,18 +742,31 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     else:
         materia_corpo = '<p class="vazio">Sem explicações cadastradas para este assunto.</p>'
 
-    blocos = node.get("materia")
+    blocos = node.get("materia") or []
     if blocos:
+        def _bloco_materia(i: int, b: dict[str, Any]) -> str:
+            return (
+                '<article class="lesson-card"><div class="lesson-card-head">'
+                f'<span class="lesson-number">{i:02d}</span><div><h3>{esc(b.get("titulo", ""))}</h3></div></div>'
+                '<div class="lesson-copy">' + "".join(
+                    f'<p><b>{rotulo}:</b> {_negrito(b.get(k, ""))}</p>'
+                    for rotulo, k in (("Regra", "regra"), ("Por quê", "porque"),
+                                      ("Exemplo", "exemplo"), ("Cai assim", "cai_assim"))
+                ) + '</div></article>'
+            )
+
+        visiveis = blocos[:4]
+        excedente = blocos[4:]
         materia_corpo = "<div class='lesson-list'>" + "".join(
-            '<article class="lesson-card"><div class="lesson-card-head">'
-            f'<span class="lesson-number">{i:02d}</span><div><h3>{esc(b.get("titulo", ""))}</h3></div></div>'
-            '<div class="lesson-copy">' + "".join(
-                f'<p><b>{rotulo}:</b> {_negrito(b.get(k, ""))}</p>'
-                for rotulo, k in (("Regra", "regra"), ("Por quê", "porque"),
-                                  ("Exemplo", "exemplo"), ("Cai assim", "cai_assim"))
-            ) + '</div></article>'
-            for i, b in enumerate(blocos, 1)
+            _bloco_materia(i, b) for i, b in enumerate(visiveis, 1)
         ) + "</div>"
+        if excedente:
+            materia_corpo += (
+                f'<details class="cauda"><summary>Ver mais {len(excedente)} bloco(s)...</summary>'
+                '<div class="lesson-list">' + "".join(
+                    _bloco_materia(i, b) for i, b in enumerate(excedente, 5)
+                ) + '</div></details>'
+            )
 
     questoes_registros = _registros_do_assunto(node, bruto)
     questoes_corpo = _lista_marcada(questoes_registros, "Nenhuma questão colada ainda.")
