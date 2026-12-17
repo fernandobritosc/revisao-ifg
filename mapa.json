@@ -1340,13 +1340,13 @@
               "id": "CE-7.5",
               "titulo": "Recrutamento e seleção",
               "status": "em-mapeamento",
-              "questoes": 2,
-              "erros": 0,
+              "questoes": 3,
+              "erros": 1,
               "revisado_em": null,
               "decore": {
                 "chave": "RECRUTAMENTO INTERNO × EXTERNO",
-                "truque": "Dentro = interno: conhecidos, treinados, avaliados, motiva; fora = externo: novos talentos, mais custoso; downsizing = corte; descrição de cargos sempre influi",
-                "erro": "Trocar vantagens e custos; achar que descrição de cargos não influi; anúncios, agências e escolas são técnicas externas"
+                "truque": "Dentro = interno: conhecidos, treinados, avaliados, motiva; fora = externo: novos talentos; setor público = concurso; recrutamento divulga/chama, seleção filtra/escolhe",
+                "erro": "Trocar vantagens/custos; confundir recrutamento com seleção/pós-contratação; achar que descrição de cargos não influi; anúncios/agências/escolas são externas"
               },
               "explicacao": [
                 "Recrutamento externo funciona com candidatos vindos de fora. Havendo vaga, a organização procura preenchê-la com pessoas estranhas, ou seja, candidatos externos (Chiavenato, 2025).",
@@ -1369,6 +1369,13 @@
                   "questoes": [
                     "#2029849"
                   ]
+                },
+                {
+                  "texto": "Recrutamento no setor público: identificar necessidade, verificar vaga legal, elaborar/publicar edital, inscrições e homologação; investidura depende de concurso (CF art. 37, II)",
+                  "vezes": 1,
+                  "questoes": [
+                    "#2868429"
+                  ]
                 }
               ],
               "pegadinhas": [
@@ -1377,13 +1384,17 @@
                 "Esperar o melhor momento ou evitar contratações — perda de oportunidades e sobrecarga da equipe.",
                 "Achar que recrutamento externo é só caro e demorado — ignora novas habilidades e inovação.",
                 "`externo motiva desenvolvimento` — quem motiva é o interno; `externo baixo custo e aproveita capital intelectual` — é mais custoso/oneroso e não aproveita o capital interno.",
-                "`descrição de cargos não influi` — influi; `anúncios, agências, escolas/universidades` são técnicas externas, não internas."
+                "`descrição de cargos não influi` — influi; `anúncios, agências, escolas/universidades` são técnicas externas, não internas.",
+                "Confundir `recrutamento` com `seleção` — recrutamento divulga/chama; seleção filtra/escolhe/decide.",
+                "Incluir `estágio probatório`, `adaptação`, `aprendizagem no cargo`, `análise de currículo`, `entrevista`, `testes psicológicos` como fases do recrutamento — são seleção/pós-contratação; gabarito C."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
               "fontes": [
                 "Questão #3255257 — Instituto AOCP 2023 — gabarito A; recrutamento externo",
                 "Questão #2029849 — Instituto AOCP 2022 — gabarito C; vantagens do recrutamento interno; descrição de cargos; técnicas externas",
+                "Questão #2868429 — Instituto AOCP 2022 — gabarito C; fases do recrutamento no setor público; usuário A `acerto=false`; CF/1988 art. 37, II; Chiavenato 2014 (recrutamento × seleção)",
+                "CF/88 art. 37, II — investidura depende de aprovação prévia em concurso público",
                 "CHIAVENATO, Idalberto. Recursos humanos: o capital humano das organizações. 11. ed. [3ª Reimp.]. São Paulo: Atlas, 2025.",
                 "CHIAVENATO, Idalberto. Gestão de pessoas. 3.ed. Rio de Janeiro: Elsevier, 2010."
               ]
