@@ -1338,7 +1338,43 @@
             },
             {
               "id": "CE-7.5",
-              "titulo": "Recrutamento e seleção"
+              "titulo": "Recrutamento e seleção",
+              "status": "em-mapeamento",
+              "questoes": 1,
+              "erros": 0,
+              "revisado_em": null,
+              "decore": {
+                "chave": "RECRUTAMENTO EXTERNO",
+                "truque": "Vaga + candidatos de fora = recrutamento externo; interno = promoção; downsizing = corte; esperar/evitar = contração",
+                "erro": "Confundir mercado em procura com escassez e priorizar promoção interna; escolher downsizing, esperar ou evitar contratações; achar que externo é só caro/demorado"
+              },
+              "explicacao": [
+                "Recrutamento externo funciona com candidatos vindos de fora. Havendo vaga, a organização procura preenchê-la com pessoas estranhas, ou seja, candidatos externos (Chiavenato, 2025).",
+                "No mercado em procura, a empresa busca ativamente novos colaboradores fora: isso traz novas habilidades, perspectivas inovadoras e pode rejuvenescender a força de trabalho.",
+                "A estratégia pode ser mais cara e demorada e causar descontentamento entre os atuais, mas é a adequada para agregar novos talentos; por isso o gabarito é A.",
+                "Downsizing reduz empregados para cortar custos; promoção interna é recrutamento interno; esperar ou evitar contratações perde oportunidades e sobrecarrega a equipe atual."
+              ],
+              "incidencias": [
+                {
+                  "texto": "Recrutamento externo: candidatos vindos de fora preenchem a vaga e agregam novas habilidades, perspectivas e renovação",
+                  "vezes": 1,
+                  "questoes": [
+                    "#3255257"
+                  ]
+                }
+              ],
+              "pegadinhas": [
+                "Confundir `mercado em procura` com escassez de mão de obra e priorizar promoção interna — gabarito A.",
+                "Escolher `downsizing` — redução de empregados para cortar custos, não recrutamento.",
+                "Esperar o melhor momento ou evitar contratações — perda de oportunidades e sobrecarga da equipe.",
+                "Achar que recrutamento externo é só caro e demorado — ignora novas habilidades e inovação."
+              ],
+              "questoes_lista": [],
+              "fora_do_resumo": [],
+              "fontes": [
+                "Questão #3255257 — Instituto AOCP 2023 — gabarito A; recrutamento externo",
+                "CHIAVENATO, Idalberto. Recursos humanos: o capital humano das organizações. 11. ed. [3ª Reimp.]. São Paulo: Atlas, 2025."
+              ]
             },
             {
               "id": "CE-7.6",
