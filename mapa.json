@@ -1340,19 +1340,20 @@
               "id": "CE-7.5",
               "titulo": "Recrutamento e seleção",
               "status": "em-mapeamento",
-              "questoes": 1,
+              "questoes": 2,
               "erros": 0,
               "revisado_em": null,
               "decore": {
-                "chave": "RECRUTAMENTO EXTERNO",
-                "truque": "Vaga + candidatos de fora = recrutamento externo; interno = promoção; downsizing = corte; esperar/evitar = contração",
-                "erro": "Confundir mercado em procura com escassez e priorizar promoção interna; escolher downsizing, esperar ou evitar contratações; achar que externo é só caro/demorado"
+                "chave": "RECRUTAMENTO INTERNO × EXTERNO",
+                "truque": "Dentro = interno: conhecidos, treinados, avaliados, motiva; fora = externo: novos talentos, mais custoso; downsizing = corte; descrição de cargos sempre influi",
+                "erro": "Trocar vantagens e custos; achar que descrição de cargos não influi; anúncios, agências e escolas são técnicas externas"
               },
               "explicacao": [
                 "Recrutamento externo funciona com candidatos vindos de fora. Havendo vaga, a organização procura preenchê-la com pessoas estranhas, ou seja, candidatos externos (Chiavenato, 2025).",
                 "No mercado em procura, a empresa busca ativamente novos colaboradores fora: isso traz novas habilidades, perspectivas inovadoras e pode rejuvenescender a força de trabalho.",
                 "A estratégia pode ser mais cara e demorada e causar descontentamento entre os atuais, mas é a adequada para agregar novos talentos; por isso o gabarito é A.",
-                "Downsizing reduz empregados para cortar custos; promoção interna é recrutamento interno; esperar ou evitar contratações perde oportunidades e sobrecarrega a equipe atual."
+                "Downsizing reduz empregados para cortar custos; promoção interna é recrutamento interno; esperar ou evitar contratações perde oportunidades e sobrecarrega a equipe atual.",
+                "Recrutamento interno: candidatos já conhecidos, treinados e avaliados quanto ao desempenho; melhor aproveitamento e motivação. A descrição de cargos relaciona tarefas, deveres e responsabilidades e influi no recrutamento."
               ],
               "incidencias": [
                 {
@@ -1361,19 +1362,30 @@
                   "questoes": [
                     "#3255257"
                   ]
+                },
+                {
+                  "texto": "Recrutamento interno: vantagens — candidatos já conhecidos pela organização, com treinamento e avaliação de desempenho; motiva desenvolvimento e aproveita capital intelectual",
+                  "vezes": 1,
+                  "questoes": [
+                    "#2029849"
+                  ]
                 }
               ],
               "pegadinhas": [
                 "Confundir `mercado em procura` com escassez de mão de obra e priorizar promoção interna — gabarito A.",
                 "Escolher `downsizing` — redução de empregados para cortar custos, não recrutamento.",
                 "Esperar o melhor momento ou evitar contratações — perda de oportunidades e sobrecarga da equipe.",
-                "Achar que recrutamento externo é só caro e demorado — ignora novas habilidades e inovação."
+                "Achar que recrutamento externo é só caro e demorado — ignora novas habilidades e inovação.",
+                "`externo motiva desenvolvimento` — quem motiva é o interno; `externo baixo custo e aproveita capital intelectual` — é mais custoso/oneroso e não aproveita o capital interno.",
+                "`descrição de cargos não influi` — influi; `anúncios, agências, escolas/universidades` são técnicas externas, não internas."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
               "fontes": [
                 "Questão #3255257 — Instituto AOCP 2023 — gabarito A; recrutamento externo",
-                "CHIAVENATO, Idalberto. Recursos humanos: o capital humano das organizações. 11. ed. [3ª Reimp.]. São Paulo: Atlas, 2025."
+                "Questão #2029849 — Instituto AOCP 2022 — gabarito C; vantagens do recrutamento interno; descrição de cargos; técnicas externas",
+                "CHIAVENATO, Idalberto. Recursos humanos: o capital humano das organizações. 11. ed. [3ª Reimp.]. São Paulo: Atlas, 2025.",
+                "CHIAVENATO, Idalberto. Gestão de pessoas. 3.ed. Rio de Janeiro: Elsevier, 2010."
               ]
             },
             {
