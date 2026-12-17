@@ -313,8 +313,8 @@ def teste_html(html_gerado: str) -> None:
 
     # contadores das disciplinas contam mapeamento iniciado, não só 'mapeado'
     checar(
-        "4/36" in html_gerado,
-        "CE mostra 4/36 (mapeamento iniciado: CE-1.1, CE-2.1, CE-7.4 e CE-7.5), não 0/36",
+        "5/36" in html_gerado,
+        "CE mostra 5/36 (mapeamento iniciado: CE-1.1, CE-2.1, CE-7.1, CE-7.4 e CE-7.5), não 0/36",
     )
     checar(re.search(r"<b>\d+</b><span>assuntos</span>", html_gerado) is not None,
            "chip de assuntos presente")

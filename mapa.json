@@ -1238,7 +1238,110 @@
           "filhos": [
             {
               "id": "CE-7.1",
-              "titulo": "Conceito e processos"
+              "titulo": "Conceito e processos",
+              "status": "em-mapeamento",
+              "questoes": 1,
+              "erros": 0,
+              "revisado_em": null,
+              "decore": {
+                "chave": "POLÍTICA DE GP = REGRAS GERAIS",
+                "truque": "Recrutamento · Carreira · Avaliação · Incentivos · Capacitação · Realocação/Redistribuição",
+                "erro": "Não é quantitativo por área, estímulo/reforço dia a dia, necessidade de capacitação ou nível salarial específico."
+              },
+              "explicacao": [
+                "Política de gestão de pessoas orienta colaboradores sobre como a empresa atua na gestão de pessoas.",
+                "Define regras para recrutamento/seleção, carreira, desenvolvimento, benefícios/incentivos, cargos/salários, realocação e redistribuição.",
+                "Serve para orientar gestores, criar condições seguras, reconhecer entregas, gerir mudança, estimular participação e definir funções/responsabilidades.",
+                "O que muda no dia a dia — quantitativo por área, estímulos/reforços, necessidades de capacitação — é gestão do gestor, não regra geral."
+              ],
+              "incidencias": [
+                {
+                  "texto": "Aspectos centrais da política de gestão de pessoas: recrutamento, estruturas de carreira/avaliação/incentivos, capacitação, realocação e redistribuição",
+                  "vezes": 1,
+                  "questoes": [
+                    "#1933354"
+                  ]
+                }
+              ],
+              "pegadinhas": [
+                "Incluir quantitativo por área — muda conforme produção; não é regra geral.",
+                "Confundir avaliação de desempenho com estímulos e reforços do dia a dia.",
+                "Colocar necessidades de capacitação — isso é análise do gestor, não política.",
+                "Achar que níveis salariais específicos são essenciais — incentivo pode ser amplo.",
+                "Trocar política de GP por perfil individual ou ambiente organizacional."
+              ],
+              "questoes_lista": [],
+              "fora_do_resumo": [],
+              "fontes": [
+                "Questão #1933354 — Instituto AOCP 2021; aspectos de política de gestão de pessoas",
+                "LEGGE, K. Human resource management: rhetorics and realities. London: Macmillan, 1995."
+              ],
+              "formato": 2,
+              "pergunta": {
+                "pergunta": "Quais aspectos devem constar em uma política de gestão de pessoas?",
+                "resposta": "Recrutamento, carreira, avaliação, incentivos, capacitação, realocação e redistribuição."
+              },
+              "materia": [
+                {
+                  "titulo": "O que é política de GP",
+                  "regra": "Conjunto de documentos que orienta como a empresa atua na gestão de pessoas.",
+                  "porque": "Transforma diretrizes em regras claras para colaboradores e gestores.",
+                  "exemplo": "Definir como se recruta, promove e realoca.",
+                  "cai_assim": "Confundir com decisão individual do gestor."
+                },
+                {
+                  "titulo": "Aspectos centrais",
+                  "regra": "Recrutamento, carreira, avaliação, incentivos, capacitação, realocação e redistribuição.",
+                  "porque": "São regras gerais, estáveis e aplicáveis a todos.",
+                  "exemplo": "Estrutura de carreira e plano de capacitação.",
+                  "cai_assim": "Trocar por quantitativo por área."
+                },
+                {
+                  "titulo": "Para que serve",
+                  "regra": "Orientar, criar condições seguras, reconhecer entregas, gerir mudança e estimular participação.",
+                  "porque": "A política alinha pessoas e organização.",
+                  "exemplo": "Regra de reconhecimento e de participação.",
+                  "cai_assim": "Achar que serve só para o RH."
+                },
+                {
+                  "titulo": "O que não é política",
+                  "regra": "Estímulos/reforços diários e necessidades de capacitação são gestão do dia a dia.",
+                  "porque": "Dependem de produção, crise e análise do gestor.",
+                  "exemplo": "Avaliar desempenho é regra; reforçar hoje é gestão.",
+                  "cai_assim": "Colocar esses itens como conteúdo obrigatório da política."
+                }
+              ],
+              "mapa": {
+                "centro": "POLÍTICA DE GP",
+                "ramos": [
+                  {
+                    "titulo": "Regras gerais",
+                    "itens": [
+                      "Recrutamento",
+                      "Carreira",
+                      "Avaliação",
+                      "Incentivos"
+                    ]
+                  },
+                  {
+                    "titulo": "Pessoas",
+                    "itens": [
+                      "Capacitação",
+                      "Realocação",
+                      "Redistribuição"
+                    ]
+                  },
+                  {
+                    "titulo": "NÃO é política",
+                    "alerta": true,
+                    "itens": [
+                      "Quantitativo por área",
+                      "Reforços diários",
+                      "Necessidade de capacitação"
+                    ]
+                  }
+                ]
+              }
             },
             {
               "id": "CE-7.2",
