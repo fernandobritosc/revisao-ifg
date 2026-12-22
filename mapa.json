@@ -1335,11 +1335,6 @@
               "status": "em-mapeamento",
               "questoes": 8,
               "erros": 2,
-              "decore": {
-                "chave": "RECRUTAR = ATRAIR · AVALIAR = 3 MEDIDAS",
-                "truque": "Público: Necessidade → Vaga → Edital → Inscrições → Homologação · Avaliação: Global / Recrutador / Método",
-                "erro": "Confundir MT com MRH ou avaliação com RH/linha; provas/admissão dentro de recrutamento."
-              },
               "explicacao": [
                 "Recrutamento atrai candidatos; seleção escolhe entre eles.",
                 "No setor público: necessidade → vaga prevista em lei → edital → inscrições → homologação das inscrições.",
@@ -1440,131 +1435,43 @@
                   "regra": "Recrutar é atrair candidatos; selecionar é escolher entre eles. No setor público: necessidade → vaga em lei → edital → inscrições → homologação.",
                   "porque": "O ingresso depende de concurso (CF, art. 37, II); o concurso precisa atrair candidatos antes de avaliá-los.",
                   "exemplo": "O órgão constata a falta de pessoal, confirma a vaga, publica o edital, recebe e homologa as inscrições.",
-                  "cai_assim": "A alternativa começa certa e termina em admissão ou estágio probatório; ou prova e entrevista aparecem como recrutamento."
+                  "cai_assim": "A alternativa começa certa e termina em admissão ou estágio probatório; ou prova e entrevista aparecem como recrutamento.",
+                  "incidencias": [
+                    "#2868429"
+                  ]
                 },
                 {
                   "titulo": "Recrutamento interno × externo",
                   "regra": "Interno preenche com quem já está (conhecidos, treinados, avaliados; motiva). Externo busca de fora: habilidades novas, mas mais caro, demorado e menos seguro.",
                   "porque": "O interno aproveita o capital intelectual e motiva quem já está; o externo renova ideias e aumenta o custo de orientação.",
                   "exemplo": "Promover da equipe (interno) ou contratar de fora (externo), com maior custo de orientação.",
-                  "cai_assim": "Dizer que externo reduz custos de orientação ou que é mais seguro; ou que anúncios e agências são fontes internas."
+                  "cai_assim": "Dizer que externo reduz custos de orientação ou que é mais seguro; ou que anúncios e agências são fontes internas.",
+                  "incidencias": [
+                    "#3255257",
+                    "#2095562",
+                    "#2029849"
+                  ]
                 },
                 {
                   "titulo": "Mercado de trabalho",
                   "regra": "Oferta: mais vagas que pessoas (recrutamento interno, bem-estar, seleção rígida no MRH). Procura: menos vagas que pessoas (externo, substituição).",
                   "porque": "Na oferta a empresa compete e investe em pessoas; na procura os candidatos competem e a empresa aumenta exigências.",
                   "exemplo": "Oferta: ênfase em recrutamento interno e benefícios. Procura: recrutamento externo para substituir por melhor qualificação.",
-                  "cai_assim": "Inverter as colunas: atribuir rigor e substituição à oferta, ou bem-estar e recrutamento interno à procura."
+                  "cai_assim": "Inverter as colunas: atribuir rigor e substituição à oferta, ou bem-estar e recrutamento interno à procura.",
+                  "incidencias": [
+                    "#2174379",
+                    "#2174387"
+                  ]
                 },
                 {
                   "titulo": "Avaliação do recrutamento e política de GP",
                   "regra": "Avaliação: globais (prazo, custo, permanência), recrutador (% recomendados admitidos) e método (qualidade, turnover). Política de GP: diretrizes gerais (recrutamento, carreira, incentivos, capacitação, realocação).",
                   "porque": "A avaliação mede se o processo cumpre a finalidade e a que custo; a política orienta gestores e colaboradores, não detalha um processo.",
                   "exemplo": "Global: cargo preenchido no prazo e a baixo custo. Recrutador: % de recomendados admitidos. Método: qualidade e turnover.",
-                  "cai_assim": "Critérios RH, linha, perfil individual ou ambiente; ou confundir política com quantitativo por área e reforço do dia a dia."
-                }
-              ],
-              "mapas": [
-                {
-                  "centro": "RECRUTAR = ATRAIR",
-                  "ramos": [
-                    {
-                      "titulo": "Público (em ordem)",
-                      "ordem": true,
-                      "itens": [
-                        "Necessidade",
-                        "Vaga em lei",
-                        "Edital",
-                        "Inscrições",
-                        "Homologação"
-                      ]
-                    },
-                    {
-                      "titulo": "Interno",
-                      "itens": [
-                        "Já conhecidos",
-                        "Treinados e avaliados",
-                        "Motiva"
-                      ]
-                    },
-                    {
-                      "titulo": "Externo",
-                      "itens": [
-                        "Ideias novas",
-                        "Mais caro e demorado",
-                        "Menos seguro",
-                        "Custo de orientação ↑"
-                      ]
-                    },
-                    {
-                      "titulo": "NÃO é recrutar",
-                      "alerta": true,
-                      "itens": [
-                        "Prova e entrevista",
-                        "Admissão",
-                        "Estágio probatório"
-                      ]
-                    },
-                    {
-                      "titulo": "Mercado",
-                      "itens": [
-                        "MT oferta: mais vagas",
-                        "Interno + bem-estar",
-                        "MT procura: menos vagas",
-                        "Externo + substituição"
-                      ]
-                    }
-                  ],
-                  "titulo": "Recrutamento e seleção"
-                },
-                {
-                  "titulo": "Avaliação do recrutamento e política de GP",
-                  "centro": "AVALIAR = 3 MEDIDAS",
-                  "ramos": [
-                    {
-                      "titulo": "Globais",
-                      "itens": [
-                        "Prazos",
-                        "Custo",
-                        "Permanência >1 ano"
-                      ]
-                    },
-                    {
-                      "titulo": "Recrutador",
-                      "itens": [
-                        "% recomendados admitidos",
-                        "Admitidos",
-                        "Custo por entrevista"
-                      ]
-                    },
-                    {
-                      "titulo": "Método",
-                      "itens": [
-                        "Qualidade",
-                        "Desempenho",
-                        "Turnover",
-                        "Custo por candidato"
-                      ]
-                    },
-                    {
-                      "titulo": "Política de GP",
-                      "itens": [
-                        "Recrutamento",
-                        "Carreira e avaliação",
-                        "Incentivos",
-                        "Capacitação",
-                        "Realocação/redistribuição"
-                      ]
-                    },
-                    {
-                      "titulo": "NÃO é política",
-                      "alerta": true,
-                      "itens": [
-                        "Quantitativo por área",
-                        "Reforços diários",
-                        "Necessidade de capacitação"
-                      ]
-                    }
+                  "cai_assim": "Critérios RH, linha, perfil individual ou ambiente; ou confundir política com quantitativo por área e reforço do dia a dia.",
+                  "incidencias": [
+                    "#1717822",
+                    "#1933354"
                   ]
                 }
               ]
@@ -1619,11 +1526,6 @@
               "status": "em-mapeamento",
               "questoes": 3,
               "erros": 2,
-              "decore": {
-                "chave": "BP = FOTO DA DATA · CÂMBIO = TAXA DE FECHAMENTO",
-                "truque": "Ativo = Passivo + PL · Empréstimo a sócio (não usual) = ANC · US$ 30.000 × 5,70 = R$ 171.000",
-                "erro": "Trocar BP por DRE/DFC/DMPL, pôr empréstimo a sócio no circulante ou usar taxa histórica/média no câmbio."
-              },
               "explicacao": [
                 "Balanço Patrimonial é estático: evidencia situação patrimonial e financeira em determinada data; Ativo = Passivo + PL.",
                 "Circulante: disponibilidades e direitos realizáveis no exercício seguinte. ANC: realizável a longo prazo, investimentos, imobilizado e intangível.",
@@ -1682,28 +1584,40 @@
                   "regra": "O Balanço Patrimonial é uma demonstração estática: evidencia a situação patrimonial e financeira da entidade em determinada data.",
                   "porque": "Mostra a posição naquela data (fotografia do patrimônio), não o que se movimentou durante o período.",
                   "exemplo": "Em 31/12/2025, o BP apresenta bens, direitos, obrigações e patrimônio líquido existentes naquela data.",
-                  "cai_assim": "Trocar o BP por DRE (resultado), DFC (fluxo de caixa), DMPL (variações do PL) ou execução orçamentária."
+                  "cai_assim": "Trocar o BP por DRE (resultado), DFC (fluxo de caixa), DMPL (variações do PL) ou execução orçamentária.",
+                  "incidencias": [
+                    "#3900858"
+                  ]
                 },
                 {
                   "titulo": "Ativo: circulante × não circulante",
                   "regra": "Circulante: disponibilidades e direitos realizáveis no exercício seguinte. Não circulante: realizável a longo prazo, investimentos, imobilizado e intangível.",
                   "porque": "O art. 178 da Lei 6.404/76 ordena o ativo por liquidez decrescente; o art. 179 define o que entra em cada grupo.",
                   "exemplo": "Caixa (400.000) e clientes em 120 dias (150.000) são circulante; máquinas, terrenos e edificações são imobilizado.",
-                  "cai_assim": "Somar máquinas, terrenos e edificações pelo valor bruto, sem subtrair a depreciação acumulada."
+                  "cai_assim": "Somar máquinas, terrenos e edificações pelo valor bruto, sem subtrair a depreciação acumulada.",
+                  "incidencias": [
+                    "#3851035"
+                  ]
                 },
                 {
                   "titulo": "Empréstimo a sócio e cálculo do ANC",
                   "regra": "Empréstimo a sócio, diretor ou acionista não usual vai ao Ativo Não Circulante (realizável a longo prazo), mesmo com prazo de 12 meses.",
                   "porque": "O art. 179, II, da Lei 6.404/76 tira essas operações do circulante; depreciação acumulada é conta redutora do imobilizado.",
                   "exemplo": "ANC = 50.000 (sócio) + (600.000 − 100.000) + 200.000 + (800.000 − 40.000) = R$ 1.510.000.",
-                  "cai_assim": "Pôr o empréstimo ao sócio no circulante pelo prazo de 12 meses ou esquecer de subtrair a depreciação."
+                  "cai_assim": "Pôr o empréstimo ao sócio no circulante pelo prazo de 12 meses ou esquecer de subtrair a depreciação.",
+                  "incidencias": [
+                    "#3851035"
+                  ]
                 },
                 {
                   "titulo": "Moeda estrangeira no balanço",
                   "regra": "Financiamento em moeda estrangeira é item monetário: no balanço, converte-se pela taxa de câmbio da data de fechamento.",
                   "porque": "O CPC 02 e o art. 184 da Lei 6.404/76 mandam reexpressar itens monetários pela taxa de fechamento.",
                   "exemplo": "US$ 30.000 × R$ 5,70 = R$ 171.000 em 31/12/2025; inicial 165.000 (5,50); variação de 6.000 é despesa financeira.",
-                  "cai_assim": "Usar a taxa de 10/01 (5,50) ou a média de 2025 (5,60) como saldo do financiamento no balanço."
+                  "cai_assim": "Usar a taxa de 10/01 (5,50) ou a média de 2025 (5,60) como saldo do financiamento no balanço.",
+                  "incidencias": [
+                    "#3999883"
+                  ]
                 }
               ],
               "meu_erro": {
@@ -1712,97 +1626,7 @@
                 "por_que": "D não corresponde à soma do Ativo Não Circulante: empréstimo a sócio (50.000) + máquinas líquidas (600.000 − 100.000) + terrenos (200.000) + edificações líquidas (800.000 − 40.000) = R$ 1.510.000.",
                 "certa": "E — R$ 1.510.000",
                 "como_nao_cair": "Monte o ANC por grupo: empréstimo a sócio entra no realizável a longo prazo (mesmo em 12 meses); no imobilizado, subtraia a depreciação acumulada. Some 50 + 500 + 200 + 760 (mil) = 1.510."
-              },
-              "mapas": [
-                {
-                  "titulo": "Balanço Patrimonial: finalidade e estrutura",
-                  "centro": "BP = FOTO DA DATA",
-                  "ramos": [
-                    {
-                      "titulo": "Mostra",
-                      "itens": [
-                        "Situação patrimonial",
-                        "Situação financeira",
-                        "Em uma data específica",
-                        "Fotografia do patrimônio"
-                      ]
-                    },
-                    {
-                      "titulo": "Estrutura",
-                      "itens": [
-                        "Ativo: bens e direitos",
-                        "Passivo: obrigações",
-                        "PL: ativo − passivo"
-                      ]
-                    },
-                    {
-                      "titulo": "NÃO é o BP",
-                      "alerta": true,
-                      "itens": [
-                        "Fluxo de caixa (DFC)",
-                        "Resultado (DRE)",
-                        "Variações do período",
-                        "Execução orçamentária"
-                      ]
-                    },
-                    {
-                      "titulo": "Ativo: onde classificar",
-                      "itens": [
-                        "Circulante: até o exercício seguinte",
-                        "ANC: realizável a longo prazo",
-                        "ANC: investimentos",
-                        "ANC: imobilizado e intangível"
-                      ]
-                    },
-                    {
-                      "titulo": "Empréstimo a sócio",
-                      "alerta": true,
-                      "itens": [
-                        "Não usual: ANC (longo prazo)",
-                        "Mesmo com prazo de 12 meses",
-                        "Depreciação: reduz imobilizado"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "titulo": "Moeda estrangeira no balanço",
-                  "centro": "ITEM MONETÁRIO = FECHAMENTO",
-                  "ramos": [
-                    {
-                      "titulo": "Regra",
-                      "itens": [
-                        "Item monetário",
-                        "Taxa de fechamento",
-                        "Data do balanço"
-                      ]
-                    },
-                    {
-                      "titulo": "Cálculo",
-                      "itens": [
-                        "US$ 30.000 × 5,70",
-                        "= R$ 171.000"
-                      ]
-                    },
-                    {
-                      "titulo": "Não usar",
-                      "alerta": true,
-                      "itens": [
-                        "Taxa de 10/01: 5,50",
-                        "Média de 2025: 5,60"
-                      ]
-                    },
-                    {
-                      "titulo": "Variação cambial",
-                      "itens": [
-                        "Inicial: R$ 165.000",
-                        "Diferença: R$ 6.000",
-                        "Despesa financeira"
-                      ]
-                    }
-                  ]
-                }
-              ]
+              }
             }
           ]
         },

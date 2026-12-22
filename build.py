@@ -312,6 +312,33 @@ def _max_incidencia(node: dict[str, Any]) -> int:
     )
 
 
+def _pesos_incidencia(node: dict[str, Any]) -> dict[str, int]:
+    """ID da questão -> maior 'vezes' entre as incidências que a citam."""
+    pesos: dict[str, int] = {}
+    for inc in node.get("incidencias", []) or []:
+        if not isinstance(inc, dict):
+            continue
+        vezes = int(inc.get("vezes", 0) or 0)
+        for q in inc.get("questoes", []) or []:
+            qid = str(q).split("(")[0].strip()
+            if qid:
+                pesos[qid] = max(pesos.get(qid, 0), vezes)
+    return pesos
+
+
+def _materia_ordenada(node: dict[str, Any]) -> list[tuple[dict[str, Any], int]]:
+    """Blocos da matéria por incidência (maior primeiro); empate mantém a ordem editorial."""
+    pesos = _pesos_incidencia(node)
+    blocos = [b for b in (node.get("materia") or []) if isinstance(b, dict)]
+
+    def peso(b: dict[str, Any]) -> int:
+        ids = [str(x).split("(")[0].strip() for x in (b.get("incidencias") or [])]
+        return max((pesos.get(x, 0) for x in ids), default=0)
+
+    ordenados = sorted(enumerate(blocos), key=lambda par: (-peso(par[1]), par[0]))
+    return [(b, peso(b)) for _, b in ordenados]
+
+
 def estatisticas(
     dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None
 ) -> dict[str, int]:
@@ -450,6 +477,8 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     # Verificar se o tópico tem conteúdo real
     tem_decore = bool(node.get("decore") and any(node["decore"].get(k) for k in ("chave", "truque", "erro")))
     tem_explicacao = bool(node.get("explicacao") and any(str(p).strip() for p in node["explicacao"]))
+    tem_materia = bool(node.get("materia"))
+    eh_f2 = node.get("formato") == 2
     tem_incidencias = bool(node.get("incidencias") and any(isinstance(i, dict) and i.get("vezes", 0) > 0 for i in node["incidencias"]))
     tem_questoes = bool(_registros_do_assunto(node, bruto))
     tem_fora_resumo = bool(node.get("fora_do_resumo"))
@@ -457,7 +486,10 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     tem_pegadinhas = bool(node.get("pegadinhas"))
     tem_nota = bool(node.get("notas") or node.get("nota"))
 
-    if not (tem_decore or tem_explicacao or tem_incidencias or tem_questoes or tem_fora_resumo or tem_fontes or tem_pegadinhas or tem_nota):
+    if eh_f2:
+        tem_decore = False
+
+    if not (tem_decore or tem_explicacao or tem_materia or tem_incidencias or tem_questoes or tem_fora_resumo or tem_fontes or tem_pegadinhas or tem_nota):
         return '<div class="cartao-vazio">Nenhum conteúdo registrado para este assunto ainda. não mapeado; nada foi inventado.</div>'
 
     prefixo = re.sub(r"[^A-Za-z0-9_-]+", "-", str(node.get("id") or "assunto")).strip("-")
@@ -552,16 +584,19 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
         memoria_html = "".join(pedacos)
 
     meu_erro = node.get("meu_erro")
+    erro_board_html = ""
     if meu_erro:
         linhas_erro = "".join(
             f"<p><b>{rotulo}:</b> {esc(meu_erro.get(k, ''))}</p>"
             for rotulo, k in (("Marquei", "marquei"), ("Por que está errado", "por_que"),
                               ("Certa", "certa"), ("Para não cair de novo", "como_nao_cair"))
         )
-        memoria_html = (
+        erro_board_html = (
             '<div class="study-board"><div class="study-board-head"><strong>Seu último erro</strong>'
-            f'<span>{esc(meu_erro.get("questao", ""))}</span></div>{linhas_erro}</div>' + memoria_html
+            f'<span>{esc(meu_erro.get("questao", ""))}</span></div>{linhas_erro}</div>'
         )
+        if not eh_f2:
+            memoria_html = erro_board_html + memoria_html
 
     # --- Incidence dashboard with filters ---
     inc_dashboard = ""
@@ -619,7 +654,7 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     if pergunta:
         recall_html = (
             f'<div class="recall" id="recall-{prefixo}"><div>'
-            '<div class="recall-label">Teste de lembrança · sem olhar</div>'
+            '<div class="recall-label">Teste rápido · sem olhar</div>'
             f'<div class="recall-question">{esc(pergunta.get("pergunta", ""))}</div>'
             f'<div class="recall-answer">{esc(pergunta.get("resposta", ""))}</div></div>'
             '<button class="reveal" type="button" aria-expanded="false">Revelar resposta</button></div>'
@@ -719,12 +754,19 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     else:
         materia_corpo = '<p class="vazio">Sem explicações cadastradas para este assunto.</p>'
 
-    blocos = node.get("materia") or []
+    blocos = _materia_ordenada(node)
     if blocos:
-        def _bloco_materia(i: int, b: dict[str, Any]) -> str:
+        def _bloco_materia(i: int, b: dict[str, Any], peso: int = 0) -> str:
+            selo = ""
+            if peso > 1:
+                classe = "freq-alta" if peso >= 3 else "freq-media"
+                selo = (
+                    f'<span class="freq-badge {classe}" '
+                    f'title="Incidência mais alta ligada a este bloco">{peso}×</span>'
+                )
             return (
                 '<article class="lesson-card"><div class="lesson-card-head">'
-                f'<span class="lesson-number">{i:02d}</span><div><h3>{esc(b.get("titulo", ""))}</h3></div></div>'
+                f'<span class="lesson-number">{i:02d}</span><div><h3>{esc(b.get("titulo", ""))}</h3></div>{selo}</div>'
                 '<div class="lesson-copy">' + "".join(
                     f'<p><b>{rotulo}:</b> {_negrito(b.get(k, ""))}</p>'
                     for rotulo, k in (("Regra", "regra"), ("Por quê", "porque"),
@@ -735,15 +777,17 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
         visiveis = blocos[:4]
         excedente = blocos[4:]
         materia_corpo = "<div class='lesson-list'>" + "".join(
-            _bloco_materia(i, b) for i, b in enumerate(visiveis, 1)
+            _bloco_materia(i, b, peso) for i, (b, peso) in enumerate(visiveis, 1)
         ) + "</div>"
         if excedente:
             materia_corpo += (
                 f'<details class="cauda"><summary>Ver mais {len(excedente)} bloco(s)...</summary>'
                 '<div class="lesson-list">' + "".join(
-                    _bloco_materia(i, b) for i, b in enumerate(excedente, 5)
+                    _bloco_materia(i, b, peso) for i, (b, peso) in enumerate(excedente, 5)
                 ) + '</div></details>'
             )
+    if eh_f2 and recall_html:
+        materia_corpo += recall_html
 
     questoes_registros = _registros_do_assunto(node, bruto)
     questoes_corpo = _lista_marcada(questoes_registros, "Nenhuma questão colada ainda.")
@@ -759,8 +803,10 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     fontes = [str(f) for f in (node.get("fontes") or []) if str(f).strip()]
     fontes_corpo = _lista_marcada(fontes, "Nenhuma fonte registrada ainda.")
 
+    secao_padrao = "materia" if eh_f2 else "decore"
+
     def _secao(chave: str, rotulo: str, eyebrow: str, titulo: str, intro: str, corpo: str, extra: str = "") -> str:
-        inicial = "" if chave == "decore" else " hidden"
+        inicial = "" if chave == secao_padrao else " hidden"
         return (
             f'<section class="view-section" id="sec-{chave}-{prefixo}" '
             f'data-view-section="{chave}" aria-label="{esc(rotulo)}"{extra}{inicial}>'
@@ -778,19 +824,23 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
         + materia_corpo,
     )
 
-    sec_decore = _secao(
-        "decore", "Como decorar", "COMO DECORAR · EM BLOCOS",
-        "Entenda a regra. Depois, memorize.",
-        "Veja o mapa, feche os olhos e reconstrua os ramos. Depois responda à pergunta antes de revelar.",
-        (memoria_html or '<p class="vazio">Sem material de memorização cadastrado.</p>')
-        + recall_html,
-    )
+    if eh_f2:
+        sec_decore = ""
+    else:
+        sec_decore = _secao(
+            "decore", "Como decorar", "COMO DECORAR · EM BLOCOS",
+            "Entenda a regra. Depois, memorize.",
+            "Veja o mapa, feche os olhos e reconstrua os ramos. Depois responda à pergunta antes de revelar.",
+            (memoria_html or '<p class="vazio">Sem material de memorização cadastrado.</p>')
+            + recall_html,
+        )
 
     sec_questoes = _secao(
         "questoes", "Questões", "PRÁTICA · O QUE A BANCA COBROU",
         "As questões que sustentam o mapa",
         "Cada linha é uma questão efetivamente mapeada. Aqui aparece a referência curta de cada uma.",
-        f'<details class="bloco bloco-dobra" open><summary>Questões · <span class="conta">{len(questoes_registros)} questões</span></summary>'
+        (erro_board_html if eh_f2 else "")
+        + f'<details class="bloco bloco-dobra" open><summary>Questões · <span class="conta">{len(questoes_registros)} questões</span></summary>'
         f'<div class="dobra-conteudo">{questoes_corpo}</div></details>',
     )
 
@@ -817,11 +867,18 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
         f'<div class="dobra-conteudo">{fontes_corpo}</div></details>',
     )
 
-    secoes = (sec_materia, sec_decore, sec_questoes, sec_pegadinhas, sec_incidencias, sec_fontes)
-    rotulos = (
-        ("Matéria", "materia"), ("Como decorar", "decore"), ("Questões", "questoes"),
-        ("Pegadinhas", "pegadinhas"), ("Onde já caiu", "incidencias"), ("Fontes", "fontes"),
-    )
+    if eh_f2:
+        secoes = (sec_materia, sec_questoes, sec_pegadinhas, sec_incidencias, sec_fontes)
+        rotulos = (
+            ("Matéria", "materia"), ("Questões", "questoes"), ("Pegadinhas", "pegadinhas"),
+            ("Onde já caiu", "incidencias"), ("Fontes", "fontes"),
+        )
+    else:
+        secoes = (sec_materia, sec_decore, sec_questoes, sec_pegadinhas, sec_incidencias, sec_fontes)
+        rotulos = (
+            ("Matéria", "materia"), ("Como decorar", "decore"), ("Questões", "questoes"),
+            ("Pegadinhas", "pegadinhas"), ("Onde já caiu", "incidencias"), ("Fontes", "fontes"),
+        )
     navegacao = '<nav class="topic-nav" aria-label="Seções deste assunto">' + "".join(
         f'<button type="button" class="topic-section-link" data-section-target="sec-{chave}-{prefixo}">{esc(rotulo)}</button>'
         for rotulo, chave in rotulos
@@ -1001,7 +1058,7 @@ def _nav_no(
     status = str(node.get("status", "nao-mapeado"))
     status_label = STATUS_LABEL.get(status, status)
     conteudo = bool(
-        node.get("decore") or node.get("explicacao") or node.get("incidencias")
+        node.get("decore") or node.get("explicacao") or node.get("materia") or node.get("incidencias")
         or node.get("pegadinhas") or node.get("fontes") or questoes
     )
     status_classe = "ready" if conteudo else "pending"
@@ -1516,6 +1573,7 @@ body.tem-selecao .breadcrumb button.crumb-extra{display:inline-block}
 .lesson-card{scroll-margin-top:8rem;background:var(--card);border:1px solid var(--line);border-radius:12px;
   padding:1rem 1.15rem;box-shadow:var(--shadow)}
 .lesson-card-head{display:flex;gap:.7rem;align-items:flex-start}
+.lesson-card-head>div{flex:1;min-width:0}
 .lesson-number{flex:none;width:26px;height:26px;border-radius:7px;background:var(--teal-soft);color:var(--teal);
   display:grid;place-items:center;font-size:.7rem;font-weight:800;font-variant-numeric:tabular-nums}
 .lesson-ref{font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -1773,6 +1831,13 @@ function definirPulse(questoes, erros, padroes, max) {
   p('pulse-max', max);
 }
 
+// Seção que abre ao escolher um assunto: legado ainda usa "Como decorar";
+// formato 2 abre em "Matéria" (não tem a aba Como decorar).
+function secaoPadrao(cartao) {
+  if (cartao?.querySelector('.topic-section-link[data-section-target^="sec-decore-"]')) return 'decore';
+  if (cartao?.querySelector('.topic-section-link[data-section-target^="sec-materia-"]')) return 'materia';
+  return '';
+}
 function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
   const alvo = assuntosPorId.get(String(id));
   if (!alvo || alvo.hidden) return false;
@@ -1811,7 +1876,8 @@ function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
     menuToggle.setAttribute('aria-expanded', 'false');
   }
   if (atualizarHash) {
-    history.replaceState(null, '', `#${encodeURIComponent(assuntoSelecionado)}/decore`);
+    const secao = secaoPadrao(alvo);
+    history.replaceState(null, '', `#${encodeURIComponent(assuntoSelecionado)}${secao ? '/' + secao : ''}`);
     sincronizarUrl();
   }
   if (voltarTopo) window.scrollTo({top: 0, behavior: 'smooth'});
@@ -1846,10 +1912,11 @@ function restaurarDoHash() {
   if (overview) overview.hidden = true;
   visaoGeralAtiva = false;
   if (!selecionarAssunto(id, false, false)) return false;
-  const chave = ['materia', 'decore', 'questoes', 'pegadinhas', 'incidencias', 'fontes'].includes(secao)
-    ? secao : 'decore';
   const card = assuntosPorId.get(id);
-  const alvo = card?.querySelector(`.topic-section-link[data-section-target^="sec-${chave}-"]`);
+  const chave = ['materia', 'decore', 'questoes', 'pegadinhas', 'incidencias', 'fontes'].includes(secao)
+    ? secao : secaoPadrao(card);
+  const alvo = card?.querySelector(`.topic-section-link[data-section-target^="sec-${chave}-"]`)
+    || card?.querySelector('.topic-section-link');
   if (alvo) ativarSecao(alvo.dataset.sectionTarget, false);
   return true;
 }
@@ -1914,8 +1981,8 @@ function ativarSecao(target, rolar = true) {
   });
   if (assuntoSelecionado && alvo.closest('.topico')?.classList.contains('selecionado')) {
     const chave = ['materia', 'decore', 'questoes', 'pegadinhas', 'incidencias', 'fontes']
-      .find(k => target.includes('sec-' + k + '-')) || 'decore';
-    history.replaceState(null, '', `#${encodeURIComponent(assuntoSelecionado)}/${chave}`);
+      .find(k => target.includes('sec-' + k + '-'));
+    if (chave) history.replaceState(null, '', `#${encodeURIComponent(assuntoSelecionado)}/${chave}`);
     sincronizarUrl();
   }
   if (rolar) alvo.scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -1926,7 +1993,7 @@ document.querySelectorAll('.topic-section-link').forEach(botao => {
 document.querySelectorAll('.mode-tab').forEach(botao => {
   botao.addEventListener('click', () => {
     const cartao = botao.closest('.cartao');
-    const chave = botao.dataset.mode === 'incidencias' ? 'incidencias' : 'decore';
+    const chave = botao.dataset.mode === 'incidencias' ? 'incidencias' : secaoPadrao(cartao);
     const alvo = [...(cartao?.querySelectorAll('.topic-section-link') || [])]
       .find(b => b.dataset.sectionTarget.startsWith('sec-' + chave + '-'));
     ativarSecao(alvo?.dataset.sectionTarget || '');
@@ -1940,7 +2007,7 @@ document.querySelectorAll('.app-tab').forEach(botao => {
     });
     const selecionado = document.querySelector('.topico.selecionado');
     const chave = botao.dataset.appView === 'materia' ? 'materia'
-      : botao.dataset.appView === 'incidencias' ? 'incidencias' : 'decore';
+      : botao.dataset.appView === 'incidencias' ? 'incidencias' : secaoPadrao(selecionado);
     const alvo = selecionado?.querySelector(`.topic-section-link[data-section-target^="sec-${chave}-"]`);
     if (alvo) ativarSecao(alvo.dataset.sectionTarget);
   });
@@ -2295,13 +2362,14 @@ btnRevisao.setAttribute('aria-pressed', 'false');
 // Refresh restaura busca/filtros e o assunto/seção guardados na URL.
 restaurarFiltrosDaUrl();
 if (!restaurarDoHash()) mostrarVisaoGeral();
-// Cada ficha abre em "Como decorar" por padrão; a URL pode sobrescrever a seção.
+// Cada ficha abre na sua seção padrão (legado: "Como decorar"; formato 2: "Matéria"); a URL pode sobrescrever.
 document.querySelectorAll('.app-tab,.mode-tab').forEach(b => {
   b.setAttribute('aria-pressed', String(b.classList.contains('ativo')));
 });
 document.querySelectorAll('.cartao').forEach(cartao => {
   if (cartao.closest('.topico.selecionado')) return;
-  const inicial = cartao.querySelector('.topic-section-link[data-section-target^="sec-decore-"]');
+  const chave = secaoPadrao(cartao);
+  const inicial = chave ? cartao.querySelector(`.topic-section-link[data-section-target^="sec-${chave}-"]`) : null;
   if (inicial) ativarSecao(inicial.dataset.sectionTarget, false);
 });
 aplicar();

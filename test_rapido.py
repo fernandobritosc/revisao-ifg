@@ -6,8 +6,9 @@ Cobre os bugs que já aconteceram de verdade (todos estão documentados no
 
   1. o build roda e é idempotente (o index.html commitado bate com o gerado);
   2. bruto e mapa.json contam a mesma coisa, com os mesmos IDs;
-  3. todo card com incidência tem o bloco DECORE completo;
-  4. o cartão respeita os tetos de volume (5 incidências / 6 parágrafos; formato 2: 4 blocos, 2 mapas, 6 pegadinhas);
+  3. todo card legado com incidência tem o bloco DECORE completo; formato 2 não usa
+     decore/mapas (matéria, questões, pegadinhas, incidências e fontes);
+  4. o cartão respeita os tetos de volume (5 incidências / 6 parágrafos; formato 2: 4 blocos, 6 pegadinhas);
   5. o HTML não tem ID duplicado, não escreve "IDsIDs", não mostra "(N concursos)",
      não diz "no arquivo bruto" e não mostra o placeholder de "Fora do resumo";
   6. a coerência dos contadores (chips, 1/36, botão de erros);
@@ -174,26 +175,61 @@ def teste_dados(mapa: dict, bruto: list[dict]) -> None:
 
 
 def teste_decore(mapa: dict) -> None:
-    print("\n[3] DECORE: todo card com incidência tem âncora completa")
+    print("\n[3] DECORE/MATÉRIA: legado com âncoras; formato 2 com matéria e vínculo de incidência")
     for node in todas_as_folhas(mapa):
-        tem_incidencia = bool(node.get("incidencias"))
+        nid = node.get("id")
         decore = node.get("decore") or {}
+        if node.get("formato") == 2:
+            checar(
+                not decore and not node.get("mapa") and not node.get("mapas"),
+                f"{nid}: formato 2 não carrega decore/mapas (sem dado morto)",
+            )
+            blocos = node.get("materia", []) or []
+            ids_validos = {
+                str(q).split("(")[0].strip()
+                for inc in (node.get("incidencias") or []) if isinstance(inc, dict)
+                for q in (inc.get("questoes") or [])
+            }
+            refs_ok = all(
+                isinstance(b.get("incidencias"), list) and b.get("incidencias")
+                and all(str(r).split("(")[0].strip() in ids_validos for r in b.get("incidencias"))
+                for b in blocos
+            )
+            checar(refs_ok, f"{nid}: cada bloco da matéria cita incidência existente")
+            pesos_ord = [peso for _, peso in build._materia_ordenada(node)]
+            checar(
+                pesos_ord == sorted(pesos_ord, reverse=True)
+                and len(pesos_ord) == len(blocos),
+                f"{nid}: blocos ordenados por incidência (maior primeiro; empate = ordem editorial)",
+            )
+            pergunta = node.get("pergunta") or {}
+            checar(
+                bool(str(pergunta.get("pergunta", "")).strip())
+                and bool(str(pergunta.get("resposta", "")).strip()),
+                f"{nid}: tem pergunta de lembrança completa",
+            )
+            checar(
+                len(node.get("explicacao", []) or []) > 0,
+                f"{nid}: tem explicação",
+            )
+            continue
+        tem_incidencia = bool(node.get("incidencias"))
         if tem_incidencia:
-            checar(bool(decore), f"{node.get('id')}: card com incidência tem bloco 'decore'")
+            checar(bool(decore), f"{nid}: card legado com incidência tem bloco 'decore'")
             for chave in ("chave", "truque", "erro"):
                 checar(
                     bool(str(decore.get(chave, "")).strip()),
-                    f"{node.get('id')}: decore.{chave} preenchido",
+                    f"{nid}: decore.{chave} preenchido",
                 )
             checar(
                 len(node.get("explicacao", []) or []) > 0,
-                f"{node.get('id')}: tem explicação",
+                f"{nid}: tem explicação",
             )
         for chave in ("chave", "truque", "erro"):
             if chave in decore:
                 checar(
                     bool(str(decore[chave]).strip()),
-                    f"{node.get('id')}: decore.{chave} não está vazio",
+                    f"{nid}: decore.{chave} não está vazio",
                 )
 
 
@@ -235,16 +271,15 @@ def teste_tetos(mapa: dict, html_gerado: str) -> None:
             f"{node.get('id')}: {len(pegadinhas)} pegadinha(s) — valor plausível",
         )
 
-    # formato 2: teto rígido de curadoria (4 blocos, 2 mapas, 6 pegadinhas)
+    # formato 2: teto rígido de curadoria (4 blocos de matéria, 6 pegadinhas; sem mapas)
     for node in todas_as_folhas(mapa):
         if node.get("formato") != 2:
             continue
-        mapas = node.get("mapas") or ([node["mapa"]] if node.get("mapa") else [])
         checar(
             len(node.get("materia", []) or []) <= 4
-            and len(mapas) <= 2
-            and len(node.get("pegadinhas", []) or []) <= 6,
-            f"{node.get('id')}: formato 2 dentro do teto (4 blocos, 2 mapas, 6 pegadinhas)",
+            and len(node.get("pegadinhas", []) or []) <= 6
+            and not node.get("mapa") and not node.get("mapas"),
+            f"{node.get('id')}: formato 2 dentro do teto (4 blocos, 6 pegadinhas, sem mapas)",
         )
 
     # a cauda nunca pode prometer algo que não está ali
@@ -461,6 +496,71 @@ def teste_layout_navegacao(html_gerado: str) -> None:
            "busca e filtros sincronizam os resultados com a árvore lateral")
 
 
+# ---------------------------------------------------------------- 10. formato 2
+
+
+def _secao_html(html_gerado: str, sec_id: str) -> str:
+    marca = f'id="{sec_id}"'
+    inicio = html_gerado.find(marca)
+    if inicio < 0:
+        return ""
+    fim = html_gerado.find("</section>", inicio)
+    return html_gerado[inicio:fim if fim >= 0 else len(html_gerado)]
+
+
+def teste_formato2(html_gerado: str) -> None:
+    print("\n[10] formato 2: sem 'Como decorar'; teste rápido na Matéria; erro em Questões; matéria por incidência")
+    for aid in ("CE-9-4", "CE-7-5"):
+        checar(
+            f'data-section-target="sec-dec' + f'ore-{aid}"' not in html_gerado,
+            f"{aid}: não tem aba 'Como decorar'",
+        )
+        alvos = [
+            f'data-section-target="sec-{chave}-{aid}"'
+            for chave in ("materia", "questoes", "pegadinhas", "incidencias", "fontes")
+        ]
+        checar(all(a in html_gerado for a in alvos), f"{aid}: oferece as cinco abas do formato 2")
+    checar(
+        'data-section-target="sec-decore-CC-2-1"' in html_gerado
+        and "Como decorar" in html_gerado,
+        "card legado mantém 'Como decorar' até ser convertido",
+    )
+
+    mat94 = _secao_html(html_gerado, "sec-materia-CE-9-4")
+    q94 = _secao_html(html_gerado, "sec-questoes-CE-9-4")
+    checar("Teste rápido" in mat94 and "Revelar resposta" in mat94,
+           "CE-9.4: teste rápido fica dentro da Matéria")
+    checar("Seu último erro" in q94 and "#3851035" in q94,
+           "CE-9.4: 'Seu último erro' fica dentro de Questões")
+    checar("Mapa mental" not in mat94 and "Como decorar" not in mat94,
+           "CE-9.4: matéria não carrega resíduo de 'Como decorar'")
+
+    # CE-9.4: todas as incidências são 1x -> ordem editorial preservada
+    titulos94 = [
+        "Finalidade do Balanço Patrimonial",
+        "Ativo: circulante × não circulante",
+        "Empréstimo a sócio e cálculo do ANC",
+        "Moeda estrangeira no balanço",
+    ]
+    pos94 = [mat94.find(t) for t in titulos94]
+    checar(all(p >= 0 for p in pos94) and pos94 == sorted(pos94),
+           "CE-9.4: matéria mantém a ordem editorial quando a incidência empata")
+
+    # CE-7.5: blocos com 2x (interno x externo, mercado) sobem; os de 1x mantêm a ordem entre si
+    mat75 = _secao_html(html_gerado, "sec-materia-CE-7-5")
+    titulos75 = [
+        "Recrutamento interno × externo",
+        "Mercado de trabalho",
+        "Recrutamento × seleção e fases públicas",
+        "Avaliação do recrutamento e política de GP",
+    ]
+    pos75 = [mat75.find(t) for t in titulos75]
+    checar(all(p >= 0 for p in pos75) and pos75 == sorted(pos75),
+           "CE-7.5: blocos com 2x vêm antes dos de 1x; empate mantém a ordem editorial")
+    checar(mat75.count("freq-badge freq-media") == 2 and "2×</span>" in mat75,
+           "CE-7.5: blocos que subiram mostram o selo de 2x")
+
+
 # ---------------------------------------------------------------- extra
 
 
@@ -532,6 +632,7 @@ def main() -> int:
     teste_filtros(html_gerado)
     teste_regressoes_build(html_gerado)
     teste_layout_navegacao(html_gerado)
+    teste_formato2(html_gerado)
     teste_normalizador()
 
     print("\n" + "=" * 62)

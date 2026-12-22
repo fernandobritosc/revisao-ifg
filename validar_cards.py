@@ -7,8 +7,10 @@ LEGADOS = {"CC-1.8": 1, "CC-1.9": 9, "CC-2.1": 26, "CC-2.EX": 1, "CC-4.1": 5, "C
 PROIBIDO = re.compile(r"gabarito [A-E]\b|usu[aá]rio|acerto=", re.I)
 # Tetos do formato 2: cartão é destilado do assunto, não histórico das questões.
 MAX_MATERIA = 4
-MAX_MAPAS = 2
 MAX_PEGADINHAS = 6
+# Campos do formato antigo: não podem sobrar no formato 2 (é dado morto na tela).
+CAMPOS_LEGADOS = ("decore", "mapa", "mapas")
+CAMPOS_BLOCO = ("titulo", "regra", "porque", "exemplo", "cai_assim")
 
 
 def nos(o):
@@ -20,23 +22,14 @@ def nos(o):
             yield from nos(v)
 
 
-def mapa_ok(m):
-    if not isinstance(m, dict):
-        return False
-    titulo = str(m.get("titulo") or "")
-    if len(titulo) > 60:
-        return False
-    ramos = m.get("ramos", [])
-    return (
-        bool(str(m.get("centro") or "").strip())
-        and 2 <= len(ramos) <= 5
-        and all(
-            isinstance(r, dict)
-            and 1 <= len(r.get("itens", [])) <= 5
-            and all(len(str(x)) <= 40 for x in r.get("itens", []))
-            for r in ramos
-        )
-    )
+def ids_incidencia(node):
+    ids = set()
+    for inc in node.get("incidencias", []) or []:
+        if not isinstance(inc, dict):
+            continue
+        for q in inc.get("questoes", []) or []:
+            ids.add(str(q).split("(")[0].strip())
+    return ids
 
 
 def main():
@@ -49,6 +42,8 @@ def main():
     falhas = []
     for n in nos(mapa):
         i = n.get("id")
+        if not isinstance(i, str) or not i:
+            continue
         if not total[i] and not n.get("incidencias"):
             continue
         if n.get("formato") != 2:
@@ -60,26 +55,38 @@ def main():
             falhas.append(f"{i}: explicacao passa de 4 linhas de 200 caracteres")
         if len(peg) > MAX_PEGADINHAS:
             falhas.append(f"{i}: pegadinhas tem {len(peg)} itens (max {MAX_PEGADINHAS})")
-        visivel = exp + peg + list(n.get("decore", {}).values())
+        restos = [c for c in CAMPOS_LEGADOS if n.get(c)]
+        if restos:
+            falhas.append(f"{i}: formato 2 nao usa {', '.join(restos)}")
+        visivel = exp + peg
+        blocos = n.get("materia", [])
         if any(PROIBIDO.search(t) for t in visivel + n.get("fontes", [])):
             falhas.append(f"{i}: letra de gabarito solta ou anotacao interna")
-        blocos = n.get("materia", [])
-        campos_bloco = ("titulo", "regra", "porque", "exemplo", "cai_assim")
-        if not blocos or not all(b.get(c) for b in blocos for c in campos_bloco):
+        if not blocos or not all(
+            isinstance(b, dict) and all(isinstance(b.get(c), str) and b.get(c).strip() for c in CAMPOS_BLOCO)
+            for b in blocos
+        ):
             falhas.append(f"{i}: materia precisa de 1+ blocos completos")
         if len(blocos) > MAX_MATERIA:
             falhas.append(f"{i}: materia tem {len(blocos)} blocos (max {MAX_MATERIA}); divida em subtopico")
-        textos = [str(t) for b in blocos for t in b.values()]
+        textos = [b[c] for b in blocos if isinstance(b, dict) for c in CAMPOS_BLOCO if isinstance(b.get(c), str)]
         if any(len(t) > 240 or PROIBIDO.search(t) for t in textos):
             falhas.append(f"{i}: texto da materia longo demais ou com anotacao interna")
-        mapas = n.get("mapas")
-        if isinstance(mapas, list):
-            if not mapas or len(mapas) > MAX_MAPAS or any(not mapa_ok(m) for m in mapas):
-                falhas.append(f"{i}: mapas precisa de 1 a {MAX_MAPAS} mapas com centro e 2 a 5 ramos curtos")
-        elif not mapa_ok(n.get("mapa")):
-            falhas.append(f"{i}: mapa precisa de centro e 2 a 5 ramos com itens curtos")
-        if not n.get("pergunta"):
-            falhas.append(f"{i}: falta a pergunta de lembranca")
+        ids_validos = ids_incidencia(n)
+        for b in blocos:
+            if not isinstance(b, dict):
+                continue
+            titulo = b.get("titulo", "?")
+            refs = b.get("incidencias")
+            if not isinstance(refs, list) or (ids_validos and not refs):
+                falhas.append(f"{i}: bloco '{titulo}' precisa listar 'incidencias' (IDs das incidências)")
+                continue
+            for ref in refs:
+                if str(ref).split("(")[0].strip() not in ids_validos:
+                    falhas.append(f"{i}: bloco '{titulo}' cita {ref} sem incidência correspondente")
+        pergunta = n.get("pergunta")
+        if not (isinstance(pergunta, dict) and str(pergunta.get("pergunta", "")).strip() and str(pergunta.get("resposta", "")).strip()):
+            falhas.append(f"{i}: pergunta de lembranca precisa de pergunta e resposta")
         if i in ultimo_erro:
             e = n.get("meu_erro", {})
             campos = ("marquei", "por_que", "certa", "como_nao_cair")

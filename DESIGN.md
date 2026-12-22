@@ -40,11 +40,11 @@ Redesign aprovado pelo usuário a partir de capturas de um protótipo. A página
 - `topic-pulse`: resumo do tópico na lateral (questões, erros, padrões, incidência máxima) e CTA "Fazer uma revisão rápida".
 - `topic-hero`: código, kicker, título serif, descrição e quatro stat chips.
 - `topic-mode`: abas "1 · Estudar tópico" e "2 · Analisar incidências".
-- `topic-nav`: seis seções — Matéria, Como decorar, Questões, Pegadinhas, Onde já caiu, Fontes. Uma visível por vez.
-- `study-board`: placa navy com quatro `memory-card`; a primeira em teal-claro.
+- `topic-nav`: no formato 2, cinco seções — Matéria, Questões, Pegadinhas, Onde já caiu, Fontes; o legado ainda inclui Como decorar. Uma visível por vez.
+- `study-board`: placa navy com o "Seu último erro" (topo de Questões no formato 2) ou âncoras de memorização (legado).
 - `notice`: aviso âmbar (armadilhas) e azul (rastreabilidade).
-- `recall`: pergunta com resposta oculta até "Revelar resposta".
-- `lesson-layout`: roteiro sticky à esquerda e `lesson-card` numeradas à direita.
+- `recall`: teste rápido com resposta oculta até "Revelar resposta"; fecha a Matéria no formato 2 e fica em Como decorar no legado.
+- `lesson-layout`: roteiro sticky à esquerda e `lesson-card` numeradas à direita. No formato 2, os blocos são ordenados por incidência e os de `2×` ou mais ganham selo de frequência no cabeçalho.
 - `inc-card`: badge de frequência colorido + enunciado + IDs em `<details>`.
 
 ## Regras de conteúdo
