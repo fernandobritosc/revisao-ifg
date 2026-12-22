@@ -17,7 +17,6 @@ import argparse
 import html
 import json
 import re
-from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -304,28 +303,6 @@ def _progresso(
         or bool(n.get("incidencias"))
     )
     return iniciados, total
-
-
-def _revisado_info(node: dict[str, Any]) -> tuple[str, str] | None:
-    """Aviso de revisão espaçada: (texto, classe) ou None se sem data."""
-    valor = node.get("revisado_em")
-    if not isinstance(valor, str):
-        return None
-    try:
-        quando = date.fromisoformat(valor)
-    except ValueError:
-        return None
-    dias = (date.today() - quando).days
-    if dias < 0:
-        return None
-    if dias <= 3:
-        classe = "recente"
-    elif dias <= 7:
-        classe = "atencao"
-    else:
-        classe = "atrasado"
-    texto = "revisado hoje" if dias == 0 else f"há {dias} dia(s)"
-    return texto, classe
 
 
 def _max_incidencia(node: dict[str, Any]) -> int:
@@ -918,25 +895,15 @@ def _topico(
     if questoes_count or erros_count:
         extra = f'<span class="conta">{questoes_count} q · {erros_count} e</span>'
     cobertura = min(questoes_count, 3)
-    revisado = _revisado_info(node)
-    if revisado:
-        revisado_html = f'<span class="revisado revisado-{revisado[1]}" data-revisao-badge>{esc(revisado[0])}</span>'
-    else:
-        # Badge "novo" para tópicos nunca revisados
-        revisado_html = '<span class="revisado revisado-novo" data-revisao-badge>novo</span>'
-    revisado_em = esc(node.get("revisado_em") or "")
     assunto_id = esc(node.get("id") or f"t{tid}")
     return (
         f'<details class="topico" data-status="{esc(status)}" data-inc="{vezes}" '
         f'data-score="{score}" data-erros="{erros_count}" data-questoes="{questoes_count}" '
-        f'data-busca="{esc(busca)}" data-tid="t{tid}" data-assunto="{assunto_id}" '
-        f'data-revisado-em="{revisado_em}">'
+        f'data-busca="{esc(busca)}" data-tid="t{tid}" data-assunto="{assunto_id}">'
         f'<summary><span class="num cobertura-{cobertura}">{esc(numero)}</span>'
-        f'<span class="titulo">{esc(titulo)}</span>{freq}{revisado_html}'
+        f'<span class="titulo">{esc(titulo)}</span>{freq}'
         f'<span class="ponto ponto-{esc(status)}" title="{esc(STATUS_LABEL.get(status, status))}"></span>'
-        f'{extra}</summary>{_cartao(node, bruto or [])}'
-        '<div class="rev-barra"><button class="marcar-revisado" type="button">'
-        'Marcar revisado hoje</button></div></details>'
+        f'{extra}</summary>{_cartao(node, bruto or [])}</details>'
     )
 
 
@@ -1159,11 +1126,6 @@ button,input{font:inherit}
 .freq-media{background:#fef3c7;color:#b45309}
 .freq-alta{background:#fee2e2;color:#b91c1c}
 .score{font-size:.72rem;font-weight:800;border-radius:6px;padding:.1rem .35rem;flex:none;background:#e7f3f1;color:#1f6f69}
-.revisado{font-size:.72rem;font-weight:700;border-radius:99px;padding:.1rem .45rem;flex:none;white-space:nowrap}
-.revisado-recente{background:#d1fae5;color:#047857}
-.revisado-atencao{background:#fef3c7;color:#b45309}
-.revisado-atrasado{background:#fee2e2;color:#b91c1c}
-.revisado-novo{background:#eef1f5;color:#526071}
 .ponto{width:9px;height:9px;border-radius:50%;background:#b6bfcb;flex:none}
 .ponto-em-mapeamento{background:#f59e0b}
 .ponto-mapeado{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.16)}
@@ -1256,9 +1218,9 @@ html.modo-escuro .score{color:#d8b4fe;background:rgba(168,85,247,.16)}
 .grupo-head h4{font-size:1rem!important}
 .disc-info h3{font-size:1.25rem!important}
 .onboarding h2{font-size:1.25rem!important}
-.freq,.score,.num,.vezes,.revisado,.nav-conta,.legenda,.resultado,.explic-par::before,.chip span,.refiz{font-size:.75rem!important}
+.freq,.score,.num,.vezes,.nav-conta,.legenda,.resultado,.explic-par::before,.chip span,.refiz{font-size:.75rem!important}
 .donut{font-size:.75rem!important}
-.bloco strong{font-weight:800}.num,.freq,.revisado,.score,.vezes{padding:.18rem .42rem}.bloco-dobra{padding-top:.65rem}.onboarding-steps li{margin:.35rem 0}
+.bloco strong{font-weight:800}.num,.freq,.score,.vezes{padding:.18rem .42rem}.bloco-dobra{padding-top:.65rem}.onboarding-steps li{margin:.35rem 0}
 .nav-filtros>summary{list-style:none;cursor:pointer;font-weight:700;font-size:.85rem;color:var(--text2);padding:.7rem 0 .1rem}
 .nav-filtros>summary::-webkit-details-marker{display:none}
 .nav-filtros>summary::after{content:" ▾"}
@@ -1269,18 +1231,10 @@ html.modo-escuro .score{color:#d8b4fe;background:rgba(168,85,247,.16)}
 .acoes button:hover,.vazio-geral button:hover{background:var(--bg)}
 .vazio-geral{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:1.2rem;color:var(--text2);text-align:center;margin:0 0 1.4rem}
 @media print{.acoes,.vazio-geral{display:none!important}}
-.hoje-btn{border-color:#0f766e;color:#0f766e}
-.hoje-btn.ligado{background:#0f766e;color:#fff}
-.revisado-novo{background:#eef1f5;color:#526071}
-.rev-barra{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;border-top:1px solid var(--line);padding-top:.75rem}
-.rev-barra button{font-size:.82rem;padding:.4rem .85rem;border-radius:8px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--card);font-weight:700}
-.rev-barra button:disabled{background:transparent;color:#047857;border-color:#047857;cursor:default}
-.rev-barra .rev-desfazer{background:transparent;color:var(--text2);border-color:var(--line);font-weight:600}
-.rev-info{font-size:.78rem;color:var(--muted)}
 .refiz{margin-left:.6rem;font-size:.75rem;font-weight:600;white-space:nowrap;cursor:pointer;color:var(--text2)}
 .refiz input{margin-right:.25rem}
 .questao-erro.refeito{color:#047857;background:rgba(16,185,129,.1);border-left-color:#047857}
-@media print{.rev-barra button,.refiz{display:none!important}}
+@media print{.refiz{display:none!important}}
 /* Layout integrado do protótipo: árvore lateral e ficha única selecionada. */
 .layout{max-width:1600px;grid-template-columns:310px minmax(0,1fr);gap:1.25rem;padding-top:1.1rem}
 .nav{display:flex;flex-direction:column;padding:.85rem;overflow:hidden}
@@ -1767,7 +1721,6 @@ const botoesStatus = document.querySelectorAll('[data-filtro]');
 const botoesFreq = document.querySelectorAll('[data-freq]');
 const botoesScore = document.querySelectorAll('[data-score-filtro]');
 const btnErros = document.getElementById('meus-erros');
-const btnHoje = document.getElementById('revisar-hoje');
 const btnLimpar = document.getElementById('limpar-filtros');
 const btnExpandir = document.getElementById('expandir-todos');
 const vazioGeral = document.getElementById('vazio-geral');
@@ -1775,60 +1728,20 @@ let filtro = 'todos';
 let freq = 'todas';
 let scoreFiltro = 'todos';
 let soErros = false;
-let soHoje = false;
 
-// Dados de revisão e erros refeitos (localStorage)
-function vazioDados() { return { revs: Object.create(null), refeitos: Object.create(null) }; }
+// Erros refeitos (localStorage)
+function vazioDados() { return { refeitos: Object.create(null) }; }
 let dados = vazioDados();
 try {
   const s = localStorage.getItem('mapa-dados');
   if (s) {
     const salvo = JSON.parse(s);
-    if (salvo && typeof salvo === 'object' && !Array.isArray(salvo)) dados = { ...vazioDados(), ...salvo };
+    if (salvo && typeof salvo === 'object' && !Array.isArray(salvo)) {
+      if (salvo.refeitos && typeof salvo.refeitos === 'object') dados.refeitos = salvo.refeitos;
+    }
   }
 } catch (e) { /* navegação restrita */ }
-if (!dados.revs || typeof dados.revs !== 'object') dados.revs = Object.create(null);
-if (!dados.refeitos || typeof dados.refeitos !== 'object') dados.refeitos = Object.create(null);
 function salvar() { try { localStorage.setItem('mapa-dados', JSON.stringify(dados)); } catch (e) { /* navegação restrita */ } }
-function dataLocalHoje() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-function diasDesde(dataISO) {
-  const m = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(String(dataISO || ''));
-  if (!m) return null;
-  const [ano, mes, dia] = m.slice(1).map(Number);
-  const revisao = Date.UTC(ano, mes - 1, dia);
-  const hoje = dataLocalHoje().split('-').map(Number);
-  const atual = Date.UTC(hoje[0], hoje[1] - 1, hoje[2]);
-  const validada = new Date(revisao);
-  if (!Number.isFinite(revisao) || validada.getUTCFullYear() !== ano ||
-      validada.getUTCMonth() !== mes - 1 || validada.getUTCDate() !== dia) return null;
-  return Math.floor((atual - revisao) / 86400000);
-}
-function atualizarSeloRevisao(t) {
-  const data = dados.revs[t.dataset.assunto] || dados.revs[t._tid] || t.dataset.revisadoEm || '';
-  const badge = t.querySelector('[data-revisao-badge]');
-  const botao = t.querySelector('.marcar-revisado');
-  const dias = diasDesde(data);
-  if (badge) {
-    let texto = 'novo';
-    let classe = 'revisado-novo';
-    if (data && dias === null) texto = 'data inválida';
-    else if (dias !== null && dias < 0) texto = 'data futura';
-    else if (dias !== null) {
-      classe = dias <= 3 ? 'revisado-recente' : (dias <= 7 ? 'revisado-atencao' : 'revisado-atrasado');
-      texto = dias === 0 ? 'revisado hoje' : `há ${dias} dia(s)`;
-    }
-    badge.className = `revisado ${classe}`;
-    badge.textContent = texto;
-  }
-  if (botao) {
-    const feitoHoje = data === dataLocalHoje();
-    botao.textContent = feitoHoje ? 'Revisado hoje' : 'Marcar revisado hoje';
-    botao.disabled = feitoHoje;
-  }
-}
 function normalizarBusca(texto) {
   return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
 }
@@ -2079,7 +1992,6 @@ assuntos.forEach((t, i) => {
   t._tid = t.dataset.tid || `t${i}`;
   t._errosTotal = Number(t.dataset.erros || 0);
   t._temConteudo = !t.querySelector(':scope > .cartao-vazio');
-  atualizarSeloRevisao(t);
   // Marcar erros refeitos salvos
   const mapa = dados.refeitos[t._tid] || {};
   t.querySelectorAll('li.questao-erro').forEach(li => {
@@ -2098,7 +2010,7 @@ function marcar(botoes, ativo) {
 
 function atualizarVazioGeral(temFiltro = false) {
   const visiveis = [...document.querySelectorAll('.topico')].filter(t => !t.hidden).length;
-  const temFiltroAtivo = temFiltro || filtro !== 'todos' || freq !== 'todas' || scoreFiltro !== 'todos' || soErros || soHoje || document.body.classList.contains('modo-revisao');
+  const temFiltroAtivo = temFiltro || filtro !== 'todos' || freq !== 'todas' || scoreFiltro !== 'todos' || soErros || document.body.classList.contains('modo-revisao');
   if (vazioGeral) {
     vazioGeral.hidden = !(temFiltroAtivo && visiveis === 0);
     const msg = document.getElementById('vazio-geral-texto');
@@ -2116,7 +2028,6 @@ function sincronizarUrl() {
   if (freq !== 'todas') p.set('freq', freq);
   if (scoreFiltro !== 'todos') p.set('score', scoreFiltro);
   if (soErros) p.set('erros', '1');
-  if (soHoje) p.set('hoje', '1');
   if (document.body.classList.contains('modo-revisao')) p.set('rev', '1');
   const query = p.toString();
   history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
@@ -2134,7 +2045,6 @@ function restaurarFiltrosDaUrl() {
   freq = freqs.includes(f) ? f : 'todas';
   scoreFiltro = scores.includes(sc) ? sc : 'todos';
   soErros = p.get('erros') === '1';
-  soHoje = p.get('hoje') === '1';
   if (busca) busca.value = p.get('q') || '';
   const revisao = p.get('rev') === '1';
   document.body.classList.toggle('modo-revisao', revisao);
@@ -2143,8 +2053,6 @@ function restaurarFiltrosDaUrl() {
   btnRev?.setAttribute('aria-pressed', String(revisao));
   btnErros.classList.toggle('ligado', soErros);
   btnErros.setAttribute('aria-pressed', String(soErros));
-  btnHoje?.classList.toggle('ligado', soHoje);
-  btnHoje?.setAttribute('aria-pressed', String(soHoje));
   marcar(botoesStatus, b => b.dataset.filtro === filtro);
   marcar(botoesFreq, b => b.dataset.freq === freq);
   marcar(botoesScore, b => b.dataset.scoreFiltro === scoreFiltro);
@@ -2162,9 +2070,7 @@ function aplicar() {
     const okFreq = freq === 'todas' || (freq === '3+' ? n >= 3 : n === Number(freq.replace('x','')));
     const okScore = scoreFiltro === 'todos' || Number(el.dataset.score || 0) >= 9;
     const okErro = !soErros || Number(el.dataset.erros || 0) > 0;
-    const rev = dados.revs[el.dataset.assunto] || dados.revs[el._tid] || el.dataset.revisadoEm;
-    const okHoje = !soHoje || rev === dataLocalHoje();
-    el.hidden = !(okBusca && okStatus && okFreq && okScore && okErro && okHoje);
+    el.hidden = !(okBusca && okStatus && okFreq && okScore && okErro);
   });
   document.querySelectorAll('.grupo').forEach(g => {
     g.hidden = ![...g.querySelectorAll('.topico')].some(t => !t.hidden);
@@ -2190,23 +2096,13 @@ function aplicar() {
       else limparSelecao();
     }
   }
-  const temFiltro = !!q || filtro !== 'todos' || freq !== 'todas' || scoreFiltro !== 'todos' || soErros || soHoje;
+  const temFiltro = !!q || filtro !== 'todos' || freq !== 'todas' || scoreFiltro !== 'todos' || soErros;
   const resultado = document.getElementById('resultado');
   if (resultado) resultado.textContent = temFiltro ? visiveis + ' assunto(s) encontrado(s)' : '';
   atualizarVazioGeral(temFiltro);
   sincronizarUrl();
 }
 busca.addEventListener('input', aplicar);
-document.querySelectorAll('.marcar-revisado').forEach(botao => {
-  botao.addEventListener('click', () => {
-    const t = botao.closest('.topico');
-    if (!t) return;
-    dados.revs[t.dataset.assunto || t._tid] = dataLocalHoje();
-    salvar();
-    atualizarSeloRevisao(t);
-    if (soHoje) aplicar();
-  });
-});
 botoesStatus.forEach(b => b.addEventListener('click', () => {
   filtro = b.dataset.filtro;
   marcar(botoesStatus, b);
@@ -2231,9 +2127,6 @@ btnErros.addEventListener('click', () => {
     filtro = 'todos';
     freq = 'todas';
     scoreFiltro = 'todos';
-    soHoje = false;
-    btnHoje.classList.remove('ligado');
-    btnHoje.setAttribute('aria-pressed', 'false');
     marcar(botoesStatus, b => b.dataset.filtro === 'todos');
     marcar(botoesFreq, b => b.dataset.freq === 'todas');
     marcar(botoesScore, b => b.dataset.scoreFiltro === 'todos');
@@ -2244,28 +2137,12 @@ btnErros.addEventListener('click', () => {
   });
 });
 
-btnHoje.addEventListener('click', () => {
-  soHoje = !soHoje;
-  btnHoje.classList.toggle('ligado', soHoje);
-  btnHoje.setAttribute('aria-pressed', soHoje ? 'true' : 'false');
-  if (soHoje) {
-    soErros = false;
-    btnErros.classList.remove('ligado');
-    btnErros.setAttribute('aria-pressed', 'false');
-  }
-  aplicar();
-  if (soHoje) document.querySelectorAll('.topico').forEach(t => {
-    if (!t.hidden) t.open = true;
-  });
-});
-
 function limparFiltros() {
-  filtro = 'todos'; freq = 'todas'; scoreFiltro = 'todos'; soErros = false; soHoje = false;
+  filtro = 'todos'; freq = 'todas'; scoreFiltro = 'todos'; soErros = false;
   document.body.classList.remove('modo-revisao');
   const btnRevisaoAtual = document.getElementById('revisao-rapida');
   if (btnRevisaoAtual) { btnRevisaoAtual.classList.remove('ligado'); btnRevisaoAtual.setAttribute('aria-pressed', 'false'); }
   btnErros.classList.remove('ligado'); btnErros.setAttribute('aria-pressed', 'false');
-  if (btnHoje) { btnHoje.classList.remove('ligado'); btnHoje.setAttribute('aria-pressed', 'false'); }
   if (busca) busca.value = '';
   marcar(botoesStatus, b => b.dataset.filtro === 'todos');
   marcar(botoesFreq, b => b.dataset.freq === 'todas');
@@ -2328,9 +2205,8 @@ btnRevisao.addEventListener('click', () => {
   btnRevisao.setAttribute('aria-pressed', ativo ? 'true' : 'false');
   freq = ativo ? '3+' : 'todas';
   scoreFiltro = 'todos';
-  soErros = false; soHoje = false;
+  soErros = false;
   btnErros.classList.remove('ligado'); btnErros.setAttribute('aria-pressed', 'false');
-  btnHoje.classList.remove('ligado'); btnHoje.setAttribute('aria-pressed', 'false');
   marcar(botoesFreq, b => b.dataset.freq === freq);
   marcar(botoesScore, b => b.dataset.scoreFiltro === 'todos');
   aplicar();
@@ -2374,12 +2250,10 @@ onboardingStart?.addEventListener('click', () => {
   freq = '3+';
   scoreFiltro = 'todos';
   soErros = false;
-  soHoje = false;
   document.body.classList.add('modo-revisao');
   btnRevisaoAtual?.classList.add('ligado');
   btnRevisaoAtual?.setAttribute('aria-pressed', 'true');
   btnErros.classList.remove('ligado'); btnErros.setAttribute('aria-pressed', 'false');
-  btnHoje.classList.remove('ligado'); btnHoje.setAttribute('aria-pressed', 'false');
   marcar(botoesStatus, b => b.dataset.filtro === 'todos');
   marcar(botoesFreq, b => b.dataset.freq === '3+');
   marcar(botoesScore, b => b.dataset.scoreFiltro === 'todos');
@@ -2418,7 +2292,6 @@ marcar(botoesFreq, b => b.classList.contains('ativo'));
 marcar(botoesScore, b => b.classList.contains('ativo'));
 btnErros.setAttribute('aria-pressed', 'false');
 btnRevisao.setAttribute('aria-pressed', 'false');
-btnHoje?.setAttribute('aria-pressed', 'false');
 // Refresh restaura busca/filtros e o assunto/seção guardados na URL.
 restaurarFiltrosDaUrl();
 if (!restaurarDoHash()) mostrarVisaoGeral();
@@ -2532,7 +2405,6 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<button class="revisao-btn" id="revisao-rapida">⚡ Revisão rápida (3+ vezes)</button>'
         '<button class="revisao-btn erro-btn" id="meus-erros">'
         f'⚠ Meus erros · {stats["erros"]} em {stats["assuntos_com_erros"]} assunto(s)</button>'
-        '<button class="revisao-btn hoje-btn" id="revisar-hoje" aria-pressed="false">📅 Revisar hoje</button>'
         '<p class="nav-titulo">Prioridade (incidência × peso)</p>'
         '<div class="filtros">'
         '<button data-score-filtro="todos" class="ativo">Todas</button>'
@@ -2540,7 +2412,7 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<p class="legenda">Cobertura: <b>cinza</b> = 0 questão · '
         '<b>âmbar</b> = 1–2 · <b>verde</b> = 3+</p>'
         '<details class="legenda"><summary><b>Estados e termos</b></summary>'
-        '<p><code>não mapeado</code> = sem conteúdo registrado; <code>vazio</code> = filtro sem resultado; <code>novo</code> = sem revisão. <code>não mapeado</code> não tem questão mapeada.</p>'
+        '<p><code>não mapeado</code> = sem conteúdo registrado; <code>vazio</code> = filtro sem resultado. <code>não mapeado</code> não tem questão mapeada.</p>'
         '<p><b>CC-1..CC-4</b> conhecimentos comuns; <b>CE</b> específicos; <code>CC-1.1</code> assunto. <b>P</b> = incidência × peso; <b>1x/2x/3+</b>; <code>P3+</code>; <b>Alta (9+)</b>. <b>PARTE</b>; <code>CHAVE/TRUQUE</code>; <code>Pegadinhas</code>; <code>Fontes</code>; <code>Fora do resumo</code>.</p>'
         '</details>'
         '<div class="acoes">'
@@ -2566,7 +2438,7 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<section class="onboarding" id="onboarding" hidden aria-labelledby="onboarding-title" role="region">'
         '<div class="onboarding-copy">'
         '<h2 id="onboarding-title" tabindex="-1">Mapa de incidência, não caderno de resumo.</h2>'
-        f'<p><strong>Veja o que a banca cobra</strong>, quantas vezes, sob qual pegadinha e com qual fonte. <strong>Não inventar</strong>: <code>não mapeado</code> = sem conteúdo registrado; <code>vazio</code> = filtro sem resultado; <code>novo</code> = sem revisão. <code>não mapeado</code> não tem questão mapeada. Assuntos <code>{stats["vazios"]}/{stats["assuntos"]} vazios</code> são honestos.</p>'
+        f'<p><strong>Veja o que a banca cobra</strong>, quantas vezes, sob qual pegadinha e com qual fonte. <strong>Não inventar</strong>: <code>não mapeado</code> = sem conteúdo registrado; <code>vazio</code> = filtro sem resultado. <code>não mapeado</code> não tem questão mapeada. Assuntos <code>{stats["vazios"]}/{stats["assuntos"]} vazios</code> são honestos.</p>'
         '<ol class="onboarding-steps">'
         '<li>Clique numa <strong>matéria</strong>, depois num <strong>assunto</strong>.</li>'
         '<li>Leia <strong>CHAVE</strong>, <strong>TRUQUE</strong>, <strong>ERRO CLÁSSICO</strong>, <code>PARTE N</code>, <code>Onde já caiu</code>, <code>Pegadinhas</code>, <code>Fontes</code>. Para contexto completo, não ative <strong>Revisão rápida</strong> ainda.</li>'
@@ -2578,7 +2450,7 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '</div></div></section>'
         f'<section class="mapa-overview" id="visao-geral" hidden aria-labelledby="overview-title">'
         '<h2 id="overview-title">Visão geral do mapa</h2>'
-        '<p>Escolha uma matéria e clique em <strong>Ver assuntos</strong>. Só a matéria selecionada abre — as demais ficam fechadas. Busca, filtros e registros de revisão continuam valendo para todo o mapa.</p>'
+        '<p>Escolha uma matéria e clique em <strong>Ver assuntos</strong>. Só a matéria selecionada abre — as demais ficam fechadas. Busca e filtros continuam valendo para todo o mapa.</p>'
         f'<div class="overview-groups">{"".join(overview_cards)}</div>'
         '<div class="indice-assuntos"><h3>Índice de assuntos</h3>'
         f'{_nav(dados, bruto)}</div></section>'

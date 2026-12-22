@@ -70,7 +70,7 @@ Todo card com incidência tem a seção **Como decorar**, com um mapa mental de 
 
 O botão **⚡ Revisão rápida (3+ vezes)** filtra só o que caiu 3 ou mais vezes, abre esses cards e esconde tudo que não é âncora. O botão **⚠ Meus erros** mostra só os assuntos com erros e marca as questões erradas em vermelho.
 
-**Revisão espaçada:** ao dizer `revisei <id>`, o campo `revisado_em` recebe a data de hoje e o card mostra `revisado hoje` / `há N dia(s)`: verde até 3 dias, âmbar de 4 a 7, vermelho acima disso. Sem data, nada aparece.
+O controle de revisões fica **fora da página**: o mapa não tem botão de "revisado" nem filtro "Revisar hoje".
 
 ## Regra de ouro
 

@@ -307,7 +307,6 @@
           "status": "em-mapeamento",
           "questoes": 26,
           "erros": 4,
-          "revisado_em": null,
           "decore": {
             "chave": "ART. 37 — SANÇÕES E SERVIDOR",
             "truque": "LIMPE = Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência · 38 = servidor em mandato eletivo (vereador: compatibilidade → acumula; sem compatibilidade → afastamento + opção) · XVI = professor + cargo de QUALQUER natureza (EC 138/2025) · XIX = lei específica cria autarquia e autoriza as demais · §4º = S-P-I-R · I = brasileiros e estrangeiros · XII = Legislativo/Judiciário ≤ Executivo · XIII = sem equiparação · XIV = sem acumular acréscimos · §13 = readaptação temporária · §14 = rompe o vínculo · §1º = sem promoção pessoal",
@@ -605,7 +604,6 @@
           "status": "em-mapeamento",
           "questoes": 1,
           "erros": 0,
-          "revisado_em": null,
           "nota": "O Anexo III cita da CF apenas o Título III, Cap. VII e o Título VIII, Caps. III e IV. Este nó foi criado porque a questão #2775249 cobrou os arts. 18, 20, 21, 26 e 28 — fora desse recorte. Fica registrado para não perder a informação; o usuário decide se mantém.",
           "decore": {
             "chave": "UNIÃO × ESTADOS",
@@ -710,7 +708,6 @@
           "status": "em-mapeamento",
           "questoes": 5,
           "erros": 0,
-          "revisado_em": null,
           "decore": {
             "chave": "CPU = Unidade Central de Processamento (chip que executa as instruções)",
             "truque": "U + C + A = Unidade de Controle e Unidade de Lógica e Aritmética; registradores são pequenos registros dentro do chip",
@@ -781,7 +778,6 @@
           "status": "em-mapeamento",
           "questoes": 6,
           "erros": 2,
-          "revisado_em": null,
           "decore": {
             "chave": "EXCEL: CIFRÃO, SOMASE(S), MAIOR, SE(E()), MACROS E GRÁFICO DINÂMICO",
             "truque": "$ fixa coluna/linha; SOMASE(S) soma com critérios; MAIOR(matriz;k) devolve o k-ésimo maior; SE(teste;verdadeiro;falso) escolhe conforme a condição e E() exige todas; CSV não bloqueia a pasta, macro atualiza dados e gráfico; referências estruturadas da Tabela mais gráfico nela geram atualização automática.",
@@ -875,7 +871,6 @@
           "status": "em-mapeamento",
           "questoes": 1,
           "erros": 0,
-          "revisado_em": null,
           "decore": {
             "chave": "CD-RW: disco óptico regravável de armazenamento externo",
             "truque": "RW = Read and Write — grava e regrava a mesma área; mídia não-volátil",
@@ -923,7 +918,6 @@
               "status": "em-mapeamento",
               "questoes": 10,
               "erros": 2,
-              "revisado_em": null,
               "decore": {
                 "chave": "CLAREZA + IMPERSOALIDADE",
                 "truque": "C-O-C-C-I-F-N = Clareza, Objetividade, Concisão, Coesão, Impessoalidade, Formalidade, Norma-padrão",
@@ -1254,7 +1248,6 @@
               "status": "em-mapeamento",
               "questoes": 10,
               "erros": 6,
-              "revisado_em": null,
               "decore": {
                 "chave": "Motivação = INTENSIDADE · DIREÇÃO · PERSISTÊNCIA do esforço",
                 "truque": "R-M-H-G-C = Robbins (3 componentes) · Maslow (5 níveis) · Herzberg (2 fatores) · McGregor (X/Y) · McClelland (3 necessidades)",
@@ -1342,7 +1335,6 @@
               "status": "em-mapeamento",
               "questoes": 8,
               "erros": 2,
-              "revisado_em": null,
               "decore": {
                 "chave": "RECRUTAR = ATRAIR · AVALIAR = 3 MEDIDAS",
                 "truque": "Público: Necessidade → Vaga → Edital → Inscrições → Homologação · Avaliação: Global / Recrutador / Método",
@@ -1661,7 +1653,6 @@
               "status": "em-mapeamento",
               "questoes": 3,
               "erros": 2,
-              "revisado_em": null,
               "decore": {
                 "chave": "BALANÇO = FOTO DA DATA · ATIVO: CURTO × LONGO PRAZO",
                 "truque": "ANC = realizável a longo prazo + investimentos + imobilizado + intangível · Empréstimo a sócio fica no ANC",

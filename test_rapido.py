@@ -373,7 +373,7 @@ def teste_filtros(html_gerado: str) -> None:
 
 
 def teste_regressoes_build(html_gerado: str) -> None:
-    print("\n[8] regressões: busca, revisão, resultado desconhecido e contagens")
+    print("\n[8] regressões: busca, resultado desconhecido e contagens")
 
     registro = {
         "id": "999", "banca": "AOCP", "ano": 2024, "cargo": "Cargo de teste",
@@ -405,14 +405,14 @@ def teste_regressoes_build(html_gerado: str) -> None:
     checar(build.estatisticas(mapa_minimo, [])['com_incidencia'] == 1,
            "contagem inclui assunto com incidência 1x")
 
-    checar('id="revisar-hoje" hidden' not in html_gerado,
-           "filtro Revisar hoje não fica oculto")
-    checar('class="marcar-revisado"' in html_gerado and 'data-assunto="CC-1.1"' in html_gerado,
-           "cada tópico oferece ação de revisão associada a ID estável")
+    checar('id="revisar-hoje"' not in html_gerado and
+           'marcar-revisado' not in html_gerado and
+           'data-revisao-badge' not in html_gerado,
+           "controle de revisão espaçada removido da página")
     checar("el.querySelector('.cartao')?.textContent" in build.JS,
            "busca inclui o texto renderizado do cartão")
-    checar("normalizarBusca" in build.JS and "dados.revs[t.dataset.assunto]" in build.JS,
-           "busca ignora acentos e revisão usa ID estável do assunto")
+    checar("normalizarBusca" in build.JS and "dados.refeitos" in build.JS,
+           "busca ignora acentos e erros refeitos usam ID estável do assunto")
 
 
 def teste_layout_navegacao(html_gerado: str) -> None:

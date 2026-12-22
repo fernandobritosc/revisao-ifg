@@ -33,6 +33,7 @@ Não refaça estes erros:
 - ❌ Não invente incidência, peso, "o que mais cai" ou teoria sem questão que sustente.
 - ❌ Não crie HTML grande, dependências externas ou JavaScript fora do arquivo gerado.
 - ❌ Não acumule bullets sem fim. Informação bruta se acumula; **explicação se comprime**.
+- ❌ Não controle revisão espaçada na página (`revisado_em`, "Marcar revisado", "Revisar hoje"): o usuário faz o controle de revisões fora do mapa. O mapa cuida de conteúdo, incidências e erros.
 - ❌ Não edite `index.html` na mão. Ele é gerado.
 
 ## 3. Arquivos
@@ -85,11 +86,6 @@ como incidência, não ganha destaque e nunca vira anotação como "forte sinal"
 "reapareceu em N provas". O texto integral permanece no bruto apenas por fidelidade
 à questão original. Incidência é contada por questão efetivamente mapeada, não por
 quantas vezes o enunciado diz ter sido aplicado.
-
-**Revisão espaçada:** quando o usuário disser `revisei <id>`, atualize `revisado_em`
-com a data de hoje (ISO `AAAA-MM-DD`). A página mostra `revisado hoje` / `há N dia(s)`
-com cor: até 3 dias verde, 4–7 âmbar, acima de 7 vermelho. Nunca preencha essa data
-por conta própria. Sem data, nenhum aviso aparece.
 
 ## 4.1 Das fontes — o edital não facilita
 
@@ -170,7 +166,6 @@ Exemplo abreviado do CE-7.5 (um item por lista):
   "status": "em-mapeamento",
   "questoes": 3,
   "erros": 1,
-  "revisado_em": null,
   "decore": {
     "chave": "RECRUTAR = ATRAIR · SELECIONAR = FILTRAR",
     "truque": "Público: Necessidade → Vaga → Edital → Inscrições → Homologação",
