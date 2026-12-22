@@ -25,7 +25,7 @@ A hierarquia espelha o **Anexo III** do edital: `1`, `1.1`, `1.1.1`. O edital pu
 2. Você cola as questões que respondeu, pode ser bagunçado e pode marcar `errei` / `acertou`.
 3. Eu classifico cada questão no assunto correto e preencho o **card**:
 
-   - `explicacao`: texto curto para **memorizar** o assunto (com sigla ou truque quando ajuda)
+   - `explicacao`: texto curto para **memorizar** o assunto no card legado (com sigla ou truque quando ajuda); no formato 2 o conteúdo fica em `materia` (até 4 blocos)
    - `incidencias`: cada ponto que já caiu com `vezes` (quantas questões) e `questoes` (quais). Questões com palavras diferentes que testam o mesmo núcleo são **unidas**, não repetidas.
    - `pegadinhas`: onde a banca erra ou onde você errou
    - `questoes` / `erros`: contagens. A lista de questões é **derivada** do `questoes.jsonl` pelo campo `assunto`; não preencha `questoes_lista` à mão
@@ -61,7 +61,7 @@ Sem dependências externas. Python 3.10+.
 
 - **Questão bruta vai para `questoes.jsonl`** com texto completo, gabarito e resultado. Nada é descartado, mesmo que o ponto já esteja mapeado.
 - **Cartão recebe só o comprimido.** Se o mesmo núcleo cair de novo com palavras diferentes, aumenta `vezes` e entra a variação — não nasce outro ponto.
-- **Card em formato 2 tem teto:** até 4 blocos de matéria, 6 pegadinhas e 4 linhas de explicação, conferido por `validar_cards.py`. Cada bloco de matéria cita as incidências que o sustentam; o build o posiciona por `vezes` (maior primeiro). Se o assunto não couber, ele é dividido em subtópicos em vez de inchar o cartão. É o destilado do assunto, não o histórico das questões.
+- **Card em formato 2 tem teto:** até 4 blocos de matéria e 6 pegadinhas, conferido por `validar_cards.py`; sem `decore`, `mapas` nem `explicacao` (dados do card legado). Cada bloco de matéria cita as incidências que o sustentam; o build o posiciona por `vezes` (maior primeiro). Se o assunto não couber, ele é dividido em subtópicos em vez de inchar o cartão. É o destilado do assunto, não o histórico das questões.
 - Se um assunto passar de ~7 incidências, as de `1x` são agrupadas em "caiu uma vez" com os IDs no arquivo bruto. O cartão continua enxuto.
 - Regra: informação bruta se acumula; explicação se comprime.
 

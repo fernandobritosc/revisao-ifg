@@ -9,7 +9,7 @@ PROIBIDO = re.compile(r"gabarito [A-E]\b|usu[aá]rio|acerto=", re.I)
 MAX_MATERIA = 4
 MAX_PEGADINHAS = 6
 # Campos do formato antigo: não podem sobrar no formato 2 (é dado morto na tela).
-CAMPOS_LEGADOS = ("decore", "mapa", "mapas")
+CAMPOS_LEGADOS = ("decore", "mapa", "mapas", "explicacao")
 CAMPOS_BLOCO = ("titulo", "regra", "porque", "exemplo", "cai_assim")
 
 
@@ -50,15 +50,13 @@ def main():
             if i not in LEGADOS or total[i] > LEGADOS[i]:
                 falhas.append(f"{i}: recebeu questao e precisa ir para o formato 2")
             continue
-        exp, peg = n.get("explicacao", []), n.get("pegadinhas", [])
-        if len(exp) > 4 or any(len(p) > 200 for p in exp):
-            falhas.append(f"{i}: explicacao passa de 4 linhas de 200 caracteres")
+        peg = n.get("pegadinhas", [])
         if len(peg) > MAX_PEGADINHAS:
             falhas.append(f"{i}: pegadinhas tem {len(peg)} itens (max {MAX_PEGADINHAS})")
-        restos = [c for c in CAMPOS_LEGADOS if n.get(c)]
+        restos = [c for c in CAMPOS_LEGADOS if c in n]
         if restos:
             falhas.append(f"{i}: formato 2 nao usa {', '.join(restos)}")
-        visivel = exp + peg
+        visivel = peg
         blocos = n.get("materia", [])
         if any(PROIBIDO.search(t) for t in visivel + n.get("fontes", [])):
             falhas.append(f"{i}: letra de gabarito solta ou anotacao interna")

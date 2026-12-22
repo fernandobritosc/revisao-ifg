@@ -8,7 +8,7 @@ Cobre os bugs que já aconteceram de verdade (todos estão documentados no
   2. bruto e mapa.json contam a mesma coisa, com os mesmos IDs;
   3. todo card legado com incidência tem o bloco DECORE completo; formato 2 não usa
      decore/mapas (matéria, questões, pegadinhas, incidências e fontes);
-  4. o cartão respeita os tetos de volume (5 incidências / 6 parágrafos; formato 2: 4 blocos, 6 pegadinhas);
+  4. o cartão respeita os tetos de volume (5 incidências / 6 parágrafos; formato 2: 4 blocos, 6 pegadinhas, sem decore/mapas/explicacao);
   5. o HTML não tem ID duplicado, não escreve "IDsIDs", não mostra "(N concursos)",
      não diz "no arquivo bruto" e não mostra o placeholder de "Fora do resumo";
   6. a coerência dos contadores (chips, 1/36, botão de erros);
@@ -209,8 +209,8 @@ def teste_decore(mapa: dict) -> None:
                 f"{nid}: tem pergunta de lembrança completa",
             )
             checar(
-                len(node.get("explicacao", []) or []) > 0,
-                f"{nid}: tem explicação",
+                not node.get("explicacao"),
+                f"{nid}: formato 2 não guarda explicacao (dado que não aparece na tela)",
             )
             continue
         tem_incidencia = bool(node.get("incidencias"))
@@ -278,8 +278,9 @@ def teste_tetos(mapa: dict, html_gerado: str) -> None:
         checar(
             len(node.get("materia", []) or []) <= 4
             and len(node.get("pegadinhas", []) or []) <= 6
-            and not node.get("mapa") and not node.get("mapas"),
-            f"{node.get('id')}: formato 2 dentro do teto (4 blocos, 6 pegadinhas, sem mapas)",
+            and not node.get("mapa") and not node.get("mapas")
+            and not node.get("explicacao"),
+            f"{node.get('id')}: formato 2 dentro do teto (4 blocos, 6 pegadinhas, sem mapas/explicacao)",
         )
 
     # a cauda nunca pode prometer algo que não está ali

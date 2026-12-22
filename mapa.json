@@ -1335,12 +1335,6 @@
               "status": "em-mapeamento",
               "questoes": 8,
               "erros": 2,
-              "explicacao": [
-                "Recrutamento atrai candidatos; seleção escolhe entre eles.",
-                "No setor público: necessidade → vaga prevista em lei → edital → inscrições → homologação das inscrições.",
-                "Interno: conhecidos/treinados/avaliados, motiva. Externo: novas habilidades, mas mais caro, demorado e menos seguro.",
-                "Avaliação: globais (prazo/custo), recrutador (recomendados admitidos), método (qualidade/turnover). MT oferta: internos/bem-estar; procura: externo/substituição."
-              ],
               "incidencias": [
                 {
                   "texto": "Recrutamento externo: candidatos vindos de fora preenchem a vaga e agregam novas habilidades, perspectivas e renovação; desvantagens: mais caro, mais demorado, menos seguro e aumenta custo de orientação",
@@ -1526,12 +1520,6 @@
               "status": "em-mapeamento",
               "questoes": 3,
               "erros": 2,
-              "explicacao": [
-                "Balanço Patrimonial é estático: evidencia situação patrimonial e financeira em determinada data; Ativo = Passivo + PL.",
-                "Circulante: disponibilidades e direitos realizáveis no exercício seguinte. ANC: realizável a longo prazo, investimentos, imobilizado e intangível.",
-                "Empréstimo a sócio não usual fica no ANC (realizável a longo prazo), mesmo em 12 meses; depreciação acumulada é redutora.",
-                "Item monetário em moeda estrangeira: taxa de fechamento. US$ 30.000 × R$ 5,70 = R$ 171.000; a variação de R$ 6.000 é despesa financeira."
-              ],
               "incidencias": [
                 {
                   "texto": "Classificação no Ativo: circulante = disponibilidades e direitos realizáveis no exercício seguinte; não circulante = realizável a longo prazo, investimentos, imobilizado e intangível; empréstimo a sócio (não usual) fica no ANC mesmo em 12 meses; depreciação acumulada reduz o imobilizado",

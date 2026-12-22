@@ -66,11 +66,10 @@ A hierarquia espelha o edital: `CC-1.1`, `CC-2.3`, `CE-7.5` etc. O edital pulou 
      - `incidencias`: IDs de questão ligados ao bloco (ex.: `["#3851035"]`); precisam existir nas `incidencias` do nó. O `build.py` ordena os blocos por `vezes` (maior primeiro); empate mantém a ordem editorial; bloco com `vezes >= 2` ganha selo `N×` no topo. Atualizar a incidência reordena a matéria sozinho.
      - Ideia repetida melhora o bloco existente. O exemplo ilustra e não acrescenta regra. O porquê vem da resolução.
      - Se o assunto não couber em 4 blocos, proponha dividi-lo em subtópicos em vez de criar um 5º bloco.
-   - `explicacao`: resumo de até 4 linhas de 200 caracteres, a regra central primeiro.
    - `pegadinhas`: no máximo 6, distintas, que façam sentido sem a questão na frente; as 4 primeiras ficam visíveis e o excedente (até 2) vai em `Ver mais N` dentro da própria seção.
    - `pergunta`: `{pergunta, resposta}`, uma pergunta curta; aparece como **Teste rápido** no fim da aba Matéria, com "Revelar resposta".
    - Se errou: `meu_erro`: `{questao, marquei, por_que, certa, como_nao_cair}`; aparece no topo da aba **Questões**.
-   - O formato 2 **não tem** `decore`, `mapa` nem `mapas`, e a ficha não tem a aba "Como decorar" (o validador reprova se sobrar). As abas são Matéria, Questões, Pegadinhas, Onde já caiu e Fontes. O legado mantém "Como decorar" com `decore` até ser convertido.
+   - O formato 2 **não tem** `decore`, `mapa`, `mapas` nem `explicacao`, e a ficha não tem a aba "Como decorar" (o validador reprova se sobrar). As abas são Matéria, Questões, Pegadinhas, Onde já caiu e Fontes. O legado mantém "Como decorar" com `decore` e `explicacao` até ser convertido.
    - Nunca escreva "gabarito A" nem anotação interna no card.
    - Estes limites substituem os tetos das regras 4 e da seção 5 nos cards do formato 2.
 7. **Fechar**: `python validar_cards.py` e `python build.py`. Se o validador reprovar, corrija antes de enviar. Nunca escreva HTML na mão.
@@ -167,9 +166,6 @@ Exemplo abreviado do CE-7.5 (um item por lista):
   "status": "em-mapeamento",
   "questoes": 3,
   "erros": 1,
-  "explicacao": [
-    "Recrutamento atrai candidatos; seleção escolhe entre eles."
-  ],
   "incidencias": [
     {
       "texto": "Recrutamento externo: candidatos vindos de fora preenchem a vaga e agregam novas habilidades, perspectivas e renovação",
@@ -216,7 +212,7 @@ Exemplo abreviado do CE-7.5 (um item por lista):
 
 `questoes_lista` é **derivado** (ver §4, passo 5) e não precisa ser preenchido à mão.
 
-**Teto do formato 2** (conferido por `validar_cards.py`): 4 blocos de matéria, 6 pegadinhas, 4 linhas de explicação; sem `decore`/`mapa`/`mapas`. Cada bloco de `materia` cita `incidencias` existentes e é exibido por `vezes` (maior primeiro; empate preserva a ordem editorial). O cartão é o destilado do assunto, não o histórico das questões; ao bater o teto, atualize um bloco existente ou divida o assunto.
+**Teto do formato 2** (conferido por `validar_cards.py`): 4 blocos de matéria e 6 pegadinhas; sem `decore`/`mapa`/`mapas`/`explicacao`. Cada bloco de `materia` cita `incidencias` existentes e é exibido por `vezes` (maior primeiro; empate preserva a ordem editorial). O cartão é o destilado do assunto, não o histórico das questões; ao bater o teto, atualize um bloco existente ou divida o assunto.
 
 ### 6.1 `questoes.jsonl` — formato único
 
