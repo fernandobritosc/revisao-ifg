@@ -1659,21 +1659,28 @@
               "id": "CE-9.4",
               "titulo": "Balanço patrimonial",
               "status": "em-mapeamento",
-              "questoes": 1,
-              "erros": 0,
+              "questoes": 2,
+              "erros": 1,
               "revisado_em": null,
               "decore": {
-                "chave": "ITEM MONETÁRIO = TAXA DE FECHAMENTO",
-                "truque": "US$ 30.000 × 5,70 = R$ 171.000 · inicial 30.000 × 5,50 = R$ 165.000 · diferença R$ 6.000 = variação passiva",
-                "erro": "Converter financiamento a pagar pela taxa da contratação (5,50) ou pela média de 2025 (5,60) em vez da taxa do balanço."
+                "chave": "BALANÇO = FOTO DA DATA · CÂMBIO = TAXA DE FECHAMENTO",
+                "truque": "BP: Ativo = Passivo + PL, em uma data · Financiamento em US$: 30.000 × 5,70 = R$ 171.000",
+                "erro": "Trocar BP por DRE/DFC/DMPL (período) ou converter item monetário pela taxa histórica/média."
               },
               "explicacao": [
-                "Financiamento em moeda estrangeira é item monetário: no balanço, converte-se pela taxa de câmbio da data do balanço (fechamento), não pela taxa da contratação nem pela média.",
-                "Cálculo: US$ 30.000 × R$ 5,70 (31/12/2025) = R$ 171.000, valor a evidenciar no Balanço Patrimonial.",
-                "Registro inicial em 10/01/2025: US$ 30.000 × R$ 5,50 = R$ 165.000. A diferença de R$ 6.000 é variação cambial passiva, reconhecida como despesa financeira do período.",
-                "Base: art. 184 da Lei 6.404/76 e CPC 02. A taxa histórica e a taxa média têm outras aplicações (ex.: itens não monetários e certas receitas/despesas)."
+                "O Balanço Patrimonial é estático: evidencia a situação patrimonial e financeira da entidade em determinada data (fotografia do patrimônio).",
+                "Estrutura: Ativo (bens e direitos) = Passivo (obrigações) + Patrimônio Líquido; mostra o que a entidade possui, deve e pertence aos sócios.",
+                "DRE, DFC e DMPL mostram movimentação/resultado do período; execução orçamentária é demonstração orçamentária, não a finalidade do BP.",
+                "No BP, financiamento em moeda estrangeira (item monetário) é convertido pela taxa de câmbio da data do balanço: US$ 30.000 × R$ 5,70 = R$ 171.000."
               ],
               "incidencias": [
+                {
+                  "texto": "Balanço Patrimonial é demonstração estática: evidencia a situação patrimonial e financeira em determinada data; não é fluxo de caixa, resultado do exercício, variações do período nem execução orçamentária",
+                  "vezes": 1,
+                  "questoes": [
+                    "#3900858"
+                  ]
+                },
                 {
                   "texto": "Conversão de financiamento em moeda estrangeira (item monetário) no balanço pela taxa de câmbio da data do balanço; variação cambial passiva como despesa financeira",
                   "vezes": 1,
@@ -1683,6 +1690,9 @@
                 }
               ],
               "pegadinhas": [
+                "Balanço Patrimonial é estático: mostra a posição em uma data, não as variações patrimoniais ocorridas no período.",
+                "Fluxo de caixa é da DFC, resultado do exercício é da DRE e execução orçamentária é demonstração orçamentária — não é a finalidade do BP.",
+                "O BP mostra ativo (bens e direitos), passivo (obrigações) e patrimônio líquido na data; não apenas o que a entidade deve.",
                 "Financiamento a pagar em moeda estrangeira é item monetário: no balanço vale a taxa de fechamento (R$ 5,70 em 31/12/2025).",
                 "R$ 165.000 (taxa de 10/01/2025) e R$ 168.000 (média de 2025) não são o saldo do balanço: usam taxa histórica/média, que não se aplicam a obrigação monetária.",
                 "Taxa histórica serve a itens não monetários; taxa média, a receitas e despesas em certas situações — não ao financiamento a pagar no balanço.",
@@ -1693,16 +1703,38 @@
               "questoes_lista": [],
               "fora_do_resumo": [],
               "fontes": [
+                "Questão #3900858 — CEV URCA 2026 (Fiscal de Tributos — Pref. Assaré); finalidade do Balanço Patrimonial (demonstração estática da situação patrimonial em determinada data)",
                 "Questão #3999883 — Instituto AOCP 2026; conversão de financiamento em moeda estrangeira no balanço patrimonial",
                 "Lei nº 6.404/1976, art. 184.",
                 "CPC 02 — Efeitos das Mudanças nas Taxas de Câmbio."
               ],
               "formato": 2,
               "pergunta": {
-                "pergunta": "Em que taxa se converte um financiamento em moeda estrangeira no Balanço Patrimonial?",
-                "resposta": "Na taxa de câmbio da data do balanço (fechamento)."
+                "pergunta": "O Balanço Patrimonial evidencia a posição patrimonial em uma data ou as movimentações do período?",
+                "resposta": "A posição patrimonial e financeira em determinada data: é uma demonstração estática (fotografia do patrimônio)."
               },
               "materia": [
+                {
+                  "titulo": "Balanço = fotografia da data",
+                  "regra": "O Balanço Patrimonial é uma demonstração estática: evidencia a situação patrimonial e financeira da entidade em determinada data, normalmente no fim do exercício social.",
+                  "porque": "Ele mostra a posição naquela data específica, e não o que se movimentou ao longo do período.",
+                  "exemplo": "Em 31/12/2025, o BP apresenta bens, direitos, obrigações e patrimônio líquido existentes naquela data.",
+                  "cai_assim": "Trocar o BP pela DRE (resultado), pela DFC (fluxo de caixa), pelo DMPL (mudanças do PL) ou pela execução orçamentária."
+                },
+                {
+                  "titulo": "Estrutura do Balanço",
+                  "regra": "Ativo = bens e direitos; Passivo = obrigações com terceiros; Patrimônio Líquido = diferença entre ativo e passivo. Daí: Ativo = Passivo + PL.",
+                  "porque": "A igualdade mostra de onde vieram os recursos e onde estão aplicados na data do balanço.",
+                  "exemplo": "Ativo de R$ 100 e passivo de R$ 60 resultam em PL de R$ 40.",
+                  "cai_assim": "Dizer que o BP evidencia só obrigações ou só o resultado do exercício, esquecendo ativo e PL."
+                },
+                {
+                  "titulo": "BP x demonstrações do período",
+                  "regra": "O BP é estático (posição em uma data). DRE, DFC e DMPL evidenciam movimentações ou resultados ocorridos durante o período.",
+                  "porque": "Cada demonstração tem finalidade própria: resultado, fluxo de caixa e variações do PL não são a fotografia do patrimônio.",
+                  "exemplo": "A DRE apura receitas e despesas do exercício; o BP apenas fotografa o patrimônio em 31/12.",
+                  "cai_assim": "Marcar 'demonstra as variações patrimoniais ocorridas no período' ou 'demonstra o fluxo de caixa' como finalidade do BP."
+                },
                 {
                   "titulo": "Item monetário em moeda estrangeira",
                   "regra": "Obrigações em moeda estrangeira (financiamento a pagar) são convertidas pela taxa de câmbio da data do balanço.",
@@ -1732,42 +1764,85 @@
                   "cai_assim": "Escolher a taxa da contratação por ser o valor 'original' da dívida."
                 }
               ],
-              "mapa": {
-                "centro": "MOEDA ESTRANGEIRA NO BALANÇO",
-                "ramos": [
-                  {
-                    "titulo": "Regra",
-                    "itens": [
-                      "Item monetário",
-                      "Taxa de fechamento",
-                      "Data do balanço"
-                    ]
-                  },
-                  {
-                    "titulo": "Cálculo",
-                    "itens": [
-                      "US$ 30.000 × 5,70",
-                      "= R$ 171.000"
-                    ]
-                  },
-                  {
-                    "titulo": "Não usar",
-                    "alerta": true,
-                    "itens": [
-                      "Taxa de 10/01: 5,50",
-                      "Média de 2025: 5,60"
-                    ]
-                  },
-                  {
-                    "titulo": "Variação cambial",
-                    "itens": [
-                      "Inicial: R$ 165.000",
-                      "Diferença: R$ 6.000",
-                      "Despesa financeira"
-                    ]
-                  }
-                ]
-              }
+              "meu_erro": {
+                "questao": "#3900858",
+                "marquei": "D — demonstra as variações patrimoniais ocorridas no período",
+                "por_que": "D descreve movimentação do período; o Balanço Patrimonial é estático e mostra a posição patrimonial em uma data.",
+                "certa": "A — evidencia a situação patrimonial em determinada data",
+                "como_nao_cair": "Palavras-chave: 'em determinada data' ou 'fotografia' = Balanço Patrimonial; 'fluxo', 'resultado' ou 'variações do período' apontam para outra demonstração."
+              },
+              "mapas": [
+                {
+                  "titulo": "Finalidade do Balanço Patrimonial",
+                  "centro": "BALANÇO = FOTO DA DATA",
+                  "ramos": [
+                    {
+                      "titulo": "Mostra",
+                      "itens": [
+                        "Situação patrimonial",
+                        "Situação financeira",
+                        "Em uma data específica",
+                        "Fotografia do patrimônio"
+                      ]
+                    },
+                    {
+                      "titulo": "Estrutura",
+                      "itens": [
+                        "Ativo: bens e direitos",
+                        "Passivo: obrigações",
+                        "PL: ativo − passivo"
+                      ]
+                    },
+                    {
+                      "titulo": "NÃO é o BP",
+                      "alerta": true,
+                      "itens": [
+                        "Fluxo de caixa (DFC)",
+                        "Resultado (DRE)",
+                        "Variações do período",
+                        "Execução orçamentária"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "titulo": "Moeda estrangeira no balanço",
+                  "centro": "MOEDA ESTRANGEIRA NO BALANÇO",
+                  "ramos": [
+                    {
+                      "titulo": "Regra",
+                      "itens": [
+                        "Item monetário",
+                        "Taxa de fechamento",
+                        "Data do balanço"
+                      ]
+                    },
+                    {
+                      "titulo": "Cálculo",
+                      "itens": [
+                        "US$ 30.000 × 5,70",
+                        "= R$ 171.000"
+                      ]
+                    },
+                    {
+                      "titulo": "Não usar",
+                      "alerta": true,
+                      "itens": [
+                        "Taxa de 10/01: 5,50",
+                        "Média de 2025: 5,60"
+                      ]
+                    },
+                    {
+                      "titulo": "Variação cambial",
+                      "itens": [
+                        "Inicial: R$ 165.000",
+                        "Diferença: R$ 6.000",
+                        "Despesa financeira"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
