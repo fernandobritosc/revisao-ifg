@@ -1657,7 +1657,117 @@
             },
             {
               "id": "CE-9.4",
-              "titulo": "Balanço patrimonial"
+              "titulo": "Balanço patrimonial",
+              "status": "em-mapeamento",
+              "questoes": 1,
+              "erros": 0,
+              "revisado_em": null,
+              "decore": {
+                "chave": "ITEM MONETÁRIO = TAXA DE FECHAMENTO",
+                "truque": "US$ 30.000 × 5,70 = R$ 171.000 · inicial 30.000 × 5,50 = R$ 165.000 · diferença R$ 6.000 = variação passiva",
+                "erro": "Converter financiamento a pagar pela taxa da contratação (5,50) ou pela média de 2025 (5,60) em vez da taxa do balanço."
+              },
+              "explicacao": [
+                "Financiamento em moeda estrangeira é item monetário: no balanço, converte-se pela taxa de câmbio da data do balanço (fechamento), não pela taxa da contratação nem pela média.",
+                "Cálculo: US$ 30.000 × R$ 5,70 (31/12/2025) = R$ 171.000, valor a evidenciar no Balanço Patrimonial.",
+                "Registro inicial em 10/01/2025: US$ 30.000 × R$ 5,50 = R$ 165.000. A diferença de R$ 6.000 é variação cambial passiva, reconhecida como despesa financeira do período.",
+                "Base: art. 184 da Lei 6.404/76 e CPC 02. A taxa histórica e a taxa média têm outras aplicações (ex.: itens não monetários e certas receitas/despesas)."
+              ],
+              "incidencias": [
+                {
+                  "texto": "Conversão de financiamento em moeda estrangeira (item monetário) no balanço pela taxa de câmbio da data do balanço; variação cambial passiva como despesa financeira",
+                  "vezes": 1,
+                  "questoes": [
+                    "#3999883"
+                  ]
+                }
+              ],
+              "pegadinhas": [
+                "Financiamento a pagar em moeda estrangeira é item monetário: no balanço vale a taxa de fechamento (R$ 5,70 em 31/12/2025).",
+                "R$ 165.000 (taxa de 10/01/2025) e R$ 168.000 (média de 2025) não são o saldo do balanço: usam taxa histórica/média, que não se aplicam a obrigação monetária.",
+                "Taxa histórica serve a itens não monetários; taxa média, a receitas e despesas em certas situações — não ao financiamento a pagar no balanço.",
+                "R$ 171.000 − R$ 165.000 = R$ 6.000 de variação cambial passiva (despesa financeira no resultado), mas o passivo no balanço fica em R$ 171.000.",
+                "A dívida não tem juros, mas a variação cambial continua atualizando o saldo em reais até o vencimento.",
+                "Não subtraia a variação cambial do passivo: o balanço evidencia R$ 171.000; os R$ 6.000 vão ao resultado como despesa financeira."
+              ],
+              "questoes_lista": [],
+              "fora_do_resumo": [],
+              "fontes": [
+                "Questão #3999883 — Instituto AOCP 2026; conversão de financiamento em moeda estrangeira no balanço patrimonial",
+                "Lei nº 6.404/1976, art. 184.",
+                "CPC 02 — Efeitos das Mudanças nas Taxas de Câmbio."
+              ],
+              "formato": 2,
+              "pergunta": {
+                "pergunta": "Em que taxa se converte um financiamento em moeda estrangeira no Balanço Patrimonial?",
+                "resposta": "Na taxa de câmbio da data do balanço (fechamento)."
+              },
+              "materia": [
+                {
+                  "titulo": "Item monetário em moeda estrangeira",
+                  "regra": "Obrigações em moeda estrangeira (financiamento a pagar) são convertidas pela taxa de câmbio da data do balanço.",
+                  "porque": "O CPC 02 e o art. 184 da Lei 6.404/76 mandam evidenciar itens monetários pela taxa de fechamento.",
+                  "exemplo": "Financiamento de US$ 30.000 em 31/12/2025: US$ 30.000 × R$ 5,70 = R$ 171.000.",
+                  "cai_assim": "Oferecer R$ 165.000 (taxa de 10/01/2025) ou R$ 168.000 (média de 2025) como saldo do balanço."
+                },
+                {
+                  "titulo": "Cálculo no balanço",
+                  "regra": "Valor contábil = valor em moeda estrangeira × taxa de fechamento.",
+                  "porque": "A taxa de fechamento reexpressa o passivo em reais na data das demonstrações contábeis.",
+                  "exemplo": "US$ 30.000 × R$ 5,70 = R$ 171.000 em 31/12/2025.",
+                  "cai_assim": "Multiplicar pela taxa média de 2025 (R$ 5,60) e chegar a R$ 168.000."
+                },
+                {
+                  "titulo": "Contratação e variação cambial",
+                  "regra": "No registro inicial usa-se a taxa da contratação; a diferença até o fechamento é variação cambial.",
+                  "porque": "A valorização do dólar aumenta o passivo em reais; a diferença é reconhecida no resultado do período.",
+                  "exemplo": "10/01/2025: US$ 30.000 × R$ 5,50 = R$ 165.000. Em 31/12/2025: R$ 171.000 − R$ 165.000 = R$ 6.000 de variação passiva.",
+                  "cai_assim": "Achar que a variação cambial de R$ 6.000 reduz o saldo do financiamento evidenciado no balanço."
+                },
+                {
+                  "titulo": "Taxas que não se aplicam aqui",
+                  "regra": "Para item monetário no balanço não se usa a taxa de contratação nem a taxa média do período.",
+                  "porque": "A taxa histórica serve a itens não monetários; a média, a receitas e despesas em certas situações.",
+                  "exemplo": "Usar R$ 5,50 daria R$ 165.000; usar R$ 5,60 daria R$ 168.000 — taxas que afastam o balanço do fechamento.",
+                  "cai_assim": "Escolher a taxa da contratação por ser o valor 'original' da dívida."
+                }
+              ],
+              "mapa": {
+                "centro": "MOEDA ESTRANGEIRA NO BALANÇO",
+                "ramos": [
+                  {
+                    "titulo": "Regra",
+                    "itens": [
+                      "Item monetário",
+                      "Taxa de fechamento",
+                      "Data do balanço"
+                    ]
+                  },
+                  {
+                    "titulo": "Cálculo",
+                    "itens": [
+                      "US$ 30.000 × 5,70",
+                      "= R$ 171.000"
+                    ]
+                  },
+                  {
+                    "titulo": "Não usar",
+                    "alerta": true,
+                    "itens": [
+                      "Taxa de 10/01: 5,50",
+                      "Média de 2025: 5,60"
+                    ]
+                  },
+                  {
+                    "titulo": "Variação cambial",
+                    "itens": [
+                      "Inicial: R$ 165.000",
+                      "Diferença: R$ 6.000",
+                      "Despesa financeira"
+                    ]
+                  }
+                ]
+              }
             }
           ]
         },
