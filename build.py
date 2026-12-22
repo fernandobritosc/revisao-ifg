@@ -1015,12 +1015,17 @@ def _nav_no(
         feitos, total = _progresso(folhas, bruto)
         filhos_html = "".join(_nav_no(filho, bruto, peso) for filho in filhos)
         classe = "tree-branch tree-group" if raiz else "tree-branch"
+        # Grupos (CE-1, CE-2...) viram uma lista vertical; assuntos viram grade.
+        lista_grupos = any(_filhos(filho) for filho in filhos)
+        classe_filhos = "tree-children tree-children-grupos" if lista_grupos else "tree-children"
         return (
             f'<details class="{classe}" data-tree-branch data-tree-group="{esc(ident)}">'
-            f'<summary><span class="group-name">{esc(ident)} · {esc(titulo)}</span>'
-            f'<span class="group-meta"><span>{total} assuntos</span>'
-            f'<span>{feitos}/{total}</span><span class="chevron">›</span></span></summary>'
-            f'<div class="tree-children">{filhos_html}</div></details>'
+            f'<summary><span class="group-code">{esc(ident)}</span>'
+            f'<span class="group-title">{esc(titulo)}</span>'
+            f'<span class="group-meta"><span class="group-count">{total} assuntos</span>'
+            f'<span class="group-progress">{feitos}/{total}</span>'
+            f'<span class="chevron" aria-hidden="true">›</span></span></summary>'
+            f'<div class="{classe_filhos}">{filhos_html}</div></details>'
         )
 
     questoes, erros = _contagens_assunto(node, bruto)
@@ -1324,11 +1329,21 @@ html.modo-escuro .score{color:#d8b4fe;background:rgba(168,85,247,.16)}
 .mapa-overview{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:1.4rem;margin-bottom:1rem}
 .mapa-overview h2{margin:0 0 .4rem;font-size:1.35rem}
 .mapa-overview p{margin:.25rem 0;color:var(--text2)}
-.overview-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:1rem}
-.overview-group{border:1px solid var(--line);border-radius:10px;padding:.8rem}
-.overview-group h3{margin:0 0 .25rem;font-size:.9rem}
-.overview-group p{font-size:.77rem;color:var(--muted)}
-.overview-group button{margin-top:.4rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-size:.72rem;font-weight:700;cursor:pointer}
+.overview-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:1.05rem}
+.overview-group{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head button" "stats button" "progress button";gap:.28rem .85rem;align-items:center;min-width:0;border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;background:var(--card)}
+.overview-group--ampla{grid-column:1/-1;border-color:#c9dedb;box-shadow:inset 3px 0 0 var(--teal)}
+.overview-head{grid-area:head;display:flex;align-items:center;gap:.45rem;min-width:0}
+.overview-code{flex:none;display:inline-flex;align-items:center;border-radius:6px;padding:.14rem .42rem;background:var(--navy);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.overview-group h3{margin:0;min-width:0;font:700 .92rem/1.25 var(--serif);letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere}
+.overview-group p{grid-area:stats;margin:0;font-size:.72rem;line-height:1.45;color:var(--muted)}
+.overview-progress-row{grid-area:progress;display:flex;align-items:center;gap:.45rem;min-width:0}
+.overview-progress{flex:1;max-width:170px;height:5px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.overview-progress i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.overview-frac{font-size:.64rem;font-weight:800;color:var(--text2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.overview-group button{grid-area:button;padding:.46rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:.72rem;font-weight:750;cursor:pointer;white-space:nowrap}
+.overview-group button:hover{border-color:var(--teal);background:var(--teal);color:#fff}
+.overview-group button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+html.modo-escuro .overview-group--ampla{border-color:#2c4a5c}
 .topo{background:transparent;color:var(--ink);padding:0;margin:0 0 .9rem}
 .topo-inner{display:block;max-width:none;margin:0;padding:0}
 .topo-inner>div:first-child{min-width:0}
@@ -1351,6 +1366,9 @@ html.modo-escuro .score{color:#d8b4fe;background:rgba(168,85,247,.16)}
  .nav-filtros>summary{display:block}
  .tree{min-height:12rem}
  .overview-groups{grid-template-columns:1fr}
+ .mapa-overview{padding:1.05rem .9rem}
+ .overview-group{grid-template-areas:"head head" "stats stats" "progress button";gap:.28rem .7rem;padding:.75rem .85rem}
+ .overview-head{flex-wrap:wrap}
  .topo{margin-bottom:.75rem}
  .topo-inner>div:first-child{width:100%}
  .topo .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1621,24 +1639,97 @@ body.tem-selecao .disciplina.selected-path,
 body.tem-selecao .topico.selecionado{border-color:var(--line);box-shadow:none}
 body.tem-selecao .breadcrumb{margin-top:.15rem}
 
-/* Índice central: substitui a árvore estreita da lateral por cards largos.
-   Só a matéria clicada em "Ver assuntos" é aberta. */
+/* Índice central: acordeão largo, sem grade de colunas espremidas.
+   O root (CC-x/CE) abre uma lista vertical de grupos; cada grupo abre
+   seus assuntos numa grade de largura total. */
 .indice-assuntos{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1.2rem}
-.indice-assuntos>h3{font:700 1.1rem/1.2 var(--serif);color:var(--ink);margin:0 0 .9rem}
+.indice-assuntos>h3{font:700 1.15rem/1.2 var(--serif);color:var(--ink);margin:0 0 .9rem}
 #visao-geral .tree{border:0;padding:0;background:transparent;max-height:none;overflow:visible;
-  display:grid;gap:1.1rem}
-#visao-geral .nav-area{margin:0}
-#visao-geral .nav-area>.nav-titulo{margin:0 0 .5rem;font-size:.68rem}
-#visao-geral .tree-group{border:1px solid var(--line);border-radius:12px;background:var(--card);
+  display:grid;gap:1.5rem}
+#visao-geral .nav-area{margin:0;min-width:0;display:flex;flex-direction:column;gap:.55rem}
+#visao-geral .nav-area>.nav-titulo{margin:0;font-size:.66rem;letter-spacing:.12em;color:var(--muted)}
+#visao-geral .tree-group{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--card);
   overflow:hidden;box-shadow:var(--shadow)}
-#visao-geral .tree-group.grupo-aberto{border-color:var(--teal)}
-#visao-geral .tree-group>summary{padding:.8rem 1rem;font-size:.85rem}
+#visao-geral .tree-group[open],#visao-geral .tree-group.grupo-aberto{border-color:var(--teal)}
+#visao-geral .tree-group>summary,
+#visao-geral .tree-branch>summary{list-style:none;cursor:pointer;display:grid;align-items:center;
+  gap:.65rem;color:var(--ink);min-width:0;border-radius:0;
+  grid-template-columns:auto minmax(0,1fr) auto}
+#visao-geral .tree-group>summary{padding:.8rem .95rem;background:var(--card)}
 #visao-geral .tree-group>summary:hover{background:var(--teal-soft)}
-#visao-geral .tree-children{border:0;margin:0;padding:.4rem .8rem .9rem;
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.4rem}
-#visao-geral .topic-link{border:1px solid var(--line);background:var(--bg);padding:.55rem .7rem}
+#visao-geral summary:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+#visao-geral .tree-branch>summary{padding:.62rem .95rem;background:transparent;font-weight:700}
+#visao-geral .tree-branch>summary:hover{background:var(--bg)}
+#visao-geral .tree-branch[open]>summary{background:var(--bg)}
+#visao-geral .group-code{display:inline-flex;align-items:center;justify-content:center;min-width:3.3rem;
+  padding:.12rem .38rem;border-radius:6px;font-size:.62rem;font-weight:800;letter-spacing:.02em;
+  white-space:nowrap;color:var(--teal);background:var(--teal-soft);font-variant-numeric:tabular-nums}
+#visao-geral .tree-group>summary .group-code{background:var(--navy);color:#fff;font-size:.68rem;
+  padding:.24rem .45rem}
+#visao-geral .group-title{min-width:0;line-height:1.3;overflow-wrap:anywhere}
+#visao-geral .tree-group>summary .group-title{font:700 1rem/1.25 var(--serif);letter-spacing:-.01em}
+#visao-geral .group-meta{display:flex;align-items:center;gap:.5rem;white-space:nowrap;font-size:.67rem;
+  color:var(--muted);font-weight:650}
+#visao-geral .group-progress{display:inline-block;min-width:2.5rem;text-align:center;padding:.1rem .35rem;
+  border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--text2);
+  font-size:.63rem;font-weight:800;font-variant-numeric:tabular-nums}
+#visao-geral .tree-group>summary .group-progress{background:var(--teal-soft);border-color:transparent;
+  color:var(--teal)}
+#visao-geral .chevron{display:inline-block;font-size:.9rem;line-height:1;color:var(--muted);
+  transition:transform .18s ease}
+@media(prefers-reduced-motion:reduce){#visao-geral .chevron{transition:none}}
+#visao-geral .tree-branch[open]>summary .chevron{transform:rotate(90deg)}
+
+/* Root com grupos (CE): cada grupo é uma linha; o painel aberto ocupa a largura toda. */
+#visao-geral .tree-group>.tree-children.tree-children-grupos{display:block;margin:0;padding:0;
+  border:0;border-top:1px solid var(--line)}
+#visao-geral .tree-children-grupos>.tree-branch{margin:0;border:0;border-radius:0;background:var(--card);
+  border-bottom:1px solid var(--line)}
+#visao-geral .tree-children-grupos>.tree-branch:last-child{border-bottom:0}
+#visao-geral .tree-children-grupos>.tree-branch>.tree-children,
+#visao-geral .tree-group>summary+.tree-children:not(.tree-children-grupos){
+  margin:0;padding:.75rem .95rem .85rem;border:0;border-top:1px solid var(--line);background:var(--bg);
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.55rem}
+
+/* Cartão de assunto dentro da grade. */
+#visao-geral .topic-link{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"main count" "status metrics";gap:.3rem .5rem;align-items:start;
+  text-align:left;width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);padding:.65rem .75rem;color:var(--ink);cursor:pointer}
 #visao-geral .topic-link:hover{background:var(--teal-soft);border-color:var(--teal)}
-#visao-geral .topic-title{font-size:.8rem}
+#visao-geral .topic-link.active{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+#visao-geral .topic-main{grid-area:main;min-width:0;display:block}
+#visao-geral .topic-code{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.03em;
+  color:var(--teal);background:var(--teal-soft);padding:.1rem .38rem;border-radius:5px;
+  margin-bottom:.22rem;width:max-content}
+#visao-geral .topic-title{display:block;font-size:.82rem;line-height:1.32;font-weight:650;
+  overflow-wrap:anywhere}
+#visao-geral .topic-count{grid-area:count;font-size:.7rem;font-weight:800;color:var(--text2);
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+#visao-geral .topic-status{grid-area:status;font-size:.63rem;font-weight:700;color:var(--amber);
+  white-space:nowrap}
+#visao-geral .topic-status.ready{color:var(--teal)}
+#visao-geral .topic-nav-metrics{grid-area:metrics;justify-self:end;font-size:.63rem;color:var(--muted);
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+#visao-geral .topic-link.active .topic-code{background:var(--card)}
+#visao-geral .topic-link:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+html.modo-escuro #visao-geral .tree-group>summary:hover{background:#213746}
+html.modo-escuro #visao-geral .topic-link:hover{background:#1d3443;border-color:#3f8f88}
+html.modo-escuro #visao-geral .topic-link.active{background:#1b3a47;border-color:#3f8f88;color:#d5f1ec}
+html.modo-escuro #visao-geral .topic-link.active .topic-code{background:#e7f3f1;color:#17605a}
+html.modo-escuro #visao-geral .topic-status{color:#e2a85a}
+html.modo-escuro #visao-geral .topic-status.ready{color:#6fc7bd}
+
+@media(max-width:760px){
+  #visao-geral .group-count{display:none}
+  #visao-geral .tree-group>summary{padding:.72rem .8rem}
+  #visao-geral .tree-branch>summary{padding:.58rem .8rem}
+  #visao-geral .tree-children-grupos>.tree-branch>.tree-children,
+  #visao-geral .tree-group>summary+.tree-children:not(.tree-children-grupos){
+    padding:.6rem .8rem .7rem;grid-template-columns:1fr}
+  #visao-geral .group-title{font-size:.82rem}
+  #visao-geral .tree-group>summary .group-title{font-size:.93rem}
+}
 
 @media(max-width:980px){
   .lesson-layout{grid-template-columns:1fr}
@@ -1976,7 +2067,10 @@ document.querySelectorAll('[data-open-group]').forEach(botao => {
     if (!grupo) return;
     const indice = grupo.closest('.indice-assuntos');
     if (indice) indice.scrollIntoView({behavior: 'smooth', block: 'start'});
-    grupo.querySelector('.topic-link:not([hidden])')?.focus({preventScroll: true});
+    const foco = grupo.querySelector(':scope > .tree-children:not(.tree-children-grupos) > .topic-link:not([hidden])')
+      || grupo.querySelector(':scope > .tree-children.tree-children-grupos > .tree-branch:not([hidden]) > summary')
+      || grupo.querySelector(':scope > summary');
+    foco?.focus({preventScroll: true});
   });
 });
 
@@ -2362,8 +2456,15 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
             feitos, total = _progresso(folhas, bruto)
             q_count = sum(_contagens_assunto(n, bruto)[0] for n in folhas)
             overview_cards.append(
-                f'<article class="overview-group"><h3>{esc(did)} · {esc(disc["nome"])}</h3>'
+                f'<article class="overview-group{" overview-group--ampla" if did == "CE" else ""}">'
+                f'<div class="overview-head"><span class="overview-code">{esc(did)}</span>'
+                f'<h3>{esc(disc["nome"])}</h3></div>'
                 f'<p>{total} assuntos · {feitos} com mapeamento iniciado · {q_count} questões · peso {esc(disc["peso"])}</p>'
+                f'<div class="overview-progress-row">'
+                f'<span class="overview-progress" title="{feitos} de {total} assuntos com mapeamento iniciado" '
+                f'aria-label="{feitos} de {total} assuntos com mapeamento iniciado" role="img">'
+                f'<i style="width:{(round(100 * feitos / total) if total else 0)}%"></i></span>'
+                f'<span class="overview-frac">{feitos}/{total}</span></div>'
                 f'<button type="button" data-open-group="{esc(did)}">Ver assuntos</button></article>'
             )
     chips = "".join(
