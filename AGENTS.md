@@ -62,14 +62,14 @@ A hierarquia espelha o edital: `CC-1.1`, `CC-2.3`, `CE-7.5` etc. O edital pulou 
    - **Núcleo novo** → crie incidência com `vezes: 1`.
 5. **Atualizar** `questoes`, `erros`, `fontes`. **Não digite `questoes_lista`**: desde a mudança do `build.py`, a lista de "Questões" de cada card é **derivada do `questoes.jsonl`** pelo campo `assunto` — o `mapa.json` é a fonte do texto, o bruto é a fonte das questões. Digitar as duas coisas à mão é o que gerava divergência de formato entre `#2016286` (nas incidências) e `#2016286 · AOCP 2022 · …` (na lista). Se existir uma linha legada no `mapa.json` cujo ID não esteja no bruto, o build a preserva no fim, para nada se perder.
 6. **Reescrever o card no formato 2** (`"formato": 2`). Não emende: junte o que já havia com a questão nova.
-   - `materia`: é onde o aluno ENTENDE. Use quantos blocos `{titulo, regra, porque, exemplo, cai_assim}` forem necessários, até 240 caracteres por campo; os 4 primeiros ficam visíveis e o excedente vai em `Ver mais N` dentro da própria aba Matéria. `materia` não se confunde com `Como decorar`: aqui é entendimento; lá é memorização.
+   - `materia`: é onde o aluno ENTENDE. Use no máximo 4 blocos `{titulo, regra, porque, exemplo, cai_assim}`, até 240 caracteres por campo; todos ficam visíveis, sem `Ver mais`. `materia` não se confunde com `Como decorar`: aqui é entendimento; lá é memorização.
      Ideia repetida melhora o bloco existente. O exemplo ilustra e não acrescenta regra. O porquê vem da resolução.
-     Se o assunto não couber em 4 blocos, proponha dividi-lo em subtópicos.
+     Se o assunto não couber em 4 blocos, proponha dividi-lo em subtópicos em vez de criar um 5º bloco.
    - `mapa`: `{centro, ramos: [{titulo, itens, ordem?, alerta?}]}`. De 2 a 5 ramos, até 5 itens de 40 caracteres.
      Só palavras-chave, sem frases. `ordem` para sequência; `alerta` para o que a banca troca.
-   - Se a ideia não couber no mapa existente, use `mapas: [{titulo?, centro, ramos}, ...]`: cada mapa segue os mesmos limites e aparece com seu título em `Como decorar`. Não jogue assunto sem relação dentro de um mapa só para caber. `mapa` continua valendo quando há um único mapa.
+   - Se a ideia não couber no mapa existente, use `mapas: [{titulo?, centro, ramos}, ...]` (no máximo 2 mapas no total): cada mapa segue os mesmos limites e aparece com seu título em `Como decorar`. Não jogue assunto sem relação dentro de um mapa só para caber. `mapa` continua valendo quando há um único mapa.
    - `explicacao`: resumo de até 4 linhas de 200 caracteres, a regra central primeiro.
-   - `decore`: `chave`, `truque`, `erro`. `pegadinhas`: quantas forem necessárias, que façam sentido sem a questão na frente; as 4 primeiras ficam visíveis e o excedente vai em `Ver mais N` dentro da própria seção.
+   - `decore`: `chave`, `truque`, `erro`. `pegadinhas`: no máximo 6, distintas, que façam sentido sem a questão na frente; as 4 primeiras ficam visíveis e o excedente (até 2) vai em `Ver mais N` dentro da própria seção.
    - `pergunta`: `{pergunta, resposta}`, uma pergunta curta.
    - Se errou: `meu_erro`: `{questao, marquei, por_que, certa, como_nao_cair}`.
    - Nunca escreva "gabarito A" nem anotação interna no card.
@@ -126,9 +126,11 @@ Estes erros já aconteceram e o usuário os pegou. Não repita:
   crie um bloco global "Ver IDs das questões", nunca esconda dizendo "está no bruto".
 - **Não mostre `(N concursos)`** ao lado da incidência. O dado fica no `mapa.json`,
   mas a leitura do cartão fica limpa.
-- **Excedente** de incidências (acima de 5) e de pegadinhas (acima de 7) vai em
+- **Excedente** de incidências (acima de 5) e de pegadinhas (acima de 4) vai em
   `<details class="cauda">` com "Ver mais N...", **dentro do cartão**. Nunca use
-  texto como "+ N no arquivo bruto" — isso foi um erro e era mentira.
+  texto como "+ N no arquivo bruto" — isso foi um erro e era mentira. No formato 2
+  o excedente só ocorre nas pegadinhas (teto de 6: 4 visíveis + até 2 na cauda);
+  matéria e mapas já vêm limitados pelo validador.
 - **Questões e Fontes** ficam sempre dobradas em `<details class="bloco-dobra">`
   com contador (`7 questão(ões) — ver mais`). Não aparecem abertas.
 - **"Fora do resumo"** só é renderizado se houver conteúdo. Nunca mostre o
@@ -257,6 +259,8 @@ Exemplo abreviado do CE-7.5 (um item por lista):
 ```
 
 `questoes_lista` é **derivado** (ver §4, passo 5) e não precisa ser preenchido à mão.
+
+**Teto do formato 2** (conferido por `validar_cards.py`): 4 blocos de matéria, 2 mapas, 6 pegadinhas, 4 linhas de explicação. O cartão é o destilado do assunto, não o histórico das questões; ao bater o teto, atualize um bloco existente ou divida o assunto.
 
 ### 6.1 `questoes.jsonl` — formato único
 

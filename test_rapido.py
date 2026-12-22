@@ -7,7 +7,7 @@ Cobre os bugs que já aconteceram de verdade (todos estão documentados no
   1. o build roda e é idempotente (o index.html commitado bate com o gerado);
   2. bruto e mapa.json contam a mesma coisa, com os mesmos IDs;
   3. todo card com incidência tem o bloco DECORE completo;
-  4. o cartão respeita os tetos de volume (5 incidências / 7 pegadinhas / 6 parágrafos);
+  4. o cartão respeita os tetos de volume (5 incidências / 6 parágrafos; formato 2: 4 blocos, 2 mapas, 6 pegadinhas);
   5. o HTML não tem ID duplicado, não escreve "IDsIDs", não mostra "(N concursos)",
      não diz "no arquivo bruto" e não mostra o placeholder de "Fora do resumo";
   6. a coerência dos contadores (chips, 1/36, botão de erros);
@@ -233,6 +233,18 @@ def teste_tetos(mapa: dict, html_gerado: str) -> None:
         checar(
             len(pegadinhas) <= 60,
             f"{node.get('id')}: {len(pegadinhas)} pegadinha(s) — valor plausível",
+        )
+
+    # formato 2: teto rígido de curadoria (4 blocos, 2 mapas, 6 pegadinhas)
+    for node in todas_as_folhas(mapa):
+        if node.get("formato") != 2:
+            continue
+        mapas = node.get("mapas") or ([node["mapa"]] if node.get("mapa") else [])
+        checar(
+            len(node.get("materia", []) or []) <= 4
+            and len(mapas) <= 2
+            and len(node.get("pegadinhas", []) or []) <= 6,
+            f"{node.get('id')}: formato 2 dentro do teto (4 blocos, 2 mapas, 6 pegadinhas)",
         )
 
     # a cauda nunca pode prometer algo que não está ali

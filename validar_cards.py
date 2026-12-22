@@ -5,6 +5,10 @@ import collections, json, re, sys
 # Cards antigos e quantas questoes tinham. Recebeu questao nova: tem de converter.
 LEGADOS = {"CC-1.8": 1, "CC-1.9": 9, "CC-2.1": 26, "CC-2.EX": 1, "CC-4.1": 5, "CC-4.4": 6, "CC-4.9": 1, "CE-1.1": 10, "CE-2.1": 6, "CE-7.4": 10}
 PROIBIDO = re.compile(r"gabarito [A-E]\b|usu[aá]rio|acerto=", re.I)
+# Tetos do formato 2: cartão é destilado do assunto, não histórico das questões.
+MAX_MATERIA = 4
+MAX_MAPAS = 2
+MAX_PEGADINHAS = 6
 
 
 def nos(o):
@@ -54,6 +58,8 @@ def main():
         exp, peg = n.get("explicacao", []), n.get("pegadinhas", [])
         if len(exp) > 4 or any(len(p) > 200 for p in exp):
             falhas.append(f"{i}: explicacao passa de 4 linhas de 200 caracteres")
+        if len(peg) > MAX_PEGADINHAS:
+            falhas.append(f"{i}: pegadinhas tem {len(peg)} itens (max {MAX_PEGADINHAS})")
         visivel = exp + peg + list(n.get("decore", {}).values())
         if any(PROIBIDO.search(t) for t in visivel + n.get("fontes", [])):
             falhas.append(f"{i}: letra de gabarito solta ou anotacao interna")
@@ -61,13 +67,15 @@ def main():
         campos_bloco = ("titulo", "regra", "porque", "exemplo", "cai_assim")
         if not blocos or not all(b.get(c) for b in blocos for c in campos_bloco):
             falhas.append(f"{i}: materia precisa de 1+ blocos completos")
+        if len(blocos) > MAX_MATERIA:
+            falhas.append(f"{i}: materia tem {len(blocos)} blocos (max {MAX_MATERIA}); divida em subtopico")
         textos = [str(t) for b in blocos for t in b.values()]
         if any(len(t) > 240 or PROIBIDO.search(t) for t in textos):
             falhas.append(f"{i}: texto da materia longo demais ou com anotacao interna")
         mapas = n.get("mapas")
         if isinstance(mapas, list):
-            if not mapas or any(not mapa_ok(m) for m in mapas):
-                falhas.append(f"{i}: mapas precisa de 1+ mapas com centro e 2 a 5 ramos curtos")
+            if not mapas or len(mapas) > MAX_MAPAS or any(not mapa_ok(m) for m in mapas):
+                falhas.append(f"{i}: mapas precisa de 1 a {MAX_MAPAS} mapas com centro e 2 a 5 ramos curtos")
         elif not mapa_ok(n.get("mapa")):
             falhas.append(f"{i}: mapa precisa de centro e 2 a 5 ramos com itens curtos")
         if not n.get("pergunta"):

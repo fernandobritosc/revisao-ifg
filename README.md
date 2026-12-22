@@ -61,6 +61,7 @@ Sem dependências externas. Python 3.10+.
 
 - **Questão bruta vai para `questoes.jsonl`** com texto completo, gabarito e resultado. Nada é descartado, mesmo que o ponto já esteja mapeado.
 - **Cartão recebe só o comprimido.** Se o mesmo núcleo cair de novo com palavras diferentes, aumenta `vezes` e entra a variação — não nasce outro ponto.
+- **Card em formato 2 tem teto:** até 4 blocos de matéria, 2 mapas mentais, 6 pegadinhas e 4 linhas de explicação, conferido por `validar_cards.py`. Se o assunto não couber, ele é dividido em subtópicos em vez de inchar o cartão. É o destilado do assunto, não o histórico das questões.
 - Se um assunto passar de ~7 incidências, as de `1x` são agrupadas em "caiu uma vez" com os IDs no arquivo bruto. O cartão continua enxuto.
 - Regra: informação bruta se acumula; explicação se comprime.
 

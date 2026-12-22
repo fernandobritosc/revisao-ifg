@@ -1393,19 +1393,12 @@
                 }
               ],
               "pegadinhas": [
-                "Admissão ou estágio probatório não são recrutamento; variedade não é padronizar fases.",
-                "Anúncios, agências e universidades são externas; externo não motiva quem já está.",
-                "MT em oferta não traz seleção rígida: rigor é no MRH em oferta; MT em procura não é orientação para pessoas/bem-estar.",
-                "Downsizing é corte; recrutamento moderno foca capital humano, não rotina burocrática.",
-                "Afirmar que recrutamento externo diminui custos de orientação — aumenta custos; é mais caro, demorado e menos seguro.",
-                "Rotatividade = entradas e saídas; absenteísmo = faltas e atrasos; recrutamento interno = promover/transferir.",
-                "Critérios de avaliação do recrutamento não são RH/linha, perfil individual ou ambiente: são globais, recrutador e método.",
-                "Medidas globais: cargos preenchidos no prazo/custo; recrutador: % recomendados admitidos; método: qualidade e turnover.",
-                "Incluir quantitativo por área — muda conforme produção; não é regra geral.",
-                "Confundir avaliação de desempenho com estímulos e reforços do dia a dia.",
-                "Colocar necessidades de capacitação — isso é análise do gestor, não política.",
-                "Achar que níveis salariais específicos são essenciais — incentivo pode ser amplo.",
-                "Trocar política de GP por perfil individual ou ambiente organizacional."
+                "Admissão ou estágio probatório não são recrutamento; prova e entrevista são seleção.",
+                "Anúncios, agências e universidades são fontes externas; recrutamento externo não motiva quem já está.",
+                "Recrutamento externo é mais caro, demorado e menos seguro — aumenta o custo de orientação, não reduz.",
+                "Mercado em oferta (mais vagas): recrutamento interno, bem-estar e rigor do MRH; em procura: externo e substituição.",
+                "Avaliação do recrutamento = globais (prazo, custo, permanência), recrutador (% recomendados admitidos) e método (qualidade, turnover); não é RH/linha.",
+                "Política de GP é diretriz geral (recrutamento, carreira, incentivos, capacitação, realocação); não é quantitativo por área nem reforço diário."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
@@ -1443,46 +1436,32 @@
               },
               "materia": [
                 {
-                  "titulo": "Recrutamento × seleção",
-                  "regra": "Recrutar é atrair candidatos; selecionar é escolher entre eles.",
-                  "porque": "O recrutamento aumenta a entrada; a seleção filtra.",
-                  "exemplo": "Publicar edital e receber inscrições é recrutar. Aplicar prova e classificar é selecionar.",
-                  "cai_assim": "Prova, entrevista ou teste aparecem como se fossem recrutamento."
+                  "titulo": "Recrutamento × seleção e fases públicas",
+                  "regra": "Recrutar é atrair candidatos; selecionar é escolher entre eles. No setor público: necessidade → vaga em lei → edital → inscrições → homologação.",
+                  "porque": "O ingresso depende de concurso (CF, art. 37, II); o concurso precisa atrair candidatos antes de avaliá-los.",
+                  "exemplo": "O órgão constata a falta de pessoal, confirma a vaga, publica o edital, recebe e homologa as inscrições.",
+                  "cai_assim": "A alternativa começa certa e termina em admissão ou estágio probatório; ou prova e entrevista aparecem como recrutamento."
                 },
                 {
-                  "titulo": "Fases no setor público",
-                  "regra": "Necessidade → vaga prevista em lei → edital → inscrições → homologação das inscrições.",
-                  "porque": "O ingresso depende, em regra, de concurso (CF, art. 37, II), e o concurso precisa atrair os candidatos antes de avaliá-los.",
-                  "exemplo": "Um órgão constata a falta de pessoal, confirma a vaga, publica o edital, recebe e homologa as inscrições.",
-                  "cai_assim": "A alternativa começa certa e termina em admissão ou estágio probatório."
-                },
-                {
-                  "titulo": "Interno × externo",
-                  "regra": "Interno preenche com quem já está; externo busca candidatos de fora.",
-                  "porque": "Interno aproveita gente conhecida, treinada e avaliada e motiva; externo traz habilidades novas, mas custa mais, demora e é menos seguro.",
-                  "exemplo": "Promover da equipe ou contratar de fora, com maior custo de orientação.",
-                  "cai_assim": "Dizer que externo reduz custos de orientação — é desvantagem; externo é mais caro."
+                  "titulo": "Recrutamento interno × externo",
+                  "regra": "Interno preenche com quem já está (conhecidos, treinados, avaliados; motiva). Externo busca de fora: habilidades novas, mas mais caro, demorado e menos seguro.",
+                  "porque": "O interno aproveita o capital intelectual e motiva quem já está; o externo renova ideias e aumenta o custo de orientação.",
+                  "exemplo": "Promover da equipe (interno) ou contratar de fora (externo), com maior custo de orientação.",
+                  "cai_assim": "Dizer que externo reduz custos de orientação ou que é mais seguro; ou que anúncios e agências são fontes internas."
                 },
                 {
                   "titulo": "Mercado de trabalho",
-                  "regra": "Oferta: mais vagas que pessoas. Procura: menos vagas que pessoas.",
-                  "porque": "Na oferta, empresa compete, investe em pessoas e bem-estar; na procura, candidatos competem e empresa aumenta exigências e substitui pessoal.",
-                  "exemplo": "Oferta: ênfase no recrutamento interno e em benefícios. Procura: recrutamento externo para substituir por melhor qualificação.",
-                  "cai_assim": "Inverter as colunas: atribuir rigor e substituição à oferta, ou bem-estar à procura."
+                  "regra": "Oferta: mais vagas que pessoas (recrutamento interno, bem-estar, seleção rígida no MRH). Procura: menos vagas que pessoas (externo, substituição).",
+                  "porque": "Na oferta a empresa compete e investe em pessoas; na procura os candidatos competem e a empresa aumenta exigências.",
+                  "exemplo": "Oferta: ênfase em recrutamento interno e benefícios. Procura: recrutamento externo para substituir por melhor qualificação.",
+                  "cai_assim": "Inverter as colunas: atribuir rigor e substituição à oferta, ou bem-estar e recrutamento interno à procura."
                 },
                 {
-                  "titulo": "Avaliação do recrutamento",
-                  "regra": "Três critérios: medidas globais, orientadas ao recrutador e orientadas ao método.",
-                  "porque": "A avaliação mostra se o processo cumpre a finalidade e a que custo; recrutar é estratégico.",
-                  "exemplo": "Global: cargos preenchidos no prazo e a baixo custo. Recrutador: % de recomendados admitidos. Método: qualidade e turnover.",
-                  "cai_assim": "Dizer que os critérios são RH, linha, perfil individual ou ambiente organizacional."
-                },
-                {
-                  "titulo": "Política de gestão de pessoas",
-                  "regra": "Conjunto de regras gerais: recrutamento, carreira, avaliação, incentivos, capacitação, realocação e redistribuição.",
-                  "porque": "Orienta gestores e colaboradores; é visão geral, não detalhe de um processo.",
-                  "exemplo": "Definir diretrizes de carreira, incentivos e realocação.",
-                  "cai_assim": "Confundir com quantitativo por área ou estímulo/reforço do dia a dia."
+                  "titulo": "Avaliação do recrutamento e política de GP",
+                  "regra": "Avaliação: globais (prazo, custo, permanência), recrutador (% recomendados admitidos) e método (qualidade, turnover). Política de GP: diretrizes gerais (recrutamento, carreira, incentivos, capacitação, realocação).",
+                  "porque": "A avaliação mede se o processo cumpre a finalidade e a que custo; a política orienta gestores e colaboradores, não detalha um processo.",
+                  "exemplo": "Global: cargo preenchido no prazo e a baixo custo. Recrutador: % de recomendados admitidos. Método: qualidade e turnover.",
+                  "cai_assim": "Critérios RH, linha, perfil individual ou ambiente; ou confundir política com quantitativo por área e reforço do dia a dia."
                 }
               ],
               "mapas": [
@@ -1539,8 +1518,8 @@
                   "titulo": "Recrutamento e seleção"
                 },
                 {
-                  "titulo": "Avaliação do recrutamento",
-                  "centro": "MEDIR RECRUTAMENTO",
+                  "titulo": "Avaliação do recrutamento e política de GP",
+                  "centro": "AVALIAR = 3 MEDIDAS",
                   "ramos": [
                     {
                       "titulo": "Globais",
@@ -1553,7 +1532,7 @@
                     {
                       "titulo": "Recrutador",
                       "itens": [
-                        "% recomendados",
+                        "% recomendados admitidos",
                         "Admitidos",
                         "Custo por entrevista"
                       ]
@@ -1566,28 +1545,15 @@
                         "Turnover",
                         "Custo por candidato"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "titulo": "Política de gestão de pessoas",
-                  "centro": "POLÍTICA DE GP",
-                  "ramos": [
-                    {
-                      "titulo": "Regras gerais",
-                      "itens": [
-                        "Recrutamento",
-                        "Carreira",
-                        "Avaliação",
-                        "Incentivos"
-                      ]
                     },
                     {
-                      "titulo": "Pessoas",
+                      "titulo": "Política de GP",
                       "itens": [
+                        "Recrutamento",
+                        "Carreira e avaliação",
+                        "Incentivos",
                         "Capacitação",
-                        "Realocação",
-                        "Redistribuição"
+                        "Realocação/redistribuição"
                       ]
                     },
                     {
@@ -1654,15 +1620,15 @@
               "questoes": 3,
               "erros": 2,
               "decore": {
-                "chave": "BALANÇO = FOTO DA DATA · ATIVO: CURTO × LONGO PRAZO",
-                "truque": "ANC = realizável a longo prazo + investimentos + imobilizado + intangível · Empréstimo a sócio fica no ANC",
-                "erro": "Trocar BP por DRE/DFC/DMPL, pôr empréstimo a sócio no circulante ou usar taxa histórica no câmbio."
+                "chave": "BP = FOTO DA DATA · CÂMBIO = TAXA DE FECHAMENTO",
+                "truque": "Ativo = Passivo + PL · Empréstimo a sócio (não usual) = ANC · US$ 30.000 × 5,70 = R$ 171.000",
+                "erro": "Trocar BP por DRE/DFC/DMPL, pôr empréstimo a sócio no circulante ou usar taxa histórica/média no câmbio."
               },
               "explicacao": [
-                "Balanço Patrimonial é estático: evidencia a situação patrimonial e financeira em determinada data; Ativo = Passivo + PL.",
-                "Ativo Circulante: disponibilidades e direitos realizáveis no curso do exercício seguinte; Ativo Não Circulante: realizável a longo prazo, investimentos, imobilizado e intangível.",
-                "Empréstimo a sócio, diretor ou acionista (não usual) é classificado no Ativo Não Circulante, no realizável a longo prazo, mesmo com prazo de 12 meses.",
-                "No BP, financiamento em moeda estrangeira (item monetário) é convertido pela taxa de câmbio da data do balanço: US$ 30.000 × R$ 5,70 = R$ 171.000."
+                "Balanço Patrimonial é estático: evidencia situação patrimonial e financeira em determinada data; Ativo = Passivo + PL.",
+                "Circulante: disponibilidades e direitos realizáveis no exercício seguinte. ANC: realizável a longo prazo, investimentos, imobilizado e intangível.",
+                "Empréstimo a sócio não usual fica no ANC (realizável a longo prazo), mesmo em 12 meses; depreciação acumulada é redutora.",
+                "Item monetário em moeda estrangeira: taxa de fechamento. US$ 30.000 × R$ 5,70 = R$ 171.000; a variação de R$ 6.000 é despesa financeira."
               ],
               "incidencias": [
                 {
@@ -1688,20 +1654,12 @@
                 }
               ],
               "pegadinhas": [
-                "Empréstimo concedido a sócio da companhia, com prazo de 12 meses, fica no Ativo Não Circulante (realizável a longo prazo), não no circulante.",
-                "Depreciação acumulada é redutora: máquinas e edificações entram no balanço pelo custo menos a depreciação (600.000 − 100.000; 800.000 − 40.000).",
-                "Clientes a receber em 120 dias são Ativo Circulante; caixa e equivalentes também. Não somam o ANC.",
-                "ANC = empréstimo a sócio 50.000 + máquinas 500.000 + terrenos 200.000 + edificações 760.000 = R$ 1.510.000.",
-                "Ativo Não Circulante reúne realizável a longo prazo, investimentos, imobilizado e intangível; investimentos não são aplicações financeiras de curto prazo.",
-                "Balanço Patrimonial é estático: mostra a posição em uma data, não as variações patrimoniais ocorridas no período.",
-                "Fluxo de caixa é da DFC, resultado do exercício é da DRE e execução orçamentária é demonstração orçamentária — não é a finalidade do BP.",
-                "O BP mostra ativo (bens e direitos), passivo (obrigações) e patrimônio líquido na data; não apenas o que a entidade deve.",
-                "Financiamento a pagar em moeda estrangeira é item monetário: no balanço vale a taxa de fechamento (R$ 5,70 em 31/12/2025).",
-                "R$ 165.000 (taxa de 10/01/2025) e R$ 168.000 (média de 2025) não são o saldo do balanço: usam taxa histórica/média, que não se aplicam a obrigação monetária.",
-                "Taxa histórica serve a itens não monetários; taxa média, a receitas e despesas em certas situações — não ao financiamento a pagar no balanço.",
-                "R$ 171.000 − R$ 165.000 = R$ 6.000 de variação cambial passiva (despesa financeira no resultado), mas o passivo no balanço fica em R$ 171.000.",
-                "A dívida não tem juros, mas a variação cambial continua atualizando o saldo em reais até o vencimento.",
-                "Não subtraia a variação cambial do passivo: o balanço evidencia R$ 171.000; os R$ 6.000 vão ao resultado como despesa financeira."
+                "Empréstimo a sócio (não usual), mesmo com prazo de 12 meses, fica no Ativo Não Circulante (realizável a longo prazo), não no circulante.",
+                "Depreciação acumulada é redutora: máquinas (600.000 − 100.000) e edificações (800.000 − 40.000) entram pelo valor líquido no imobilizado.",
+                "ANC = 50.000 (sócio) + 500.000 (máquinas) + 200.000 (terrenos) + 760.000 (edificações) = R$ 1.510.000; caixa e clientes em 120 dias são circulante.",
+                "Balanço Patrimonial é estático (posição em uma data); variações do período, fluxo de caixa (DFC) e resultado (DRE) são de outras demonstrações.",
+                "Financiamento em moeda estrangeira é item monetário: no balanço vale a taxa de fechamento (US$ 30.000 × 5,70 = R$ 171.000), não a histórica nem a média.",
+                "A variação cambial de R$ 6.000 (171.000 − 165.000) é despesa financeira no resultado; o passivo no balanço permanece R$ 171.000."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
@@ -1720,74 +1678,32 @@
               },
               "materia": [
                 {
-                  "titulo": "Balanço = fotografia da data",
-                  "regra": "O Balanço Patrimonial é uma demonstração estática: evidencia a situação patrimonial e financeira da entidade em determinada data, normalmente no fim do exercício social.",
-                  "porque": "Ele mostra a posição naquela data específica, e não o que se movimentou ao longo do período.",
+                  "titulo": "Finalidade do Balanço Patrimonial",
+                  "regra": "O Balanço Patrimonial é uma demonstração estática: evidencia a situação patrimonial e financeira da entidade em determinada data.",
+                  "porque": "Mostra a posição naquela data (fotografia do patrimônio), não o que se movimentou durante o período.",
                   "exemplo": "Em 31/12/2025, o BP apresenta bens, direitos, obrigações e patrimônio líquido existentes naquela data.",
-                  "cai_assim": "Trocar o BP pela DRE (resultado), pela DFC (fluxo de caixa), pelo DMPL (mudanças do PL) ou pela execução orçamentária."
-                },
-                {
-                  "titulo": "Estrutura do Balanço",
-                  "regra": "Ativo = bens e direitos; Passivo = obrigações com terceiros; Patrimônio Líquido = diferença entre ativo e passivo. Daí: Ativo = Passivo + PL.",
-                  "porque": "A igualdade mostra de onde vieram os recursos e onde estão aplicados na data do balanço.",
-                  "exemplo": "Ativo de R$ 100 e passivo de R$ 60 resultam em PL de R$ 40.",
-                  "cai_assim": "Dizer que o BP evidencia só obrigações ou só o resultado do exercício, esquecendo ativo e PL."
+                  "cai_assim": "Trocar o BP por DRE (resultado), DFC (fluxo de caixa), DMPL (variações do PL) ou execução orçamentária."
                 },
                 {
                   "titulo": "Ativo: circulante × não circulante",
-                  "regra": "No ativo, as contas vêm em ordem decrescente de liquidez: primeiro Ativo Circulante; depois Ativo Não Circulante (realizável a longo prazo, investimentos, imobilizado e intangível).",
-                  "porque": "O art. 178 da Lei 6.404/76 agrupa as contas para mostrar a situação financeira; o art. 179 define o que entra em cada grupo.",
-                  "exemplo": "Caixa R$ 400.000 e clientes a receber em 120 dias (R$ 150.000) são Ativo Circulante; máquinas, terrenos e edificações, líquidos de depreciação, são imobilizado.",
+                  "regra": "Circulante: disponibilidades e direitos realizáveis no exercício seguinte. Não circulante: realizável a longo prazo, investimentos, imobilizado e intangível.",
+                  "porque": "O art. 178 da Lei 6.404/76 ordena o ativo por liquidez decrescente; o art. 179 define o que entra em cada grupo.",
+                  "exemplo": "Caixa (400.000) e clientes em 120 dias (150.000) são circulante; máquinas, terrenos e edificações são imobilizado.",
                   "cai_assim": "Somar máquinas, terrenos e edificações pelo valor bruto, sem subtrair a depreciação acumulada."
                 },
                 {
-                  "titulo": "Empréstimo a sócio não é circulante",
-                  "regra": "Direitos realizáveis após o término do exercício seguinte vão ao Ativo Não Circulante (realizável a longo prazo); empréstimos a sócios, diretores, acionistas ou coligadas, se não forem negócio usual, também.",
-                  "porque": "O art. 179, II, da Lei 6.404/76 põe essas operações no realizável a longo prazo, mesmo com vencimento em 12 meses, por não decorrerem da atividade operacional.",
-                  "exemplo": "Empréstimo de R$ 50.000 ao sócio, pagável em 12 meses, entra no Ativo Não Circulante — não no circulante.",
-                  "cai_assim": "Classificar o empréstimo ao sócio no Ativo Circulante só porque o prazo de 12 meses cabe no exercício seguinte."
+                  "titulo": "Empréstimo a sócio e cálculo do ANC",
+                  "regra": "Empréstimo a sócio, diretor ou acionista não usual vai ao Ativo Não Circulante (realizável a longo prazo), mesmo com prazo de 12 meses.",
+                  "porque": "O art. 179, II, da Lei 6.404/76 tira essas operações do circulante; depreciação acumulada é conta redutora do imobilizado.",
+                  "exemplo": "ANC = 50.000 (sócio) + (600.000 − 100.000) + 200.000 + (800.000 − 40.000) = R$ 1.510.000.",
+                  "cai_assim": "Pôr o empréstimo ao sócio no circulante pelo prazo de 12 meses ou esquecer de subtrair a depreciação."
                 },
                 {
-                  "titulo": "Cálculo do Ativo Não Circulante",
-                  "regra": "ANC = realizável a longo prazo + investimentos + imobilizado + intangível. No imobilizado, subtraia a depreciação acumulada do custo.",
-                  "porque": "A depreciação acumulada é conta redutora do ativo: reduz o valor contábil dos bens.",
-                  "exemplo": "Empréstimo 50.000 + máquinas (600.000 − 100.000) + terrenos 200.000 + edificações (800.000 − 40.000) = R$ 1.510.000.",
-                  "cai_assim": "Chegar a R$ 1.650.000, R$ 1.710.000 ou R$ 1.840.000 por somar depreciação, incluir clientes ou omitir o empréstimo ao sócio."
-                },
-                {
-                  "titulo": "BP x demonstrações do período",
-                  "regra": "O BP é estático (posição em uma data). DRE, DFC e DMPL evidenciam movimentações ou resultados ocorridos durante o período.",
-                  "porque": "Cada demonstração tem finalidade própria: resultado, fluxo de caixa e variações do PL não são a fotografia do patrimônio.",
-                  "exemplo": "A DRE apura receitas e despesas do exercício; o BP apenas fotografa o patrimônio em 31/12.",
-                  "cai_assim": "Marcar 'demonstra as variações patrimoniais ocorridas no período' ou 'demonstra o fluxo de caixa' como finalidade do BP."
-                },
-                {
-                  "titulo": "Item monetário em moeda estrangeira",
-                  "regra": "Obrigações em moeda estrangeira (financiamento a pagar) são convertidas pela taxa de câmbio da data do balanço.",
-                  "porque": "O CPC 02 e o art. 184 da Lei 6.404/76 mandam evidenciar itens monetários pela taxa de fechamento.",
-                  "exemplo": "Financiamento de US$ 30.000 em 31/12/2025: US$ 30.000 × R$ 5,70 = R$ 171.000.",
-                  "cai_assim": "Oferecer R$ 165.000 (taxa de 10/01/2025) ou R$ 168.000 (média de 2025) como saldo do balanço."
-                },
-                {
-                  "titulo": "Cálculo no balanço",
-                  "regra": "Valor contábil = valor em moeda estrangeira × taxa de fechamento.",
-                  "porque": "A taxa de fechamento reexpressa o passivo em reais na data das demonstrações contábeis.",
-                  "exemplo": "US$ 30.000 × R$ 5,70 = R$ 171.000 em 31/12/2025.",
-                  "cai_assim": "Multiplicar pela taxa média de 2025 (R$ 5,60) e chegar a R$ 168.000."
-                },
-                {
-                  "titulo": "Contratação e variação cambial",
-                  "regra": "No registro inicial usa-se a taxa da contratação; a diferença até o fechamento é variação cambial.",
-                  "porque": "A valorização do dólar aumenta o passivo em reais; a diferença é reconhecida no resultado do período.",
-                  "exemplo": "10/01/2025: US$ 30.000 × R$ 5,50 = R$ 165.000. Em 31/12/2025: R$ 171.000 − R$ 165.000 = R$ 6.000 de variação passiva.",
-                  "cai_assim": "Achar que a variação cambial de R$ 6.000 reduz o saldo do financiamento evidenciado no balanço."
-                },
-                {
-                  "titulo": "Taxas que não se aplicam aqui",
-                  "regra": "Para item monetário no balanço não se usa a taxa de contratação nem a taxa média do período.",
-                  "porque": "A taxa histórica serve a itens não monetários; a média, a receitas e despesas em certas situações.",
-                  "exemplo": "Usar R$ 5,50 daria R$ 165.000; usar R$ 5,60 daria R$ 168.000 — taxas que afastam o balanço do fechamento.",
-                  "cai_assim": "Escolher a taxa da contratação por ser o valor 'original' da dívida."
+                  "titulo": "Moeda estrangeira no balanço",
+                  "regra": "Financiamento em moeda estrangeira é item monetário: no balanço, converte-se pela taxa de câmbio da data de fechamento.",
+                  "porque": "O CPC 02 e o art. 184 da Lei 6.404/76 mandam reexpressar itens monetários pela taxa de fechamento.",
+                  "exemplo": "US$ 30.000 × R$ 5,70 = R$ 171.000 em 31/12/2025; inicial 165.000 (5,50); variação de 6.000 é despesa financeira.",
+                  "cai_assim": "Usar a taxa de 10/01 (5,50) ou a média de 2025 (5,60) como saldo do financiamento no balanço."
                 }
               ],
               "meu_erro": {
@@ -1799,8 +1715,8 @@
               },
               "mapas": [
                 {
-                  "titulo": "Finalidade do Balanço Patrimonial",
-                  "centro": "BALANÇO = FOTO DA DATA",
+                  "titulo": "Balanço Patrimonial: finalidade e estrutura",
+                  "centro": "BP = FOTO DA DATA",
                   "ramos": [
                     {
                       "titulo": "Mostra",
@@ -1828,55 +1744,30 @@
                         "Variações do período",
                         "Execução orçamentária"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "titulo": "Ativo: circulante × não circulante",
-                  "centro": "ATIVO: CURTO × LONGO PRAZO",
-                  "ramos": [
+                    },
                     {
-                      "titulo": "Circulante",
+                      "titulo": "Ativo: onde classificar",
                       "itens": [
-                        "Disponibilidades",
-                        "Direitos no exercício seguinte",
-                        "Caixa e clientes 120 dias"
+                        "Circulante: até o exercício seguinte",
+                        "ANC: realizável a longo prazo",
+                        "ANC: investimentos",
+                        "ANC: imobilizado e intangível"
                       ]
                     },
                     {
-                      "titulo": "Não circulante",
-                      "itens": [
-                        "Realizável a longo prazo",
-                        "Investimentos",
-                        "Imobilizado",
-                        "Intangível"
-                      ]
-                    },
-                    {
-                      "titulo": "Sempre no ANC",
+                      "titulo": "Empréstimo a sócio",
                       "alerta": true,
                       "itens": [
-                        "Empréstimo a sócio",
-                        "Diretor ou acionista",
-                        "Operação não usual",
-                        "Mesmo em 12 meses"
-                      ]
-                    },
-                    {
-                      "titulo": "Conta do ANC",
-                      "itens": [
-                        "Empréstimo a sócio: 50.000",
-                        "Máquinas: 600.000 − 100.000",
-                        "Terrenos: 200.000",
-                        "Edificações: 800.000 − 40.000",
-                        "Total: R$ 1.510.000"
+                        "Não usual: ANC (longo prazo)",
+                        "Mesmo com prazo de 12 meses",
+                        "Depreciação: reduz imobilizado"
                       ]
                     }
                   ]
                 },
                 {
                   "titulo": "Moeda estrangeira no balanço",
-                  "centro": "MOEDA ESTRANGEIRA NO BALANÇO",
+                  "centro": "ITEM MONETÁRIO = FECHAMENTO",
                   "ramos": [
                     {
                       "titulo": "Regra",
