@@ -1659,21 +1659,28 @@
               "id": "CE-9.4",
               "titulo": "Balanço patrimonial",
               "status": "em-mapeamento",
-              "questoes": 2,
-              "erros": 1,
+              "questoes": 3,
+              "erros": 2,
               "revisado_em": null,
               "decore": {
-                "chave": "BALANÇO = FOTO DA DATA · CÂMBIO = TAXA DE FECHAMENTO",
-                "truque": "BP: Ativo = Passivo + PL, em uma data · Financiamento em US$: 30.000 × 5,70 = R$ 171.000",
-                "erro": "Trocar BP por DRE/DFC/DMPL (período) ou converter item monetário pela taxa histórica/média."
+                "chave": "BALANÇO = FOTO DA DATA · ATIVO: CURTO × LONGO PRAZO",
+                "truque": "ANC = realizável a longo prazo + investimentos + imobilizado + intangível · Empréstimo a sócio fica no ANC",
+                "erro": "Trocar BP por DRE/DFC/DMPL, pôr empréstimo a sócio no circulante ou usar taxa histórica no câmbio."
               },
               "explicacao": [
-                "O Balanço Patrimonial é estático: evidencia a situação patrimonial e financeira da entidade em determinada data (fotografia do patrimônio).",
-                "Estrutura: Ativo (bens e direitos) = Passivo (obrigações) + Patrimônio Líquido; mostra o que a entidade possui, deve e pertence aos sócios.",
-                "DRE, DFC e DMPL mostram movimentação/resultado do período; execução orçamentária é demonstração orçamentária, não a finalidade do BP.",
+                "Balanço Patrimonial é estático: evidencia a situação patrimonial e financeira em determinada data; Ativo = Passivo + PL.",
+                "Ativo Circulante: disponibilidades e direitos realizáveis no curso do exercício seguinte; Ativo Não Circulante: realizável a longo prazo, investimentos, imobilizado e intangível.",
+                "Empréstimo a sócio, diretor ou acionista (não usual) é classificado no Ativo Não Circulante, no realizável a longo prazo, mesmo com prazo de 12 meses.",
                 "No BP, financiamento em moeda estrangeira (item monetário) é convertido pela taxa de câmbio da data do balanço: US$ 30.000 × R$ 5,70 = R$ 171.000."
               ],
               "incidencias": [
+                {
+                  "texto": "Classificação no Ativo: circulante = disponibilidades e direitos realizáveis no exercício seguinte; não circulante = realizável a longo prazo, investimentos, imobilizado e intangível; empréstimo a sócio (não usual) fica no ANC mesmo em 12 meses; depreciação acumulada reduz o imobilizado",
+                  "vezes": 1,
+                  "questoes": [
+                    "#3851035"
+                  ]
+                },
                 {
                   "texto": "Balanço Patrimonial é demonstração estática: evidencia a situação patrimonial e financeira em determinada data; não é fluxo de caixa, resultado do exercício, variações do período nem execução orçamentária",
                   "vezes": 1,
@@ -1690,6 +1697,11 @@
                 }
               ],
               "pegadinhas": [
+                "Empréstimo concedido a sócio da companhia, com prazo de 12 meses, fica no Ativo Não Circulante (realizável a longo prazo), não no circulante.",
+                "Depreciação acumulada é redutora: máquinas e edificações entram no balanço pelo custo menos a depreciação (600.000 − 100.000; 800.000 − 40.000).",
+                "Clientes a receber em 120 dias são Ativo Circulante; caixa e equivalentes também. Não somam o ANC.",
+                "ANC = empréstimo a sócio 50.000 + máquinas 500.000 + terrenos 200.000 + edificações 760.000 = R$ 1.510.000.",
+                "Ativo Não Circulante reúne realizável a longo prazo, investimentos, imobilizado e intangível; investimentos não são aplicações financeiras de curto prazo.",
                 "Balanço Patrimonial é estático: mostra a posição em uma data, não as variações patrimoniais ocorridas no período.",
                 "Fluxo de caixa é da DFC, resultado do exercício é da DRE e execução orçamentária é demonstração orçamentária — não é a finalidade do BP.",
                 "O BP mostra ativo (bens e direitos), passivo (obrigações) e patrimônio líquido na data; não apenas o que a entidade deve.",
@@ -1703,15 +1715,17 @@
               "questoes_lista": [],
               "fora_do_resumo": [],
               "fontes": [
+                "Questão #3851035 — Instituto AOCP 2026 (Técnico — UNIRIO/Contabilidade); classificação no Ativo Circulante e Não Circulante e cálculo do ANC",
                 "Questão #3900858 — CEV URCA 2026 (Fiscal de Tributos — Pref. Assaré); finalidade do Balanço Patrimonial (demonstração estática da situação patrimonial em determinada data)",
                 "Questão #3999883 — Instituto AOCP 2026; conversão de financiamento em moeda estrangeira no balanço patrimonial",
+                "Lei nº 6.404/1976, arts. 178, 179 e 180.",
                 "Lei nº 6.404/1976, art. 184.",
                 "CPC 02 — Efeitos das Mudanças nas Taxas de Câmbio."
               ],
               "formato": 2,
               "pergunta": {
-                "pergunta": "O Balanço Patrimonial evidencia a posição patrimonial em uma data ou as movimentações do período?",
-                "resposta": "A posição patrimonial e financeira em determinada data: é uma demonstração estática (fotografia do patrimônio)."
+                "pergunta": "Empréstimo concedido a sócio, com prazo de 12 meses, fica no Ativo Circulante ou no Não Circulante?",
+                "resposta": "No Ativo Não Circulante (realizável a longo prazo), por ser operação não usual com sócio (art. 179, II)."
               },
               "materia": [
                 {
@@ -1727,6 +1741,27 @@
                   "porque": "A igualdade mostra de onde vieram os recursos e onde estão aplicados na data do balanço.",
                   "exemplo": "Ativo de R$ 100 e passivo de R$ 60 resultam em PL de R$ 40.",
                   "cai_assim": "Dizer que o BP evidencia só obrigações ou só o resultado do exercício, esquecendo ativo e PL."
+                },
+                {
+                  "titulo": "Ativo: circulante × não circulante",
+                  "regra": "No ativo, as contas vêm em ordem decrescente de liquidez: primeiro Ativo Circulante; depois Ativo Não Circulante (realizável a longo prazo, investimentos, imobilizado e intangível).",
+                  "porque": "O art. 178 da Lei 6.404/76 agrupa as contas para mostrar a situação financeira; o art. 179 define o que entra em cada grupo.",
+                  "exemplo": "Caixa R$ 400.000 e clientes a receber em 120 dias (R$ 150.000) são Ativo Circulante; máquinas, terrenos e edificações, líquidos de depreciação, são imobilizado.",
+                  "cai_assim": "Somar máquinas, terrenos e edificações pelo valor bruto, sem subtrair a depreciação acumulada."
+                },
+                {
+                  "titulo": "Empréstimo a sócio não é circulante",
+                  "regra": "Direitos realizáveis após o término do exercício seguinte vão ao Ativo Não Circulante (realizável a longo prazo); empréstimos a sócios, diretores, acionistas ou coligadas, se não forem negócio usual, também.",
+                  "porque": "O art. 179, II, da Lei 6.404/76 põe essas operações no realizável a longo prazo, mesmo com vencimento em 12 meses, por não decorrerem da atividade operacional.",
+                  "exemplo": "Empréstimo de R$ 50.000 ao sócio, pagável em 12 meses, entra no Ativo Não Circulante — não no circulante.",
+                  "cai_assim": "Classificar o empréstimo ao sócio no Ativo Circulante só porque o prazo de 12 meses cabe no exercício seguinte."
+                },
+                {
+                  "titulo": "Cálculo do Ativo Não Circulante",
+                  "regra": "ANC = realizável a longo prazo + investimentos + imobilizado + intangível. No imobilizado, subtraia a depreciação acumulada do custo.",
+                  "porque": "A depreciação acumulada é conta redutora do ativo: reduz o valor contábil dos bens.",
+                  "exemplo": "Empréstimo 50.000 + máquinas (600.000 − 100.000) + terrenos 200.000 + edificações (800.000 − 40.000) = R$ 1.510.000.",
+                  "cai_assim": "Chegar a R$ 1.650.000, R$ 1.710.000 ou R$ 1.840.000 por somar depreciação, incluir clientes ou omitir o empréstimo ao sócio."
                 },
                 {
                   "titulo": "BP x demonstrações do período",
@@ -1765,11 +1800,11 @@
                 }
               ],
               "meu_erro": {
-                "questao": "#3900858",
-                "marquei": "D — demonstra as variações patrimoniais ocorridas no período",
-                "por_que": "D descreve movimentação do período; o Balanço Patrimonial é estático e mostra a posição patrimonial em uma data.",
-                "certa": "A — evidencia a situação patrimonial em determinada data",
-                "como_nao_cair": "Palavras-chave: 'em determinada data' ou 'fotografia' = Balanço Patrimonial; 'fluxo', 'resultado' ou 'variações do período' apontam para outra demonstração."
+                "questao": "#3851035",
+                "marquei": "D — R$ 1.840.000",
+                "por_que": "D não corresponde à soma do Ativo Não Circulante: empréstimo a sócio (50.000) + máquinas líquidas (600.000 − 100.000) + terrenos (200.000) + edificações líquidas (800.000 − 40.000) = R$ 1.510.000.",
+                "certa": "E — R$ 1.510.000",
+                "como_nao_cair": "Monte o ANC por grupo: empréstimo a sócio entra no realizável a longo prazo (mesmo em 12 meses); no imobilizado, subtraia a depreciação acumulada. Some 50 + 500 + 200 + 760 (mil) = 1.510."
               },
               "mapas": [
                 {
@@ -1801,6 +1836,49 @@
                         "Resultado (DRE)",
                         "Variações do período",
                         "Execução orçamentária"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "titulo": "Ativo: circulante × não circulante",
+                  "centro": "ATIVO: CURTO × LONGO PRAZO",
+                  "ramos": [
+                    {
+                      "titulo": "Circulante",
+                      "itens": [
+                        "Disponibilidades",
+                        "Direitos no exercício seguinte",
+                        "Caixa e clientes 120 dias"
+                      ]
+                    },
+                    {
+                      "titulo": "Não circulante",
+                      "itens": [
+                        "Realizável a longo prazo",
+                        "Investimentos",
+                        "Imobilizado",
+                        "Intangível"
+                      ]
+                    },
+                    {
+                      "titulo": "Sempre no ANC",
+                      "alerta": true,
+                      "itens": [
+                        "Empréstimo a sócio",
+                        "Diretor ou acionista",
+                        "Operação não usual",
+                        "Mesmo em 12 meses"
+                      ]
+                    },
+                    {
+                      "titulo": "Conta do ANC",
+                      "itens": [
+                        "Empréstimo a sócio: 50.000",
+                        "Máquinas: 600.000 − 100.000",
+                        "Terrenos: 200.000",
+                        "Edificações: 800.000 − 40.000",
+                        "Total: R$ 1.510.000"
                       ]
                     }
                   ]
