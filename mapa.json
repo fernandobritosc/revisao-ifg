@@ -1870,7 +1870,7 @@
               "id": "CE-7.7",
               "titulo": "Treinamento e desenvolvimento",
               "status": "em-mapeamento",
-              "questoes": 4,
+              "questoes": 5,
               "erros": 2,
               "incidencias": [
                 {
@@ -1900,15 +1900,22 @@
                   "questoes": [
                     "#3443498"
                   ]
+                },
+                {
+                  "texto": "Gestão por competências: alinhar CHA às necessidades da organização (T&D fecha as lacunas; avaliação de desempenho as identifica); ambientes interno e externo influenciam GP/T&D",
+                  "vezes": 1,
+                  "questoes": [
+                    "#3738332"
+                  ]
                 }
               ],
               "pegadinhas": [
-                "Gestão por competências é o modelo amplo (alinhar CHA aos objetivos); o curso prático para a dificuldade concreta é treinamento.",
-                "Avaliação de desempenho mede/identifica a falha — não é a medida adotada para corrigi-la com capacitação.",
+                "Gestão por competências alinha CHA às necessidades da organização; o curso/T&D é o instrumento que fecha a lacuna concreta.",
+                "Avaliação de desempenho não é punição nem incompatível com T&D: ela identifica as lacunas que o treinamento deve desenvolver.",
                 "Treinamento curto e no cargo atual; desenvolvimento médio/longo preparando para funções futuras — nunca inverter.",
-                "Desenvolvimento organizacional é mudança planejada da organização, tipicamente de longo prazo — não é o desenvolvimento pessoal.",
+                "Ambientes influenciam T&D: externo (tecnologia, normas, demandas do cidadão) e interno (cultura, clima, liderança — não só dinheiro).",
                 "Clima × cultura: valores/crenças/identidade e a 'personalidade' são cultura; clima é percepção/satisfação conjuntural e não define o caminho.",
-                "Equipe eficaz é cooperação/sinergia/coesão — não competição por promoções; e desempenho não melhora sozinho: exige ação deliberada (rotação, enriquecimento, treinamento pós-contratação)."
+                "Motivação no setor público não depende só de incentivo financeiro: estabilidade, reconhecimento e servir ao bem comum contam; equipe eficaz é cooperação, não competição."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
@@ -1919,18 +1926,21 @@
                 "CHIAVENATO, Idalberto; CHIAVENATO, Lucas; SOUSA, Aline. Recursos humanos: o capital humano das organizações. 12. ed. Barueri [SP]: Atlas, 2025 — treinamento de curto prazo citado na resolução",
                 "Questão #3840565 — Instituto AOCP 2026; prazos de treinamento e desenvolvimento",
                 "RIBAS, Andréia; SALIM, Cassiano. Gestão de Pessoas para Concursos. 3. ed. São Paulo: Alumnus, 2015 — remuneração por habilidades/multi-habilidades e rotação de cargos (citado na resolução)",
-                "Questão #3443498 — QUADRIX 2025; treinar em diferentes áreas e requalificação contínua"
+                "Questão #3443498 — QUADRIX 2025; treinar em diferentes áreas e requalificação contínua",
+                "SOBRAL; PECI — fatores ambientais influenciam o processo de ARH (citado na resolução da questão)",
+                "Questão #3738332 — Instituto AOCP 2025; gestão por competências e avaliação de desempenho"
               ],
               "formato": 2,
               "materia": [
                 {
                   "titulo": "Treinamento: capacitar quem já está na casa",
-                  "regra": "Treinamento é o processo de aprendizagem para desenvolver conhecimentos, habilidades e atitudes (CHA) necessários ao desempenho, diante de necessidade imediata e específica — ex.: dificuldade dos servidores com um novo sistema.",
-                  "porque": "O problema já foi identificado (uso do novo sistema); falta capacitar quem já está no quadro. Avaliar identifica a falha; treinar é a ação posterior que a corrige.",
-                  "exemplo": "Servidores não usam o sistema acadêmico novo → instituição oferece curso prático do sistema. Isso é treinamento, não atração de candidatos.",
-                  "cai_assim": "Banca troca pelo modelo amplo (gestão por competências), pelo diagnóstico (avaliação de desempenho) ou por atração de vagas (recrutamento).",
+                  "regra": "Treinamento desenvolve CHA para o desempenho diante de lacunas imediatas (ex.: novo sistema). Na gestão por competências, os CHA são alinhados às necessidades da organização — e o T&D fecha as lacunas.",
+                  "porque": "A avaliação de desempenho é fonte das lacunas (compatível com T&D, não punição); ambientes interno (cultura, clima, liderança, recursos) e externo (tecnologia, normas, demandas do cidadão) influenciam GP/T&D.",
+                  "exemplo": "Falhas de comunicação/empatia e de uso do protocolo digital → programa T&D por competências com avaliação acompanhando resultados.",
+                  "cai_assim": "Dizer que ambiente externo não interfere, que avaliação é só punição/incompatível com T&D, ou que motivação depende só de dinheiro.",
                   "incidencias": [
-                    "#4013479"
+                    "#4013479",
+                    "#3738332"
                   ]
                 },
                 {
@@ -2000,6 +2010,14 @@
                 {
                   "pergunta": "Em remuneração por multi-habilidades, o salário sobe por quê?",
                   "resposta": "Pela aquisição de novos conhecimentos para funções inter-relacionadas — remunera-se a pessoa/habilidade, não o cargo."
+                },
+                {
+                  "pergunta": "O que a gestão por competências alinha?",
+                  "resposta": "Os CHA (conhecimentos, habilidades e atitudes) dos servidores às necessidades da organização; o T&D fecha as lacunas."
+                },
+                {
+                  "pergunta": "A avaliação de desempenho é compatível com T&D?",
+                  "resposta": "Sim: ela identifica as lacunas/necessidades de capacitação — não serve só para punir."
                 }
               ],
               "meu_erro": {
