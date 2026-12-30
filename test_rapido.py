@@ -561,6 +561,16 @@ def teste_formato2(html_gerado: str) -> None:
     checar(mat75.count("freq-badge freq-media") == 2 and "2×</span>" in mat75,
            "CE-7.5: blocos que subiram mostram o selo de 2x")
 
+    # wizard: toda ficha com conteúdo tem rodapé Voltar/Continuar; tokens novos no CSS
+    checar(
+        html_gerado.count('class="wizard-nav"') == html_gerado.count('<div class="cartao">'),
+        "toda ficha tem o rodapé do wizard (Voltar/Continuar)",
+    )
+    checar(
+        "--muted:#5B6B82" in html_gerado and "body.tem-selecao .app-tabs{display:none" in html_gerado,
+        "tokens novos ativos e app-tabs escondidas só com ficha aberta",
+    )
+
 
 # ---------------------------------------------------------------- extra
 

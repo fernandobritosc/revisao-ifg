@@ -926,9 +926,16 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     nota = node.get("notas") or node.get("nota")
     nota_html = f'<p class="nota"><strong>Edital:</strong> {_negrito(nota)}</p>' if nota else ""
 
+    wizard_html = (
+        '<div class="wizard-nav">'
+        '<button type="button" class="wizard-btn wizard-prev">Voltar</button>'
+        '<span class="wizard-status" aria-live="polite"></span>'
+        '<button type="button" class="wizard-btn wizard-next primario">Continuar</button>'
+        '</div>'
+    )
     return (
         '<div class="cartao">'
-        f'{hero}{modos}{navegacao}{"".join(secoes)}{nota_html}'
+        f'{hero}{modos}{navegacao}{"".join(secoes)}{wizard_html}{nota_html}'
         '</div>'
     )
 
@@ -1397,13 +1404,14 @@ html.modo-escuro .topic-link.active{background:rgba(59,130,246,.2);color:#bfdbfe
    filtros/seleção continuam os mesmos de antes.
    ============================================================ */
 :root{
-  --bg:#f7f6f2;--card:#fff;--ink:#123047;--text2:#486073;--muted:#718294;
-  --line:#e5e7e4;--shadow:0 1px 2px rgba(18,48,71,.04),0 10px 26px rgba(18,48,71,.06);--r:14px;
-  --teal:#1f6f69;--teal-soft:#e7f3f1;--amber:#bd7618;--amber-soft:#fff3da;
-  --blue:#3b6ea8;--blue-soft:#e9f1fb;--red:#a2453c;--red-soft:#fbeeeb;
-  --navy:#102b3f;--navy-2:#173a52;--serif:Georgia,"Times New Roman",serif;
+  --bg:#F6F7F9;--card:#fff;--ink:#14213D;--text2:#3D4E6B;--muted:#5B6B82;
+  --line:#D8DEE9;--shadow:0 1px 2px rgba(20,33,61,.05),0 12px 32px rgba(20,33,61,.08);--r:14px;
+  --teal:#0F766E;--teal-soft:#E0F5F0;--amber:#92400E;--amber-soft:#FEF3C7;
+  --blue:#1D6FB8;--blue-soft:#E8F2FC;--red:#B91C1C;--red-soft:#FDECEC;
+  --navy:#14213D;--navy-2:#1D3357;--serif:Georgia,"Times New Roman",serif;
 }
-html.modo-escuro{--bg:#101821;--card:#182531;--ink:#e9eef5;--text2:#b9c8d7;--muted:#8fa2b5;--line:#2a3948}
+html.modo-escuro{--bg:#0D1420;--card:#16202E;--ink:#EDF2F8;--text2:#B9C8DC;--muted:#93A5BC;--line:#2A3948;
+  --teal:#2DD4BF;--teal-soft:#0B2E2A;--amber:#FCD34D;--amber-soft:#3A2A12;--blue:#7DB8EC;--blue-soft:#123049;--red:#FCA5A5;--red-soft:#3A1D1D}
 html.modo-escuro .app-header,html.modo-escuro .topic-hero,html.modo-escuro .lesson-card,
 html.modo-escuro .inc-card,html.modo-escuro .notice,html.modo-escuro .recall{background:#182531}
 html.modo-escuro .study-board{background:#0c1d2b}
@@ -1763,6 +1771,47 @@ html.modo-escuro #visao-geral .topic-status.ready{color:#6fc7bd}
 }
 @media print{.app-header,.topic-nav,.topic-mode,.breadcrumb{display:none!important}
   #conteudo .topico{display:block!important}.topic-hero{border:1px solid #999}}
+
+/* Redesenho wizard — escopo global das fichas (aprovado no piloto do CE-7.5).
+   Tokens: papel neutro, tinta-caneta, carimbo âmbar de incidência, teal de ação.
+   Sem eyebrows em caixa alta, stepper numerado (sequência real de estudo),
+   alvos >=44px, texto >=12px, tabular-nums. */
+.cartao{--p-ink:#14213D;--p-teal:#0F766E;--p-teal-bg:#CCFBF1;--p-amber:#92400E;--p-amber-bg:#FEF3C7;--p-line:#D8DEE9;color:var(--p-ink)}
+body.tem-selecao .app-tabs{display:none!important}
+.cartao .topic-mode{display:none}
+.cartao .topic-hero{border:1px solid var(--p-line);border-radius:18px;box-shadow:0 12px 32px rgba(20,33,61,.10);padding:1.6rem 1.7rem;background:#fff}
+.cartao .hero-kicker{display:none}
+.cartao .hero-code{background:var(--p-ink);color:#fff;font-size:.8rem;padding:.35rem .65rem;border-radius:999px;letter-spacing:0}
+.cartao .topic-hero h2{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;font-size:clamp(1.7rem,3vw,2.4rem);color:var(--p-ink);letter-spacing:-.02em}
+.cartao .hero-desc{color:#3D4E6B;font-size:1rem;max-width:65ch}
+.cartao .hero-stat{font-size:.9rem;min-height:44px;align-items:center;border:1px solid var(--p-line);background:#fff;border-radius:10px;padding:.55rem .8rem}
+.cartao .hero-stat b{font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--p-ink)}
+.cartao .hero-stat.destaque{background:var(--p-amber-bg);border-color:#D97706;color:var(--p-amber);font-weight:700}
+.cartao .hero-stat.destaque b{color:var(--p-amber)}
+.cartao .topic-nav{counter-reset:passo;border-bottom:2px solid var(--p-line);overflow-x:visible;flex-wrap:wrap}
+.cartao .topic-section-link{counter-increment:passo;min-height:44px;display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1rem;border:1.5px solid var(--p-line);border-radius:999px;font-size:.95rem;font-weight:650;color:var(--p-ink);background:#fff}
+.cartao .topic-section-link::before{content:counter(passo);width:24px;height:24px;border-radius:50%;background:var(--p-teal-bg);color:var(--p-teal);display:grid;place-items:center;font-size:.8rem;font-weight:800;font-variant-numeric:tabular-nums}
+.cartao .topic-section-link.ativo{background:var(--p-ink);color:#fff;border-color:var(--p-ink)}
+.cartao .topic-section-link.ativo::before{background:#fff;color:var(--p-ink)}
+.cartao .eyebrow{display:none}
+.cartao .section-head h3{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:750;color:var(--p-ink)}
+.cartao .section-head p{color:#3D4E6B;font-size:.95rem}
+.cartao .lesson-card{border:1px solid var(--p-line);border-radius:16px;background:#fff}
+.cartao .lesson-list .lesson-card:first-child{border-left:8px solid #D97706}
+.cartao .lesson-card h3{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:750;font-size:1.15rem;color:var(--p-ink)}
+.cartao .lesson-copy p{font-size:.95rem;color:#24344E}
+.cartao .freq-badge{background:var(--p-amber-bg);color:var(--p-amber);border:1.5px solid #D97706;font-size:.9rem;font-weight:800;padding:.35rem .65rem;border-radius:999px;font-variant-numeric:tabular-nums}
+.cartao .recall-label{letter-spacing:0;text-transform:none;font-size:.85rem}
+.cartao .reveal{min-height:44px;padding:.55rem 1.1rem}
+/* Wizard (piloto C): uma etapa por vez, progresso e Voltar/Continuar no rodapé. */
+.cartao .topic-nav{flex-wrap:nowrap}
+.cartao .topic-section-link{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:.5rem .25rem;font-size:.85rem;white-space:normal;line-height:1.15}
+.cartao .view-section{min-height:45vh}
+.cartao .wizard-nav{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:.8rem;background:#fff;border-top:2px solid var(--p-line);padding:.8rem .2rem;margin-top:1.2rem}
+.cartao .wizard-btn{min-height:48px;padding:.6rem 1.4rem;border-radius:999px;border:1.5px solid var(--p-line);background:#fff;color:var(--p-ink);font-weight:700;font-size:1rem;cursor:pointer}
+.cartao .wizard-btn:disabled{opacity:.35;cursor:default}
+.cartao .wizard-btn.primario{background:var(--p-ink);color:#fff;border-color:var(--p-ink);margin-left:auto}
+.cartao .wizard-status{margin:0 auto;font-weight:700;color:#3D4E6B;font-variant-numeric:tabular-nums;font-size:.95rem}
 """
 
 
@@ -1880,6 +1929,11 @@ function selecionarAssunto(id, atualizarHash = true, voltarTopo = true) {
     history.replaceState(null, '', `#${encodeURIComponent(assuntoSelecionado)}${secao ? '/' + secao : ''}`);
     sincronizarUrl();
   }
+  const chavePadrao = secaoPadrao(alvo);
+  const linkPadrao = chavePadrao
+    ? alvo.querySelector(`.topic-section-link[data-section-target^="sec-${chavePadrao}-"]`)
+    : null;
+  if (linkPadrao) ativarSecao(linkPadrao.dataset.sectionTarget, false);
   if (voltarTopo) window.scrollTo({top: 0, behavior: 'smooth'});
   return true;
 }
@@ -1979,6 +2033,16 @@ function ativarSecao(target, rolar = true) {
     const modo = m.dataset.mode;
     m.classList.toggle('ativo', modo === 'incidencias' ? target.includes('incidencias') : !target.includes('incidencias'));
   });
+  const wiz = cartao.querySelector('.wizard-nav');
+  if (wiz) {
+    const links = [...cartao.querySelectorAll('.topic-section-link')];
+    const iWizard = links.findIndex(b => b.dataset.sectionTarget === target);
+    if (iWizard >= 0) {
+      wiz.querySelector('.wizard-status').textContent = `Etapa ${iWizard + 1} de ${links.length}`;
+      wiz.querySelector('.wizard-prev').disabled = iWizard <= 0;
+      wiz.querySelector('.wizard-next').textContent = iWizard === links.length - 1 ? 'Concluir' : 'Continuar';
+    }
+  }
   if (assuntoSelecionado && alvo.closest('.topico')?.classList.contains('selecionado')) {
     const chave = ['materia', 'decore', 'questoes', 'pegadinhas', 'incidencias', 'fontes']
       .find(k => target.includes('sec-' + k + '-'));
@@ -1989,6 +2053,21 @@ function ativarSecao(target, rolar = true) {
 }
 document.querySelectorAll('.topic-section-link').forEach(botao => {
   botao.addEventListener('click', () => ativarSecao(botao.dataset.sectionTarget));
+});
+document.querySelectorAll('.cartao .wizard-prev,.cartao .wizard-next').forEach(botao => {
+  botao.addEventListener('click', () => {
+    const cartao = botao.closest('.cartao');
+    const links = [...(cartao?.querySelectorAll('.topic-section-link') || [])];
+    const atual = links.findIndex(b => b.classList.contains('ativo'));
+    if (atual < 0) return;
+    if (botao.classList.contains('wizard-prev')) {
+      if (atual > 0) ativarSecao(links[atual - 1].dataset.sectionTarget);
+    } else if (atual === links.length - 1) {
+      mostrarVisaoGeral();
+    } else {
+      ativarSecao(links[atual + 1].dataset.sectionTarget);
+    }
+  });
 });
 document.querySelectorAll('.mode-tab').forEach(botao => {
   botao.addEventListener('click', () => {

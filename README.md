@@ -43,7 +43,7 @@ A hierarquia espelha o **Anexo III** do edital: `1`, `1.1`, `1.1.1`. O edital pu
 
 Ao abrir a página, ela sempre começa no **Mapa de revisão** (visão geral), mesmo que a URL traga um `#assunto`. Nessa visão, cada matéria tem um botão **Ver assuntos**: só a matéria clicada abre, num índice central logo abaixo.
 
-Ao escolher um assunto, a ficha ocupa o painel central com um cartão-herói (título, métricas). No formato 2 são **cinco seções navegáveis**: **Matéria**, **Questões**, **Pegadinhas**, **Onde já caiu** e **Fontes**. A aba Matéria ordena os blocos pela incidência (maior primeiro; empate mantém a ordem editorial) e marca com `2×`/`3×` os blocos que subiram; o "Seu último erro" fica no topo de Questões e o teste rápido, no fim da Matéria. Os cards legados ainda mostram a seção **Como decorar** até serem convertidos. O breadcrumb no topo é clicável: "Mapa de revisão" volta à visão geral e o segundo nível abre a matéria do assunto no índice.
+Ao escolher um assunto, a ficha ocupa o painel central e vira um **wizard em etapas numeradas** (uma por vez, com Voltar/Continuar no rodapé e `Etapa X de N`): **1 Matéria · 2 Questões · 3 Pegadinhas · 4 Onde já caiu · 5 Fontes** no formato 2; o legado inclui **Como decorar** como etapa 2. A etapa Matéria ordena os blocos pela incidência (maior primeiro; empate mantém a ordem editorial) e marca com `2×`/`3×` os blocos que subiram; o "Seu último erro" fica no topo de Questões e o teste rápido, no fim da Matéria. Reabrir um assunto volta à primeira etapa. O breadcrumb no topo é clicável: "Mapa de revisão" volta à visão geral e o segundo nível abre a matéria do assunto no índice.
 
 A lateral reúne o resumo "ESTE TÓPICO", busca, filtros e ações. O botão **« Recolher** a remove durante a leitura (o painel vai de 511px para 797px em 1440px); o botão **»** no cabeçalho a traz de volta, e a preferência fica salva. Em telas estreitas, um menu móvel "☰ Matérias e assuntos" faz esse papel.
 
@@ -67,7 +67,7 @@ Sem dependências externas. Python 3.10+.
 
 ## Memória (TDH)
 
-No formato 2, a memória fica dentro do fluxo: o **teste rápido** (pergunta com resposta oculta até clicar em "Revelar resposta") fecha a Matéria, o **Seu último erro** abre a aba Questões e a matéria ordena os blocos pela incidência. Os cards legados mantêm a seção **Como decorar**, com âncoras **CHAVE** (conceito-âncora), **TRUQUE** (sigla ou regra mnemônica) e **ERRO CLÁSSICO** (pegadinha principal), até serem convertidos.
+No formato 2, a memória fica dentro do fluxo: o **teste rápido** (pergunta com resposta oculta até clicar em "Revelar resposta") fecha a etapa Matéria, o **Seu último erro** abre a etapa Questões e a matéria ordena os blocos pela incidência. Os cards legados mantêm a etapa **Como decorar**, com âncoras **CHAVE** (conceito-âncora), **TRUQUE** (sigla ou regra mnemônica) e **ERRO CLÁSSICO** (pegadinha principal), até serem convertidos.
 
 O botão **⚡ Revisão rápida (3+ vezes)** filtra só o que caiu 3 ou mais vezes, abre esses cards e esconde tudo que não é âncora. O botão **⚠ Meus erros** mostra só os assuntos com erros e marca as questões erradas em vermelho.
 

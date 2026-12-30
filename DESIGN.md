@@ -10,17 +10,17 @@ Redesign aprovado pelo usuário a partir de capturas de um protótipo. A página
 
 | Papel | Valor |
 |---|---|
-| Fundo | `#f7f6f2` (bege-quente) |
+| Fundo | `#F6F7F9` (papel neutro frio) |
 | Superfície | `#ffffff` |
-| Tinta principal | `#123047` (azul-marinho) |
-| Texto de apoio | `#486073` |
-| Muted | `#718294` |
-| Borda | `#e5e7e4` |
-| Ação / seleção | `#1f6f69` (teal) |
-| Atenção / incidência alta | `#bd7618` (âmbar) |
-| Incidência média | `#3b6ea8` (azul) |
-| Incidência baixa | `#718294` (cinza) |
-| Placa de memorização | `#102b3f` (navy) |
+| Tinta principal | `#14213D` (tinta-caneta) |
+| Texto de apoio | `#3D4E6B` |
+| Muted | `#5B6B82` (≥4,5:1 sobre fundo e card) |
+| Borda | `#D8DEE9` |
+| Ação / seleção | `#0F766E` (teal, ≥4,5:1) |
+| Atenção / incidência alta (`N×` carimbo) | `#92400E` sobre `#FEF3C7` |
+| Incidência média | `#1D6FB8` (azul) |
+| Incidência baixa | `#5B6B82` (cinza) |
+| Placa de memorização | `#14213D` (navy) |
 | Raio | `14px` (cartões), `8–10px` (botões) |
 | Sombra | `0 1px 2px rgba(18,48,71,.04), 0 10px 26px rgba(18,48,71,.06)` |
 
@@ -40,7 +40,8 @@ Redesign aprovado pelo usuário a partir de capturas de um protótipo. A página
 - `topic-pulse`: resumo do tópico na lateral (questões, erros, padrões, incidência máxima) e CTA "Fazer uma revisão rápida".
 - `topic-hero`: código, kicker, título serif, descrição e quatro stat chips.
 - `topic-mode`: abas "1 · Estudar tópico" e "2 · Analisar incidências".
-- `topic-nav`: no formato 2, cinco seções — Matéria, Questões, Pegadinhas, Onde já caiu, Fontes; o legado ainda inclui Como decorar. Uma visível por vez.
+- `topic-nav` (wizard): etapas numeradas em segmentos iguais — formato 2: 1 Matéria · 2 Questões · 3 Pegadinhas · 4 Onde já caiu · 5 Fontes; o legado inclui Como decorar como etapa 2 (6 no total). Uma visível por vez; reabrir o assunto volta à etapa inicial (`#ASSUNTO/SECAO`).
+- `wizard-nav`: rodapé fixo da ficha com Voltar · `Etapa X de N` · Continuar (última etapa vira `Concluir` e volta à visão geral). Substitui `app-tabs`/`topic-mode` dentro da ficha (eles somem com assunto aberto).
 - `study-board`: placa navy com o "Seu último erro" (topo de Questões no formato 2) ou âncoras de memorização (legado).
 - `notice`: aviso âmbar (armadilhas) e azul (rastreabilidade).
 - `recall`: teste rápido com resposta oculta até "Revelar resposta"; fecha a Matéria no formato 2 e fica em Como decorar no legado.
