@@ -61,6 +61,7 @@ A hierarquia espelha o edital: `CC-1.1`, `CC-2.3`, `CE-7.5` etc. O edital pulou 
 2. **Gravar o bruto**: acrescente uma linha em `questoes.jsonl` com o texto completo que o usuário colou (`bruto`), mais `id`, `assunto`, `banca`, `ano`, `cargo`, `acerto`, e — quando existirem — `resposta_dada` e `gabarito`. Sem cortes.
    O formato é **um só** (ver §6.1): os dois campos de letra podem ser `null`, mas devem existir na linha. Rode `python normalizar_jsonl.py` depois de acrescentar: ele padroniza a ordem dos campos, cria os `null` que faltarem e falha se houver `id` duplicado. **Nunca edite o campo `bruto` com esse script** — ele não toca no conteúdo, só no formato.
 3. **Classificar**: escolha o nó do edital (`id` no `mapa.json`). Se não houver nó adequado, crie um com numeração coerente e avise.
+   Ao iniciar o envio de questões, o usuário declara a matéria/assunto da sessão (ex.: "só Treinamento e Desenvolvimento") — use como contexto inicial de classificação das próximas questões, sem re-perguntar a cada uma. Se uma questão claramente for de outro assunto, sinalize antes de gravar em vez de forçar no nó declarado.
 **Assunto novo** (sem card): siga os mesmos passos e já crie o card no formato 2.
 
 4. **Comparar o núcleo** com as `incidencias` existentes do nó:
