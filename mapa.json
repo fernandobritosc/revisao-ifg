@@ -1558,7 +1558,65 @@
             },
             {
               "id": "CE-7.2",
-              "titulo": "Relações humanas no trabalho"
+              "titulo": "Relações humanas no trabalho",
+              "status": "em-mapeamento",
+              "questoes": 1,
+              "erros": 1,
+              "incidencias": [
+                {
+                  "texto": "Clima organizacional: percepção compartilhada dos membros sobre o ambiente, expressa pelo grau de satisfação (liderança, comunicação, condições, reconhecimento) — conjuntural/perceptivo, não a cultura (valores/crenças/normas duradouros)",
+                  "vezes": 1,
+                  "questoes": [
+                    "#3840551"
+                  ]
+                }
+              ],
+              "pegadinhas": [
+                "'Conjunto de valores, crenças e normas que dão identidade' é cultura organizacional, não clima.",
+                "'Personalidade da organização' é metáfora da cultura; clima é mais superficial/transitório, como o 'estado de humor'.",
+                "Clima não define caminho: ele reflete como percebem o caminho; quem orienta é a cultura.",
+                "Poder, normas e sentimentos grupais são elementos da cultura — o clima é a percepção sobre eles, não composto por eles."
+              ],
+              "questoes_lista": [],
+              "fora_do_resumo": [],
+              "fontes": [
+                "CHIAVENATO, Idalberto. Comportamento organizacional: a dinâmica do sucesso das organizações. 4. ed. [3ª Reimp.] São Paulo: Atlas, 2025 — definição de clima organizacional citada na resolução",
+                "Questão #3840551 — Instituto AOCP 2026; clima organizacional x cultura organizacional"
+              ],
+              "formato": 2,
+              "perguntas": [
+                {
+                  "pergunta": "O que indica o clima organizacional?",
+                  "resposta": "O grau de satisfação dos membros em relação a liderança, comunicação, condições, reconhecimento e desenvolvimento."
+                },
+                {
+                  "pergunta": "'Valores e crenças que dão identidade' é clima ou cultura?",
+                  "resposta": "Cultura organizacional: elementos profundos, estáveis, que orientam o comportamento coletivo."
+                },
+                {
+                  "pergunta": "Clima é duradouro como a cultura?",
+                  "resposta": "Não: clima é perceptivo e conjuntural (termômetro do momento); cultura é profunda e estável no tempo."
+                }
+              ],
+              "meu_erro": {
+                "questao": "#3840551",
+                "marquei": "C — clima fornece senso de identidade e indica o caminho/postura diante dos desafios",
+                "por_que": "Isso é função da cultura (normativa/orientadora). Clima não define o caminho: é a percepção dos membros sobre o ambiente, pelo grau de satisfação.",
+                "certa": "B — clima indica o grau de satisfação dos membros em relação a diferentes aspectos",
+                "como_nao_cair": "Viu 'identidade/valores/personalidade' = cultura. Viu 'satisfação/percepção dos membros' = clima."
+              },
+              "materia": [
+                {
+                  "titulo": "Clima × cultura: percepção × essência",
+                  "regra": "Clima é a percepção dos membros sobre o ambiente — grau de satisfação com liderança, comunicação, condições, reconhecimento e desenvolvimento. Cultura são valores, crenças e normas compartilhados que dão identidade.",
+                  "porque": "Clima é conjuntural (termômetro do momento); cultura é profunda e estável. 'Personalidade da organização' e 'senso de identidade/caminho' são metáforas da cultura, não do clima.",
+                  "exemplo": "Satisfação baixa com a chefia numa pesquisa = clima ruim naquele momento. Valores de meritocracia internalizados por anos = cultura.",
+                  "cai_assim": "Alternativa descreve valores/crenças/'personalidade' como se fosse clima, ou diz que clima define o caminho (a cultura orienta; o clima percebe).",
+                  "incidencias": [
+                    "#3840551"
+                  ]
+                }
+              ]
             },
             {
               "id": "CE-7.3",
