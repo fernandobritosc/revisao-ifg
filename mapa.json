@@ -1558,65 +1558,7 @@
             },
             {
               "id": "CE-7.2",
-              "titulo": "Relações humanas no trabalho",
-              "status": "em-mapeamento",
-              "questoes": 1,
-              "erros": 1,
-              "incidencias": [
-                {
-                  "texto": "Clima organizacional: percepção compartilhada dos membros sobre o ambiente, expressa pelo grau de satisfação (liderança, comunicação, condições, reconhecimento) — conjuntural/perceptivo, não a cultura (valores/crenças/normas duradouros)",
-                  "vezes": 1,
-                  "questoes": [
-                    "#3840551"
-                  ]
-                }
-              ],
-              "pegadinhas": [
-                "'Conjunto de valores, crenças e normas que dão identidade' é cultura organizacional, não clima.",
-                "'Personalidade da organização' é metáfora da cultura; clima é mais superficial/transitório, como o 'estado de humor'.",
-                "Clima não define caminho: ele reflete como percebem o caminho; quem orienta é a cultura.",
-                "Poder, normas e sentimentos grupais são elementos da cultura — o clima é a percepção sobre eles, não composto por eles."
-              ],
-              "questoes_lista": [],
-              "fora_do_resumo": [],
-              "fontes": [
-                "CHIAVENATO, Idalberto. Comportamento organizacional: a dinâmica do sucesso das organizações. 4. ed. [3ª Reimp.] São Paulo: Atlas, 2025 — definição de clima organizacional citada na resolução",
-                "Questão #3840551 — Instituto AOCP 2026; clima organizacional x cultura organizacional"
-              ],
-              "formato": 2,
-              "perguntas": [
-                {
-                  "pergunta": "O que indica o clima organizacional?",
-                  "resposta": "O grau de satisfação dos membros em relação a liderança, comunicação, condições, reconhecimento e desenvolvimento."
-                },
-                {
-                  "pergunta": "'Valores e crenças que dão identidade' é clima ou cultura?",
-                  "resposta": "Cultura organizacional: elementos profundos, estáveis, que orientam o comportamento coletivo."
-                },
-                {
-                  "pergunta": "Clima é duradouro como a cultura?",
-                  "resposta": "Não: clima é perceptivo e conjuntural (termômetro do momento); cultura é profunda e estável no tempo."
-                }
-              ],
-              "meu_erro": {
-                "questao": "#3840551",
-                "marquei": "C — clima fornece senso de identidade e indica o caminho/postura diante dos desafios",
-                "por_que": "Isso é função da cultura (normativa/orientadora). Clima não define o caminho: é a percepção dos membros sobre o ambiente, pelo grau de satisfação.",
-                "certa": "B — clima indica o grau de satisfação dos membros em relação a diferentes aspectos",
-                "como_nao_cair": "Viu 'identidade/valores/personalidade' = cultura. Viu 'satisfação/percepção dos membros' = clima."
-              },
-              "materia": [
-                {
-                  "titulo": "Clima × cultura: percepção × essência",
-                  "regra": "Clima é a percepção dos membros sobre o ambiente — grau de satisfação com liderança, comunicação, condições, reconhecimento e desenvolvimento. Cultura são valores, crenças e normas compartilhados que dão identidade.",
-                  "porque": "Clima é conjuntural (termômetro do momento); cultura é profunda e estável. 'Personalidade da organização' e 'senso de identidade/caminho' são metáforas da cultura, não do clima.",
-                  "exemplo": "Satisfação baixa com a chefia numa pesquisa = clima ruim naquele momento. Valores de meritocracia internalizados por anos = cultura.",
-                  "cai_assim": "Alternativa descreve valores/crenças/'personalidade' como se fosse clima, ou diz que clima define o caminho (a cultura orienta; o clima percebe).",
-                  "incidencias": [
-                    "#3840551"
-                  ]
-                }
-              ]
+              "titulo": "Relações humanas no trabalho"
             },
             {
               "id": "CE-7.3",
@@ -1928,8 +1870,8 @@
               "id": "CE-7.7",
               "titulo": "Treinamento e desenvolvimento",
               "status": "em-mapeamento",
-              "questoes": 1,
-              "erros": 0,
+              "questoes": 2,
+              "erros": 1,
               "incidencias": [
                 {
                   "texto": "Treinamento: cursos práticos para desenvolver conhecimentos, habilidades e atitudes diante de necessidade imediata e específica (dificuldade com novo sistema acadêmico)",
@@ -1937,18 +1879,29 @@
                   "questoes": [
                     "#4013479"
                   ]
+                },
+                {
+                  "texto": "Clima organizacional: percepção compartilhada dos membros sobre o ambiente, expressa pelo grau de satisfação (liderança, comunicação, condições, reconhecimento) — conjuntural/perceptivo, não a cultura (valores/crenças/normas duradouros)",
+                  "vezes": 1,
+                  "questoes": [
+                    "#3840551"
+                  ]
                 }
               ],
               "pegadinhas": [
                 "Gestão por competências é o modelo amplo (alinhar CHA aos objetivos); o curso prático para a dificuldade concreta é treinamento.",
                 "Avaliação de desempenho mede/identifica a falha — não é a medida adotada para corrigi-la com capacitação.",
                 "Recrutamento atrai candidatos para vagas; aqui quem recebe o curso já é servidor da casa.",
-                "Desenho de cargos redefine atribuições do cargo; o enunciado não muda função nenhuma, só capacita."
+                "Clima × cultura: 'valores, crenças e normas que dão identidade' é cultura, não clima.",
+                "'Personalidade da organização' é metáfora da cultura; clima é superficial/transitório, como o 'estado de humor'.",
+                "Clima não define caminho: ele reflete como percebem o caminho; quem orienta é a cultura."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
               "fontes": [
-                "Questão #4013479 — Instituto AOCP 2026; treinamento como resposta a dificuldade específica com novo sistema"
+                "Questão #4013479 — Instituto AOCP 2026; treinamento como resposta a dificuldade específica com novo sistema",
+                "CHIAVENATO, Idalberto. Comportamento organizacional: a dinâmica do sucesso das organizações. 4. ed. [3ª Reimp.] São Paulo: Atlas, 2025 — definição de clima organizacional citada na resolução",
+                "Questão #3840551 — Instituto AOCP 2026; clima organizacional x cultura organizacional"
               ],
               "formato": 2,
               "materia": [
@@ -1961,6 +1914,16 @@
                   "incidencias": [
                     "#4013479"
                   ]
+                },
+                {
+                  "titulo": "Clima × cultura: percepção × essência",
+                  "regra": "Clima é a percepção dos membros sobre o ambiente — grau de satisfação com liderança, comunicação, condições, reconhecimento e desenvolvimento. Cultura são valores, crenças e normas compartilhados que dão identidade.",
+                  "porque": "Clima é conjuntural (termômetro do momento); cultura é profunda e estável. 'Personalidade da organização' e 'senso de identidade/caminho' são metáforas da cultura, não do clima.",
+                  "exemplo": "Satisfação baixa com a chefia numa pesquisa = clima ruim naquele momento. Valores de meritocracia internalizados por anos = cultura.",
+                  "cai_assim": "Alternativa descreve valores/crenças/'personalidade' como se fosse clima, ou diz que clima define o caminho (a cultura orienta; o clima percebe).",
+                  "incidencias": [
+                    "#3840551"
+                  ]
                 }
               ],
               "perguntas": [
@@ -1971,8 +1934,27 @@
                 {
                   "pergunta": "Curso prático para novo sistema é gestão por competências ou treinamento?",
                   "resposta": "Treinamento: ação concreta de capacitação diante de necessidade específica; gestão por competências é o modelo amplo."
+                },
+                {
+                  "pergunta": "O que indica o clima organizacional?",
+                  "resposta": "O grau de satisfação dos membros em relação a liderança, comunicação, condições, reconhecimento e desenvolvimento."
+                },
+                {
+                  "pergunta": "'Valores e crenças que dão identidade' é clima ou cultura?",
+                  "resposta": "Cultura organizacional: elementos profundos, estáveis, que orientam o comportamento coletivo."
+                },
+                {
+                  "pergunta": "Clima é duradouro como a cultura?",
+                  "resposta": "Não: clima é perceptivo e conjuntural (termômetro do momento); cultura é profunda e estável no tempo."
                 }
-              ]
+              ],
+              "meu_erro": {
+                "questao": "#3840551",
+                "marquei": "C — clima fornece senso de identidade e indica o caminho/postura diante dos desafios",
+                "por_que": "Isso é função da cultura (normativa/orientadora). Clima não define o caminho: é a percepção dos membros sobre o ambiente, pelo grau de satisfação.",
+                "certa": "B — clima indica o grau de satisfação dos membros em relação a diferentes aspectos",
+                "como_nao_cair": "Viu 'identidade/valores/personalidade' = cultura. Viu 'satisfação/percepção dos membros' = clima."
+              }
             },
             {
               "id": "CE-7.8",
