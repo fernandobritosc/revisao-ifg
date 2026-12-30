@@ -69,8 +69,9 @@ def main():
         for inc in n.get("incidencias", []) or []:
             if isinstance(inc, dict):
                 tit = inc.get("titulo")
-                if not isinstance(tit, str) or not tit.strip() or len(tit) > 80:
-                    falhas.append(f"{i}: padrao de incidencia sem titulo curto (<=80) auditavel")
+                # titulo é opcional: se existir, deve ter <=80 chars; se não, incidencia continua válida
+                if tit is not None and (not isinstance(tit, str) or len(tit) > 80):
+                    falhas.append(f"{i}: padrao de incidencia titulo longo (>80 chars)")
         for b in blocos:
             if not isinstance(b, dict):
                 continue

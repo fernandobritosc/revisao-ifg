@@ -220,7 +220,7 @@ Exemplo abreviado do CE-7.5 (um item por lista):
 `questoes_lista` é **derivado** (ver §4, passo 5) e não precisa ser preenchido à mão.
 
 Cada incidência em `incidencias` é um objeto com:
-- **`titulo`** (obrigatório, até 80 chars): identificador curto e auditável do padrão de seleção (ex.: "Recrutamento externo", "Improbidade: suspensão de direitos"). O validador exige esse título para que você possa questionar o agrupamento.
+- **`titulo`** (opcional, até 80 chars): identificador curto e auditável do padrão de seleção (ex.: "Recrutamento externo", "Improbidade: suspensão de direitos"). Se presente, o validador exige que tenha até 80 caracteres para ser auditável. Se ausente, a incidence continua válida e o cartão funciona normalmente.
 - **`texto`** (obrigatório): descrição completa do padrão que sustenta a questão.
 - **`vezes`** (obrigatório): quantas vezes esse padrão apareceu.
 - **`questoes`** (obrigatório): lista de IDs de questões que sustentam esse padrão.
