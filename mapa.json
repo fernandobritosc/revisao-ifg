@@ -1870,7 +1870,7 @@
               "id": "CE-7.7",
               "titulo": "Treinamento e desenvolvimento",
               "status": "em-mapeamento",
-              "questoes": 5,
+              "questoes": 6,
               "erros": 2,
               "incidencias": [
                 {
@@ -1907,6 +1907,13 @@
                   "questoes": [
                     "#3738332"
                   ]
+                },
+                {
+                  "texto": "Resistência à mudança na implantação de novas tecnologias: educação e comunicação (canal aberto), participação e apoio com treinamento em novas habilidades, pesquisa-ação — adaptar o T&D às necessidades reais; coerção é último recurso",
+                  "vezes": 1,
+                  "questoes": [
+                    "#3535185"
+                  ]
                 }
               ],
               "pegadinhas": [
@@ -1915,7 +1922,9 @@
                 "Treinamento curto e no cargo atual; desenvolvimento médio/longo preparando para funções futuras — nunca inverter.",
                 "Ambientes influenciam T&D: externo (tecnologia, normas, demandas do cidadão) e interno (cultura, clima, liderança — não só dinheiro).",
                 "Clima × cultura: valores/crenças/identidade e a 'personalidade' são cultura; clima é percepção/satisfação conjuntural e não define o caminho.",
-                "Motivação no setor público não depende só de incentivo financeiro: estabilidade, reconhecimento e servir ao bem comum contam; equipe eficaz é cooperação, não competição."
+                "Motivação no setor público não depende só de incentivo financeiro: estabilidade, reconhecimento e servir ao bem comum contam; equipe eficaz é cooperação, não competição.",
+                "Educação e comunicação reduzem a resistência: canal aberto para ouvir dificuldades e adaptar o treinamento às necessidades reais.",
+                "Coerção (ameaça/punição) é a última tática contra resistência — primeiro comunique, envolva (participação) e apoie com treinamento."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
@@ -1928,7 +1937,10 @@
                 "RIBAS, Andréia; SALIM, Cassiano. Gestão de Pessoas para Concursos. 3. ed. São Paulo: Alumnus, 2015 — remuneração por habilidades/multi-habilidades e rotação de cargos (citado na resolução)",
                 "Questão #3443498 — QUADRIX 2025; treinar em diferentes áreas e requalificação contínua",
                 "SOBRAL; PECI — fatores ambientais influenciam o processo de ARH (citado na resolução da questão)",
-                "Questão #3738332 — Instituto AOCP 2025; gestão por competências e avaliação de desempenho"
+                "Questão #3738332 — Instituto AOCP 2025; gestão por competências e avaliação de desempenho",
+                "ROBBINS, Stephen P.; JUDGE, Timothy A.; SOBRAL, Filipe. Comportamento organizacional. 14. ed. São Paulo: Pearson Prentice Hall, 2010 — táticas de superação da resistência à mudança (citado na resolução)",
+                "CHIAVENATO, Idalberto. Administração geral e pública. 3. ed. Barueri, SP: Manole, 2012 — minimização das resistências no estágio inicial (Lewin), citado na resolução",
+                "Questão #3535185 — Instituto AOCP 2025; resistência à mudança e adaptação do treinamento"
               ],
               "formato": 2,
               "materia": [
@@ -1940,6 +1952,16 @@
                   "cai_assim": "Banca troca pelo modelo amplo (gestão por competências), pelo diagnóstico (avaliação de desempenho) ou por atração de vagas (recrutamento).",
                   "incidencias": [
                     "#4013479"
+                  ]
+                },
+                {
+                  "titulo": "Resistência à mudança: comunicar, ouvir, treinar",
+                  "regra": "Contra resistência e dificuldades técnicas na implantação de tecnologias, a melhor abordagem é educação e comunicação (canal aberto), participação e apoio com treinamento em novas habilidades — adaptando o T&D às necessidades reais.",
+                  "porque": "Comunicar a lógica reduz mal-entendidos e resistência; participação gera comprometimento e melhora a decisão; pesquisa-ação diagnostica ouvindo preocupações. Coerção (ameaça/punição) é a última tática.",
+                  "exemplo": "Setores resistem ao sistema digital → RH abre canal de escuta, ajusta o curso às dificuldades técnicas e envolve os funcionários, em vez de punir prazos.",
+                  "cai_assim": "Impor prazo com penalização, trocar resistentes por contratados 'digitais', cancelar a mudança ou deixar cada um escolher o sistema.",
+                  "incidencias": [
+                    "#3535185"
                   ]
                 },
                 {
@@ -2027,6 +2049,14 @@
                 {
                   "pergunta": "A avaliação de desempenho é compatível com T&D?",
                   "resposta": "Sim: ela identifica as lacunas/necessidades de capacitação — não serve só para punir."
+                },
+                {
+                  "pergunta": "Como reduzir a resistência à implantação de um novo sistema?",
+                  "resposta": "Educação e comunicação (canal aberto), participação e apoio com treinamento em novas habilidades; diagnosticar ouvindo as preocupações."
+                },
+                {
+                  "pergunta": "Impor prazos com penalização é a melhor tática contra resistência?",
+                  "resposta": "Não: coerção é o último recurso. Primeiro comunique a lógica, envolva as pessoas e adapte o treinamento."
                 }
               ],
               "meu_erro": {

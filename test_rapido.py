@@ -286,8 +286,8 @@ def teste_tetos(mapa: dict, html_gerado: str) -> None:
             f"{node.get('id')}: formato 2 sem mapas/explicacao (sem teto rígido)",
         )
     checar(
-        "Ver mais 1 bloco(s)" in html_gerado,
-        "CE-7.7 com 5 blocos: excedente vai para 'Ver mais'",
+        "Ver mais 2 bloco(s)" in html_gerado,
+        "CE-7.7 com 6 blocos: excedente vai para 'Ver mais'",
     )
 
     # a cauda nunca pode prometer algo que não está ali
