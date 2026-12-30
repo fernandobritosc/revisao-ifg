@@ -1738,7 +1738,47 @@
             },
             {
               "id": "CE-7.7",
-              "titulo": "Treinamento e desenvolvimento"
+              "titulo": "Treinamento e desenvolvimento",
+              "status": "em-mapeamento",
+              "questoes": 1,
+              "erros": 0,
+              "incidencias": [
+                {
+                  "texto": "Treinamento: cursos práticos para desenvolver conhecimentos, habilidades e atitudes diante de necessidade imediata e específica (dificuldade com novo sistema acadêmico)",
+                  "vezes": 1,
+                  "questoes": [
+                    "#4013479"
+                  ]
+                }
+              ],
+              "pegadinhas": [
+                "Gestão por competências é o modelo amplo (alinhar CHA aos objetivos); o curso prático para a dificuldade concreta é treinamento.",
+                "Avaliação de desempenho mede/identifica a falha — não é a medida adotada para corrigi-la com capacitação.",
+                "Recrutamento atrai candidatos para vagas; aqui quem recebe o curso já é servidor da casa.",
+                "Desenho de cargos redefine atribuições do cargo; o enunciado não muda função nenhuma, só capacita."
+              ],
+              "questoes_lista": [],
+              "fora_do_resumo": [],
+              "fontes": [
+                "Questão #4013479 — Instituto AOCP 2026; treinamento como resposta a dificuldade específica com novo sistema"
+              ],
+              "formato": 2,
+              "pergunta": {
+                "pergunta": "Servidores já estão com dificuldade em um novo sistema e a gestão oferece curso prático para eles. Que processo é esse?",
+                "resposta": "Treinamento: aprendizagem voltada a conhecimentos, habilidades e atitudes para o desempenho, diante de necessidade imediata e específica."
+              },
+              "materia": [
+                {
+                  "titulo": "Treinamento: capacitar quem já está na casa",
+                  "regra": "Treinamento é o processo de aprendizagem para desenvolver conhecimentos, habilidades e atitudes (CHA) necessários ao desempenho, diante de necessidade imediata e específica — ex.: dificuldade dos servidores com um novo sistema.",
+                  "porque": "O problema já foi identificado (uso do novo sistema); falta capacitar quem já está no quadro. Avaliar identifica a falha; treinar é a ação posterior que a corrige.",
+                  "exemplo": "Servidores não usam o sistema acadêmico novo → instituição oferece curso prático do sistema. Isso é treinamento, não atração de candidatos.",
+                  "cai_assim": "Banca troca pelo modelo amplo (gestão por competências), pelo diagnóstico (avaliação de desempenho) ou por atração de vagas (recrutamento).",
+                  "incidencias": [
+                    "#4013479"
+                  ]
+                }
+              ]
             },
             {
               "id": "CE-7.8",
