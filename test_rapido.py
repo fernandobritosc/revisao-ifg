@@ -474,6 +474,9 @@ def teste_layout_navegacao(html_gerado: str) -> None:
     checar(len(nav_ids) == len(set(nav_ids)), "a navegação lateral não duplica assuntos")
     checar('id="show-overview"' in html_gerado and 'id="visao-geral" hidden' in html_gerado,
            "a visão geral tem botão funcional e região de destino")
+    checar('#visao-geral .topic-link[data-status="em-mapeamento"]' in build.CSS
+           and 'data-status="em-mapeamento"' in html_gerado,
+           "cartão 'em mapeamento' tem cor própria na grade")
     checar(len(re.findall(r'data-open-group="[^"]+"', html_gerado)) >= 5,
            "a visão geral permite abrir as matérias na árvore")
     checar('id="menu-toggle"' in html_gerado and 'aria-expanded="false"' in html_gerado,

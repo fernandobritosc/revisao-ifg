@@ -1062,7 +1062,7 @@ def _nav_no(
     )
     status_classe = "ready" if conteudo else "pending"
     return (
-        f'<button type="button" class="topic-link" data-topic-target="{esc(ident)}" '
+        f'<button type="button" class="topic-link" data-topic-target="{esc(ident)}" data-status="{esc(status)}" '
         f'data-nav-search="{esc((ident + " " + titulo).lower())}" '
         f'aria-label="{esc(ident)} {esc(titulo)}; {questoes} questões; {status_label}">'
         f'<span class="topic-main"><span class="topic-code">{esc(ident)}</span>'
@@ -1710,6 +1710,10 @@ body.tem-selecao .breadcrumb{margin-top:.15rem}
   background:var(--card);padding:.65rem .75rem;color:var(--ink);cursor:pointer}
 #visao-geral .topic-link:hover{background:var(--teal-soft);border-color:var(--teal)}
 #visao-geral .topic-link.active{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+/* Em andamento (status em-mapeamento): cor própria no cartão. */
+#visao-geral .topic-link[data-status="em-mapeamento"]{background:var(--teal-soft);border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+#visao-geral .topic-link[data-status="em-mapeamento"] .topic-code{background:var(--card);color:var(--teal)}
+.topic-link[data-status="em-mapeamento"]{box-shadow:inset 3px 0 0 var(--teal)}
 #visao-geral .topic-main{grid-area:main;min-width:0;display:block}
 #visao-geral .topic-code{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.03em;
   color:var(--teal);background:var(--teal-soft);padding:.1rem .38rem;border-radius:5px;
