@@ -1934,12 +1934,21 @@
               "materia": [
                 {
                   "titulo": "Treinamento: capacitar quem já está na casa",
-                  "regra": "Treinamento desenvolve CHA para o desempenho diante de lacunas imediatas (ex.: novo sistema). Na gestão por competências, os CHA são alinhados às necessidades da organização — e o T&D fecha as lacunas.",
-                  "porque": "A avaliação de desempenho é fonte das lacunas (compatível com T&D, não punição); ambientes interno (cultura, clima, liderança, recursos) e externo (tecnologia, normas, demandas do cidadão) influenciam GP/T&D.",
-                  "exemplo": "Falhas de comunicação/empatia e de uso do protocolo digital → programa T&D por competências com avaliação acompanhando resultados.",
-                  "cai_assim": "Dizer que ambiente externo não interfere, que avaliação é só punição/incompatível com T&D, ou que motivação depende só de dinheiro.",
+                  "regra": "Treinamento é o processo de aprendizagem para desenvolver conhecimentos, habilidades e atitudes (CHA) necessários ao desempenho, diante de necessidade imediata e específica — ex.: dificuldade dos servidores com um novo sistema.",
+                  "porque": "O problema já foi identificado (uso do novo sistema); falta capacitar quem já está no quadro. Avaliar identifica a falha; treinar é a ação posterior que a corrige.",
+                  "exemplo": "Servidores não usam o sistema acadêmico novo → instituição oferece curso prático do sistema. Isso é treinamento, não atração de candidatos.",
+                  "cai_assim": "Banca troca pelo modelo amplo (gestão por competências), pelo diagnóstico (avaliação de desempenho) ou por atração de vagas (recrutamento).",
                   "incidencias": [
-                    "#4013479",
+                    "#4013479"
+                  ]
+                },
+                {
+                  "titulo": "Gestão por competências, avaliação e ambientes",
+                  "regra": "Na gestão por competências, alinham-se CHA (conhecimentos, habilidades, atitudes) às necessidades da organização; o T&D fecha as lacunas. A avaliação de desempenho as identifica — é compatível com T&D, não punição.",
+                  "porque": "Ambientes externo (tecnologia, normas, demandas do cidadão) e interno (cultura, clima, liderança, recursos) influenciam GP/T&D — não só o dinheiro. Competências comportamentais importam no setor público.",
+                  "exemplo": "Falhas de comunicação/empatia e do protocolo digital → programa T&D por competências, com avaliação acompanhando resultados.",
+                  "cai_assim": "Dizer que ambiente externo não interfere, que avaliação é incompatível/punitiva, ou que motivação depende só de incentivo financeiro.",
+                  "incidencias": [
                     "#3738332"
                   ]
                 },

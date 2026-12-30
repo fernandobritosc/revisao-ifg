@@ -276,17 +276,19 @@ def teste_tetos(mapa: dict, html_gerado: str) -> None:
             f"{node.get('id')}: {len(pegadinhas)} pegadinha(s) — valor plausível",
         )
 
-    # formato 2: teto rígido de curadoria (4 blocos de matéria, 6 pegadinhas; sem mapas)
+    # formato 2: sem teto rígido — 4 primeiros visíveis, excedente em "Ver mais"
     for node in todas_as_folhas(mapa):
         if node.get("formato") != 2:
             continue
         checar(
-            len(node.get("materia", []) or []) <= 4
-            and len(node.get("pegadinhas", []) or []) <= 6
-            and not node.get("mapa") and not node.get("mapas")
+            not node.get("mapa") and not node.get("mapas")
             and not node.get("explicacao"),
-            f"{node.get('id')}: formato 2 dentro do teto (4 blocos, 6 pegadinhas, sem mapas/explicacao)",
+            f"{node.get('id')}: formato 2 sem mapas/explicacao (sem teto rígido)",
         )
+    checar(
+        "Ver mais 1 bloco(s)" in html_gerado,
+        "CE-7.7 com 5 blocos: excedente vai para 'Ver mais'",
+    )
 
     # a cauda nunca pode prometer algo que não está ali
     checar(

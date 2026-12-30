@@ -5,9 +5,8 @@ import collections, json, re, sys
 # Cards antigos e quantas questoes tinham. Recebeu questao nova: tem de converter.
 LEGADOS = {}
 PROIBIDO = re.compile(r"gabarito [A-E]\b|usu[aá]rio|acerto=", re.I)
-# Tetos do formato 2: cartão é destilado do assunto, não histórico das questões.
-MAX_MATERIA = 4
-MAX_PEGADINHAS = 6
+# Sem teto rígido de blocos/pegadinhas: o build mostra os 4 primeiros e manda o
+# excedente para "Ver mais". Fundir antes de criar bloco novo é disciplina editorial.
 # Campos do formato antigo: não podem sobrar no formato 2 (é dado morto na tela).
 CAMPOS_LEGADOS = ("decore", "mapa", "mapas", "explicacao")
 CAMPOS_BLOCO = ("titulo", "regra", "porque", "exemplo", "cai_assim")
@@ -51,8 +50,6 @@ def main():
                 falhas.append(f"{i}: recebeu questao e precisa ir para o formato 2")
             continue
         peg = n.get("pegadinhas", [])
-        if len(peg) > MAX_PEGADINHAS:
-            falhas.append(f"{i}: pegadinhas tem {len(peg)} itens (max {MAX_PEGADINHAS})")
         restos = [c for c in CAMPOS_LEGADOS if c in n]
         if restos:
             falhas.append(f"{i}: formato 2 nao usa {', '.join(restos)}")
@@ -65,8 +62,6 @@ def main():
             for b in blocos
         ):
             falhas.append(f"{i}: materia precisa de 1+ blocos completos")
-        if len(blocos) > MAX_MATERIA:
-            falhas.append(f"{i}: materia tem {len(blocos)} blocos (max {MAX_MATERIA}); divida em subtopico")
         textos = [b[c] for b in blocos if isinstance(b, dict) for c in CAMPOS_BLOCO if isinstance(b.get(c), str)]
         if any(len(t) > 240 or PROIBIDO.search(t) for t in textos):
             falhas.append(f"{i}: texto da materia longo demais ou com anotacao interna")

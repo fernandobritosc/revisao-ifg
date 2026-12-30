@@ -69,11 +69,11 @@ A hierarquia espelha o edital: `CC-1.1`, `CC-2.3`, `CE-7.5` etc. O edital pulou 
    - **Núcleo novo** → crie incidência com `vezes: 1`.
 5. **Atualizar** `questoes`, `erros`, `fontes`. **Não digite `questoes_lista`**: desde a mudança do `build.py`, a lista de "Questões" de cada card é **derivada do `questoes.jsonl`** pelo campo `assunto` — o `mapa.json` é a fonte do texto, o bruto é a fonte das questões. Digitar as duas coisas à mão é o que gerava divergência de formato entre `#2016286` (nas incidências) e `#2016286 · AOCP 2022 · …` (na lista). Se existir uma linha legada no `mapa.json` cujo ID não esteja no bruto, o build a preserva no fim, para nada se perder.
 6. **Reescrever o card no formato 2** (`"formato": 2`). Não emende: junte o que já havia com a questão nova.
-   - `materia`: é onde o aluno ENTENDE. Use no máximo 4 blocos `{titulo, regra, porque, exemplo, cai_assim, incidencias}`, até 240 caracteres por campo; todos ficam visíveis, sem `Ver mais`.
+   - `materia`: é onde o aluno ENTENDE. Blocos `{titulo, regra, porque, exemplo, cai_assim, incidencias}`, até 240 caracteres por campo. Sem teto rígido: os 4 primeiros (maior incidência) ficam visíveis e o excedente vai em `Ver mais`; bloco novo só para núcleo/discriminador novo — o resto funde no bloco existente.
      - `incidencias`: IDs de questão ligados ao bloco (ex.: `["#3851035"]`); precisam existir nas `incidencias` do nó. O `build.py` ordena os blocos por `vezes` (maior primeiro); empate mantém a ordem editorial; bloco com `vezes >= 2` ganha selo `N×` no topo. Atualizar a incidência reordena a matéria sozinho.
      - Ideia repetida melhora o bloco existente. O exemplo ilustra e não acrescenta regra. O porquê vem da resolução.
-     - Se o assunto não couber em 4 blocos, proponha dividi-lo em subtópicos em vez de criar um 5º bloco.
-   - `pegadinhas`: no máximo 6, distintas, que façam sentido sem a questão na frente; as 4 primeiras ficam visíveis e o excedente (até 2) vai em `Ver mais N` dentro da própria seção.
+     - Bloco novo só para núcleo/discriminador novo; o resto funde no bloco existente. Se um tema crescer demais, proponha dividi-lo em subtópicos em vez de empilhar blocos.
+   - `pegadinhas`: distintas, que façam sentido sem a questão na frente; as 4 primeiras ficam visíveis e o excedente vai em `Ver mais N` dentro da própria seção (sem teto rígido).
    - `perguntas`: lista de `{pergunta, resposta}` (o deck de teste rápido estilo Anki, sem agendamento de revisão espaçada); aparece no fim da etapa Matéria, com rolagem/setas entre cards e "Revelar resposta" por card.
    - Se errou: `meu_erro`: `{questao, marquei, por_que, certa, como_nao_cair}`; aparece no topo da aba **Questões**.
    - O formato 2 **não tem** `decore`, `mapa`, `mapas` nem `explicacao`, e a ficha não tem a etapa "Como decorar" (o validador reprova se sobrar). As etapas do wizard são Matéria, Questões, Pegadinhas, Onde já caiu e Fontes. Os 12 registrados já estão convertidos; card novo nasce no formato 2.
@@ -134,8 +134,7 @@ Estes erros já aconteceram e o usuário os pegou. Não repita:
 - **Excedente** de incidências (acima de 5) e de pegadinhas (acima de 4) vai em
   `<details class="cauda">` com "Ver mais N...", **dentro do cartão**. Nunca use
   texto como "+ N no arquivo bruto" — isso foi um erro e era mentira. No formato 2
-  o excedente só ocorre nas pegadinhas (teto de 6: 4 visíveis + até 2 na cauda);
-  matéria já vem limitada pelo validador.
+  matéria e pegadinhas mostram 4 itens e o excedente vai para a cauda.
 - **Questões e Fontes** ficam sempre dobradas em `<details class="bloco-dobra">`
   com contador (`7 questão(ões) — ver mais`). Não aparecem abertas.
 - **"Fora do resumo"** só é renderizado se houver conteúdo. Nunca mostre o
@@ -219,7 +218,7 @@ Exemplo abreviado do CE-7.5 (um item por lista):
 
 `questoes_lista` é **derivado** (ver §4, passo 5) e não precisa ser preenchido à mão.
 
-**Teto do formato 2** (conferido por `validar_cards.py`): 4 blocos de matéria e 6 pegadinhas; sem `decore`/`mapa`/`mapas`/`explicacao`. Cada bloco de `materia` cita `incidencias` existentes e é exibido por `vezes` (maior primeiro; empate preserva a ordem editorial). O cartão é o destilado do assunto, não o histórico das questões; ao bater o teto, atualize um bloco existente ou divida o assunto.
+**Sem teto rígido no formato 2** (conferido por `validar_cards.py`): sem `decore`/`mapa`/`mapas`/`explicacao`; matéria e pegadinhas mostram os 4 primeiros e o excedente em "Ver mais". Cada bloco de `materia` cita `incidencias` existentes e é exibido por `vezes` (maior primeiro; empate preserva a ordem editorial). O cartão é o destilado do assunto, não o histórico das questões; bloco novo só para núcleo/discriminador novo — o resto funde no existente ou vira subtópico.
 
 ### 6.1 `questoes.jsonl` — formato único
 
