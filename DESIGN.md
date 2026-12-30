@@ -32,7 +32,7 @@ Redesign aprovado pelo usuário a partir de capturas de um protótipo. A página
 
 ## Componentes
 
-- `app-header`: marca TF, nome do produto e abas Estudar / Matéria do tópico / Incidências.
+- `app-header`: marca TF e nome do produto (sem abas — a navegação vive no wizard da ficha).
 - `breadcrumb`: navegável — "Mapa de revisão" abre a visão geral; o segundo nível abre a matéria do assunto atual no índice; o último indica a página corrente. Na visão geral, só o primeiro nível aparece (sem separadores pendurados). O assunto e a seção ficam no hash (`#ASSUNTO/SECAO`); refresh restaura o mesmo ponto, e o botão "Visão geral do mapa" limpa o hash.
 - `overview-groups`: cards das matérias (CC-1..CC-4 em 2×2; CE ocupa a linha inteira, com barra de progresso de mapeamento e botão "Ver assuntos").
 - `indice-assuntos`: a árvore de assuntos vive dentro da visão geral, centralizada abaixo dos cards. Não existe mais na lateral. O acordeão tem três níveis: matéria (CE/CC) → grupo (CE-1..CE-10, linha inteira) → assuntos numa grade de largura total. Cada botão "Ver assuntos" abre somente a matéria clicada; as demais permanecem fechadas. Ao voltar à visão geral, tudo fecha de novo.
@@ -41,7 +41,7 @@ Redesign aprovado pelo usuário a partir de capturas de um protótipo. A página
 - `topic-hero`: código, kicker, título serif, descrição e quatro stat chips.
 - `topic-mode`: abas "1 · Estudar tópico" e "2 · Analisar incidências".
 - `topic-nav` (wizard): etapas numeradas em segmentos iguais — 1 Matéria · 2 Questões · 3 Pegadinhas · 4 Onde já caiu · 5 Fontes (todos os registrados estão no formato 2). Uma visível por vez; reabrir o assunto volta à etapa inicial (`#ASSUNTO/SECAO`).
-- `wizard-nav`: rodapé fixo da ficha com Voltar · `Etapa X de N` · Continuar (última etapa vira `Concluir` e volta à visão geral). Substitui `app-tabs`/`topic-mode` dentro da ficha (eles somem com assunto aberto).
+- `wizard-nav`: rodapé fixo da ficha com Voltar · `Etapa X de N` · Continuar (última etapa vira `Concluir` e volta à visão geral). Substitui as antigas abas do cabeçalho e o `topic-mode`, ambos removidos.
 - `study-board`: placa navy com o "Seu último erro" (topo de Questões no formato 2) ou âncoras de memorização (legado).
 - `notice`: aviso âmbar (armadilhas) e azul (rastreabilidade).
 - `recall`: teste rápido com resposta oculta até "Revelar resposta"; fecha a Matéria no formato 2 e fica em Como decorar no legado.

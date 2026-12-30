@@ -1420,11 +1420,6 @@ body{background:var(--bg);font-size:15px;line-height:1.6}
   display:grid;place-items:center;font:800 .8rem/1 system-ui,sans-serif;letter-spacing:.02em}
 .brand-name{font-size:.78rem;font-weight:800;letter-spacing:.09em;color:var(--ink);text-transform:uppercase;line-height:1.15}
 .brand-sub{font-size:.63rem;color:var(--muted);letter-spacing:.04em;line-height:1.15;margin-top:.12rem}
-.app-tabs{display:flex;gap:.25rem;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.2rem}
-.app-tab{border:0;background:transparent;color:var(--text2);font-size:.8rem;font-weight:700;
-  padding:.42rem .8rem;border-radius:8px;cursor:pointer;white-space:nowrap}
-.app-tab:hover{color:var(--ink)}
-.app-tab.ativo{background:var(--teal-soft);color:var(--teal)}
 
 /* Faixa de contexto do concurso (discreta, abaixo do cabeçalho) */
 .topo{background:transparent;padding:.85rem 0 .2rem;border-bottom:1px solid var(--line)}
@@ -1755,8 +1750,6 @@ html.modo-escuro #visao-geral .topic-status.ready{color:#6fc7bd}
 }
 @media(max-width:760px){
   .app-header{flex-wrap:wrap;padding:.55rem .8rem;gap:.5rem}
-  .app-tabs{order:3;width:100%;justify-content:center}
-  .app-tab{flex:1;padding:.4rem .3rem;font-size:.72rem}
   .layout{padding:.8rem;gap:1rem}
   .nav{position:static;top:auto}
   .memory-grid{grid-template-columns:1fr}
@@ -1773,7 +1766,6 @@ html.modo-escuro #visao-geral .topic-status.ready{color:#6fc7bd}
    Sem eyebrows em caixa alta, stepper numerado (sequência real de estudo),
    alvos >=44px, texto >=12px, tabular-nums. */
 .cartao{--p-ink:#14213D;--p-teal:#0F766E;--p-teal-bg:#CCFBF1;--p-amber:#92400E;--p-amber-bg:#FEF3C7;--p-line:#D8DEE9;color:var(--p-ink)}
-body.tem-selecao .app-tabs{display:none!important}
 .cartao .topic-mode{display:none}
 .cartao .topic-hero{border:1px solid var(--p-line);border-radius:18px;box-shadow:0 12px 32px rgba(20,33,61,.10);padding:1.6rem 1.7rem;background:#fff}
 .cartao .hero-kicker{display:none}
@@ -2072,19 +2064,6 @@ document.querySelectorAll('.mode-tab').forEach(botao => {
     const alvo = [...(cartao?.querySelectorAll('.topic-section-link') || [])]
       .find(b => b.dataset.sectionTarget.startsWith('sec-' + chave + '-'));
     ativarSecao(alvo?.dataset.sectionTarget || '');
-  });
-});
-document.querySelectorAll('.app-tab').forEach(botao => {
-  botao.addEventListener('click', () => {
-    document.querySelectorAll('.app-tab').forEach(b => {
-      b.classList.toggle('ativo', b === botao);
-      b.setAttribute('aria-pressed', String(b === botao));
-    });
-    const selecionado = document.querySelector('.topico.selecionado');
-    const chave = botao.dataset.appView === 'materia' ? 'materia'
-      : botao.dataset.appView === 'incidencias' ? 'incidencias' : secaoPadrao(selecionado);
-    const alvo = selecionado?.querySelector(`.topic-section-link[data-section-target^="sec-${chave}-"]`);
-    if (alvo) ativarSecao(alvo.dataset.sectionTarget);
   });
 });
 // Filtros locais do painel de incidências (3+, 2x, 1x).
@@ -2444,7 +2423,7 @@ btnRevisao.setAttribute('aria-pressed', 'false');
 restaurarFiltrosDaUrl();
 if (!restaurarDoHash()) mostrarVisaoGeral();
 // Cada ficha abre na sua seção padrão (legado: "Como decorar"; formato 2: "Matéria"); a URL pode sobrescrever.
-document.querySelectorAll('.app-tab,.mode-tab').forEach(b => {
+document.querySelectorAll('.mode-tab').forEach(b => {
   b.setAttribute('aria-pressed', String(b.classList.contains('ativo')));
 });
 document.querySelectorAll('.cartao').forEach(cartao => {
@@ -2512,11 +2491,6 @@ def renderizar(dados: dict[str, Any], bruto: list[dict[str, Any]] | None = None)
         '<div class="brand-name">Mapa de revisão</div>'
         '<div class="brand-sub">Assistente em Administração · 2026</div>'
         '</div></div>'
-        '<nav class="app-tabs" aria-label="Visões do mapa">'
-        '<button type="button" class="app-tab ativo" data-app-view="estudar">Estudar</button>'
-        '<button type="button" class="app-tab" data-app-view="materia">Matéria do tópico</button>'
-        '<button type="button" class="app-tab" data-app-view="incidencias">Incidências</button>'
-        '</nav>'
         '</header>'
         '<div class="mobile-bar"><button id="menu-toggle" type="button" aria-expanded="false">☰ Matérias e assuntos</button><span class="mobile-title">Revisão IFG</span></div>'
         '<div class="layout"><aside class="nav">'
