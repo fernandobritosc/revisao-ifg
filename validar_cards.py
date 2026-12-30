@@ -3,7 +3,7 @@
 import collections, json, re, sys
 
 # Cards antigos e quantas questoes tinham. Recebeu questao nova: tem de converter.
-LEGADOS = {"CC-1.8": 1, "CC-1.9": 9, "CC-2.1": 26, "CC-2.EX": 1, "CC-4.1": 5, "CC-4.4": 6, "CC-4.9": 1, "CE-1.1": 10, "CE-2.1": 6, "CE-7.4": 10}
+LEGADOS = {"CC-1.8": 1, "CC-1.9": 9, "CC-2.EX": 1, "CC-4.1": 5, "CC-4.4": 6, "CC-4.9": 1, "CE-1.1": 10, "CE-2.1": 6, "CE-7.4": 10}
 PROIBIDO = re.compile(r"gabarito [A-E]\b|usu[aá]rio|acerto=", re.I)
 # Tetos do formato 2: cartão é destilado do assunto, não histórico das questões.
 MAX_MATERIA = 4

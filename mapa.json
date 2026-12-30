@@ -307,27 +307,6 @@
           "status": "em-mapeamento",
           "questoes": 26,
           "erros": 4,
-          "decore": {
-            "chave": "ART. 37 — SANÇÕES E SERVIDOR",
-            "truque": "LIMPE = Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência · 38 = servidor em mandato eletivo (vereador: compatibilidade → acumula; sem compatibilidade → afastamento + opção) · XVI = professor + cargo de QUALQUER natureza (EC 138/2025) · XIX = lei específica cria autarquia e autoriza as demais · §4º = S-P-I-R · I = brasileiros e estrangeiros · XII = Legislativo/Judiciário ≤ Executivo · XIII = sem equiparação · XIV = sem acumular acréscimos · §13 = readaptação temporária · §14 = rompe o vínculo · §1º = sem promoção pessoal",
-            "erro": "Prazo do concurso é ATÉ 2 anos, não 'de 2 anos'. Teto é STF, não STJ. Estrangeiros não são vedados, o teto do Executivo não se inverte e 'técnico/científico' está obsoleto (EC 138/2025)."
-          },
-          "explicacao": [
-            "Princípios expressos do art. 37, caput: LIMPE — Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência. Os demais (hierarquia, supremacia do interesse público, continuidade, razoabilidade, autotutela, economicidade, finalidade) são implícitos, não expressos.",
-            "Art. 38 — servidor em mandato eletivo: federal/estadual/distrital → afastado do cargo. Prefeito → afastado, com opção de remuneração. Vereador → com compatibilidade de horários, percebe vantagens do cargo sem prejuízo do mandato; sem compatibilidade, afastamento com opção de remuneração. Tempo de serviço conta para todos os efeitos, exceto promoção por merecimento.",
-            "Entidades (XIX): só lei específica cria autarquia e autoriza empresa pública, sociedade de economia mista e fundação; lei complementar define a área de atuação da fundação. SV 37 do STF: o Judiciário não pode aumentar vencimentos por isonomia.",
-            "Regra geral: inacumulabilidade. As três alíneas do XVI são as ÚNICAS exceções — compatibilidade de horários é condição necessária, mas não suficiente. O XVII alcança até sociedades de economia mista controladas indiretamente.",
-            "Acréscimos pecuniários (XIV) não são computados nem acumulados para acréscimos ulteriores. Aposentadoria usando tempo de cargo público ou RGPS rompe o vínculo (§14). Publicidade não pode ter promoção pessoal (§1º).",
-            "Teto do Executivo (XII): vencimentos do Legislativo e do Judiciário não podem superar os do Executivo. Acesso (I): brasileiros e estrangeiros, na forma da lei. Remuneração (XIII): vedada vinculação ou equiparação.",
-            "Acumulação (XVI): desde 22/12/2025, um cargo de professor pode ser acumulado com outro de qualquer natureza (EC 138/2025) — antes era só técnico ou científico. Sempre com compatibilidade de horários e respeito ao teto (XI).",
-            "Concurso (III): validade de ATÉ dois anos, prorrogável uma vez por igual período — é teto, não prazo fixo. Investidura (II): conforme natureza e complexidade do cargo, sem 'aspectos salariais'.",
-            "Funções de confiança e cargos em comissão (V): apenas direção, chefia e assessoramento. Teto (XI): Ministros do STF, nunca do STJ.",
-            "Saúde (XVI, c): dois cargos de profissionais de saúde só com profissões regulamentadas. A vedação (XVII) alcança empregos, funções e toda a administração indireta.",
-            "Art. 37, §4º da CF: atos de improbidade administrativa importam suspensão dos direitos políticos, perda da função pública, indisponibilidade dos bens e ressarcimento ao erário.",
-            "Atenção à palavra exata: SUSPENSÃO dos direitos políticos, e não PERDA. A perda da função pública, essa sim, existe.",
-            "Readaptação (§13): serve enquanto permanecer a limitação física ou mental, com habilitação para o cargo de destino e remuneração do cargo de origem — não é até a aposentadoria.",
-            "As sanções são aplicadas na forma e gradação previstas em lei, sem prejuízo da ação penal cabível."
-          ],
           "incidencias": [
             {
               "texto": "Art. 37, §4º: suspensão (não perda) dos direitos políticos, perda da função, indisponibilidade e ressarcimento",
@@ -461,38 +440,12 @@
             }
           ],
           "pegadinhas": [
-            "Trocar 'suspensão dos direitos políticos' por 'perda dos direitos políticos' — a perda não está no §4º.",
-            "Questão pede o que NÃO importa: marcar a sanção que existe (ressarcimento, indisponibilidade, perda da função) como se fosse a resposta.",
-            "Dizer que a readaptação vai 'até a aposentadoria' — o §13 diz 'enquanto permanecer nesta condição'.",
-            "Afirmar que acréscimos pecuniários podem ser acumulados para gerar novos acréscimos (o XIV veda).",
-            "Trocar 'não podendo constar' por 'podendo constar' nomes/símbolos em publicidade oficial.",
-            "Inverter o art. 37, XII: dizer que Executivo e Judiciário não podem exceder o Legislativo.",
-            "Afirmar que estrangeiros são vedados a cargos públicos — o inciso I permite 'na forma da lei'.",
-            "Em questão V/F, a mesma norma aparecer duas vezes: uma invertida (F) e uma correta (V).",
-            "Usar 'professor com cargo técnico ou científico' — redação vencida pela EC 138/2025.",
-            "Achar que dois cargos de saúde dispensam profissões regulamentadas ou que a vedação não alcança a administração indireta.",
-            "Achar que basta demonstrar compatibilidade de horários — antes, o caso precisa se enquadrar numa das alíneas do art. 37, XVI.",
-            "Criar 'ressalva' para sociedade de economia mista controlada indiretamente: ela está expressamente na vedação do art. 37, XVII.",
-            "Ler 'deve ser de dois anos' onde a CF diz 'ATÉ dois anos' — erro real: o prazo pode ser menor.",
-            "Acrescentar 'aspectos salariais' ao critério do concurso (o inciso II só diz natureza e complexidade).",
-            "Trocar Ministros do STF por Ministros do STJ no teto remuneratório.",
-            "Trocar 'LIMPE' por 'hierarquia', 'supremacia do interesse público', 'continuidade', 'razoabilidade', 'autotutela', 'economicidade' ou 'finalidade' — esses são implícitos, não expressos.",
-            "Dizer que autarquia, empresa pública, sociedade de economia mista ou fundação podem ser criadas por decreto — o art. 37, XIX exige lei específica.",
-            "Achar que vereador sem compatibilidade de horários permanece no cargo recebendo as duas remunerações — ele é afastado, com opção.",
-            "Trocar 'compatibilidade de horários' por afastamento em qualquer caso ou por permanência sem opção de remuneração.",
-            "Dizer que o prefeito não pode criar autarquia ou que é competência privativa do governador ou da Câmara de Vereadores.",
-            "Dizer que a autarquia pode ser criada por ato administrativo, sem lei específica.",
-            "Dizer que cargos públicos são vedados a estrangeiros (art. 37, I admite estrangeiros na forma da lei).",
-            "Dizer que a reserva de percentual para deficientes se faz por ato do PE (é por lei — art. 37, VIII).",
-            "Dizer que subsidiárias e controladas indiretamente estão ressalvadas da proibição de acumular (art. 37, XVII inclui-as).",
-            "Dizer que a readaptação dispensa habilitação/nível de escolaridade (art. 37, §13 exige).",
-            "Dizer que o controle social é exclusivo dos Tribunais de Contas (art. 74, §2º admite denúncia de qualquer cidadão).",
-            "Dizer que a fiscalização exclui a sociedade civil (participação popular é prevista).",
-            "Dizer que o MP substitui o controle externo (são independentes e cumulativos).",
-            "Dizer que transparência é princípio secundário/complementar (é princípio fundamental e expresso).",
-            "Dizer que eficiência autoriza pré-seleção de fornecedores por 'afinidade' (viola impessoalidade).",
-            "Dizer que direcionamento licitatório é permitido se não houver prejuízo ao erário (viola impessoalidade, isonomia, legalidade, moralidade).",
-            "Dizer que ética administrativa é relativa ao contexto (moralidade é objetiva, extraída do ordenamento jurídico)."
+            "Inverter o XII: dizer que Executivo e Judiciário não podem exceder o Legislativo — quem não pode exceder o Executivo é o Legislativo/Judiciário.",
+            "Trocar Ministros do STF por Ministros do STJ no teto remuneratório (XI).",
+            "'Perda' dos direitos políticos no §4º: o texto diz suspensão; perda é a da função pública.",
+            "'LIMPE' trocado por hierarquia, supremacia, continuidade ou autotutela: são implícitos, não expressos no caput.",
+            "Entidade indireta criada por decreto ou ato administrativo: o XIX exige lei específica (autarquia) ou autorização em lei (EP, SEM, fundação).",
+            "Compatibilidade de horários como suficiente para acumular: antes, o caso precisa caber nas alíneas do XVI (dois de professor, professor + outro cargo pela EC 138/2025, ou dois de saúde regulamentada)."
           ],
           "questoes_lista": [
             "#3791504 · AOCP 2026 · Policial Penal (DEPEN MG) — acerto (A)",
@@ -547,7 +500,7 @@
             "Questão #4013754 — AOCP 2026 (IF CE)",
             "Questão #4163319 — AOCP 2026 (CESAMA)",
             "Questão #3451294 — AOCP 2025 (PARANAPREVIDÊNCIA) — acerto (E)",
-            "Questão #3451741 — AOCP 2025 (PARANAPREVIDÊNCIA) — ERRO (marquei D, gabarito C)",
+            "Questão #3451741 — AOCP 2025 (PARANAPREVIDÊNCIA) — erro registrado",
             "Questão #3535613 — AOCP 2025 (SANESUL) — acerto (E)",
             "Questão #3569997 — AOCP 2025 (IDEMA RN) — acerto (A)",
             "Questão #3732358 — AOCP 2025 (UFABC) — acerto (A)",
@@ -556,7 +509,81 @@
             "CF/88 art. 37, IX — contratação por tempo determinado",
             "CF/88 art. 37, §1º — publicidade dos atos públicos",
             "CF/88 art. 37, VII — direito de greve do servidor público"
-          ]
+          ],
+          "formato": 2,
+          "materia": [
+            {
+              "titulo": "Princípios LIMPE e atos públicos",
+              "regra": "Art. 37, caput: LIMPE — Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência são os expressos. Hierarquia, autotutela, continuidade e supremacia do interesse público são implícitos.",
+              "porque": "A banca troca o expresso pelo implícito e a publicidade por promoção pessoal: o §1º veda nome, símbolo ou imagem de autoridade em peça oficial.",
+              "exemplo": "Foto de governador em destaque em peça oficial viola o §1º; pré-selecionar fornecedor por afinidade viola a impessoalidade.",
+              "cai_assim": "Alternativa lista 'hierarquia' ou 'supremacia' entre os expressos, ou trata publicidade pessoal como permitida.",
+              "incidencias": [
+                "#4013755",
+                "#3569997",
+                "#3732358",
+                "#2959187",
+                "#3106665",
+                "#2961540",
+                "#3732533"
+              ]
+            },
+            {
+              "titulo": "Criação de entidades e cargos em comissão",
+              "regra": "Autarquia só por lei específica; empresa pública, sociedade de economia mista e fundação nascem de autorização em lei (XIX). Função de confiança e cargo em comissão: só direção, chefia e assessoramento (V).",
+              "porque": "Decreto ou ato administrativo não cria entidade da administração indireta: a lei específica é condição, e cargo de confiança fora de direção/chefia/assessoramento é desvio.",
+              "exemplo": "Autarquia criada por decreto: inválida. Cargo em comissão para atividade burocrática comum: fora do inciso V.",
+              "cai_assim": "Banca diz que entidade indireta nasce por decreto/ato, ou que cargo em comissão serve a qualquer atividade administrativa.",
+              "incidencias": [
+                "#4163319",
+                "#3451741",
+                "#3535613",
+                "#3020314",
+                "#4013754",
+                "#2959168",
+                "#2921187",
+                "#2959166"
+              ]
+            },
+            {
+              "titulo": "Remuneração, teto e vedações",
+              "regra": "Teto do Executivo (XII): Legislativo e Judiciário não podem passar dele; teto remuneratório é ministro do STF. Sem vinculação/equiparação (XIII); acréscimos não acumulam (XIV); cargos abertos a estrangeiros na forma da lei (I).",
+              "porque": "A inversão clássica troca o teto do Executivo pelo do Legislativo e STF por STJ; equiparação por nomeação no mesmo dia é vedada pelo XIII.",
+              "exemplo": "Colega nomeado no mesmo dia não gera equiparação (XIII), e acréscimo concedido não vira base para acréscimo ulterior (XIV).",
+              "cai_assim": "Alternativa inverte o XII, troca STF por STJ, veda estrangeiro ou permite equiparação/acúmulo de acréscimos.",
+              "incidencias": [
+                "#3840967",
+                "#2959346",
+                "#3814470",
+                "#3791510"
+              ]
+            },
+            {
+              "titulo": "Acumulação, mandato eletivo e direitos",
+              "regra": "Inacumulabilidade é a regra; as exceções do XVI exigem compatibilidade de horários (necessária, não suficiente). Professor acumula com qualquer cargo (EC 138/2025). Vereador sem compatibilidade: afasta e opta. Greve: lei específica (VII).",
+              "porque": "Compatibilidade sozinha não autoriza: antes, o caso precisa caber numa alínea do XVI. E 'qualquer lei' não é 'lei específica' no inciso VII.",
+              "exemplo": "Professor + outro cargo: acumula (EC 138). Dois cargos de saúde: só profissões regulamentadas. Vereador sem compatibilidade: afasta e opta pela remuneração.",
+              "cai_assim": "Banca usa a redação antiga ('técnico ou científico'), trata compatibilidade como suficiente, ou diz 'qualquer lei' para a greve.",
+              "incidencias": [
+                "#3997938",
+                "#4013456",
+                "#3451294",
+                "#2959347",
+                "#3014254"
+              ]
+            }
+          ],
+          "pergunta": {
+            "pergunta": "A compatibilidade de horários, sozinha, autoriza acumular dois cargos públicos?",
+            "resposta": "Não. Ela é condição necessária, mas o caso precisa se enquadrar numa das exceções do art. 37, XVI."
+          },
+          "meu_erro": {
+            "questao": "#3014254",
+            "marquei": "B — se conseguisse a equiparação, os acréscimos seriam computados e acumulados para acréscimos ulteriores",
+            "por_que": "O XIV veda computar/acumular acréscimos para ulterior concessão, e o XIII veda equiparação; a certa é o VII, greve nos termos de lei específica.",
+            "certa": "D — o direito de greve do servidor é previsto na CF, nos termos e limites definidos em lei específica (VII)",
+            "como_nao_cair": "Em questão do art. 37, procure XIV (acréscimos não acumulam) e XIII (sem equiparação) antes de marcar; greve = 'lei específica', nunca 'qualquer lei'."
+          }
         },
         {
           "id": "CC-2.2",
@@ -887,7 +914,7 @@
               "texto": "CD-RW permite gravação e regravação (RW = Read and Write)",
               "vezes": 1,
               "questoes": [
-                "#2251461 · AOCP 2022 · Agente Comunitário de Saúde (Pref Pinhais)/Ed. 004.2022 (e mais 5 concursos) — acerto (B)"
+                "#2251461"
               ]
             }
           ],
@@ -898,7 +925,7 @@
             "Achar que capacidade é maior que CD-R"
           ],
           "questoes_lista": [
-            "#2251461 · AOCP 2022 · Agente Comunitário de Saúde (Pref Pinhais)/Ed. 004.2022 (e mais 5 concursos) — acerto (B)"
+            "#2251461"
           ],
           "fora_do_resumo": [],
           "fontes": []

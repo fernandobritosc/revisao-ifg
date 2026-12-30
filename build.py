@@ -890,7 +890,7 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
         kicker = "CONSTITUIÇÃO FEDERAL"
         descricao = (
             "CF/88 — Título III, Cap. VII; Título VIII, Caps. III e IV. "
-            "Um recorte de demonstração: o conteúdo continua vindo das questões já mapeadas."
+            "O conteúdo continua vindo das questões já mapeadas."
         )
     else:
         kicker = "MAPA DE INCIDÊNCIA · EDITAL 001/2026"

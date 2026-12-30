@@ -479,12 +479,12 @@ def teste_layout_navegacao(html_gerado: str) -> None:
     checar('id="menu-toggle"' in html_gerado and 'aria-expanded="false"' in html_gerado,
            "o menu lateral móvel declara seu estado acessível")
     checar('class="topic-nav"' in html_gerado and
-           all(f'data-section-target="sec-{key}-CC-2-1"' in html_gerado for key in (
+           all(f'data-section-target="sec-{key}-CC-1-9"' in html_gerado for key in (
                "materia", "decore", "questoes", "pegadinhas", "incidencias", "fontes"
-           )), "a ficha CC-2.1 oferece navegação para as seis seções aprovadas")
-    checar('id="sec-materia-CC-2-1"' in html_gerado and
-           'id="sec-decore-CC-2-1"' in html_gerado,
-           "Matéria e Como decorar são seções distintas na ficha")
+           )), "a ficha legada CC-1.9 oferece navegação para as seis seções aprovadas")
+    checar('id="sec-materia-CC-1-9"' in html_gerado and
+           'id="sec-decore-CC-1-9"' in html_gerado,
+           "Matéria e Como decorar são seções distintas na ficha legada")
     checar("function selecionarAssunto" in build.JS and
            "function mostrarVisaoGeral" in build.JS and
            "mostrarVisaoGeral();" in build.JS and
@@ -511,7 +511,7 @@ def _secao_html(html_gerado: str, sec_id: str) -> str:
 
 def teste_formato2(html_gerado: str) -> None:
     print("\n[10] formato 2: sem 'Como decorar'; teste rápido na Matéria; erro em Questões; matéria por incidência")
-    for aid in ("CE-9-4", "CE-7-5"):
+    for aid in ("CE-9-4", "CE-7-5", "CC-2-1"):
         checar(
             f'data-section-target="sec-dec' + f'ore-{aid}"' not in html_gerado,
             f"{aid}: não tem aba 'Como decorar'",
@@ -522,7 +522,7 @@ def teste_formato2(html_gerado: str) -> None:
         ]
         checar(all(a in html_gerado for a in alvos), f"{aid}: oferece as cinco abas do formato 2")
     checar(
-        'data-section-target="sec-decore-CC-2-1"' in html_gerado
+        'data-section-target="sec-decore-CC-1-9"' in html_gerado
         and "Como decorar" in html_gerado,
         "card legado mantém 'Como decorar' até ser convertido",
     )
@@ -567,6 +567,23 @@ def teste_formato2(html_gerado: str) -> None:
         "incidência mais alta · 2 padrão" in inc75 and "<b>5×</b>" not in inc75 and "<b>4×</b>" not in inc75,
         "CE-7.5: painel de incidências usa o máximo real, sem faixas fixas 5×/4×",
     )
+
+    # CC-2.1 convertido: LIMPE (5×) abre, entidades (4×) em seguida; erro/tete no fluxo
+    mat21 = _secao_html(html_gerado, "sec-materia-CC-2-1")
+    titulos21 = [
+        "Princípios LIMPE e atos públicos",
+        "Criação de entidades e cargos em comissão",
+        "Remuneração, teto e vedações",
+        "Acumulação, mandato eletivo e direitos",
+    ]
+    pos21 = [mat21.find(t) for t in titulos21]
+    checar(all(p >= 0 for p in pos21) and pos21 == sorted(pos21),
+           "CC-2.1: matéria ordenada por incidência (LIMPE 5× primeiro)")
+    checar("Teste rápido" in mat21 and "compatibilidade de horários, sozinha" in mat21,
+           "CC-2.1: teste rápido dentro da Matéria")
+    q21 = _secao_html(html_gerado, "sec-questoes-CC-2-1")
+    checar("Seu último erro" in q21 and "#3014254" in q21,
+           "CC-2.1: 'Seu último erro' (#3014254) dentro de Questões")
 
     # filtro não troca mais o assunto aberto sozinho
     checar(
