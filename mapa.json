@@ -1870,7 +1870,7 @@
               "id": "CE-7.7",
               "titulo": "Treinamento e desenvolvimento",
               "status": "em-mapeamento",
-              "questoes": 3,
+              "questoes": 4,
               "erros": 2,
               "incidencias": [
                 {
@@ -1893,6 +1893,13 @@
                   "questoes": [
                     "#3840565"
                   ]
+                },
+                {
+                  "texto": "Treinar em diferentes áreas/rotação de cargos expande habilidades (requalificação contínua); em remuneração por multi-habilidades, o aumento salarial decorre de novos conhecimentos para tarefas inter-relacionadas",
+                  "vezes": 1,
+                  "questoes": [
+                    "#3443498"
+                  ]
                 }
               ],
               "pegadinhas": [
@@ -1900,8 +1907,8 @@
                 "Avaliação de desempenho mede/identifica a falha — não é a medida adotada para corrigi-la com capacitação.",
                 "Treinamento curto e no cargo atual; desenvolvimento médio/longo preparando para funções futuras — nunca inverter.",
                 "Desenvolvimento organizacional é mudança planejada da organização, tipicamente de longo prazo — não é o desenvolvimento pessoal.",
-                "Clima × cultura: valores/crenças/identidade e a 'personalidade' da organização são cultura; clima é percepção/satisfação conjuntural.",
-                "Clima não define caminho: ele reflete como percebem o caminho; quem orienta é a cultura."
+                "Clima × cultura: valores/crenças/identidade e a 'personalidade' são cultura; clima é percepção/satisfação conjuntural e não define o caminho.",
+                "Equipe eficaz é cooperação/sinergia/coesão — não competição por promoções; e desempenho não melhora sozinho: exige ação deliberada (rotação, enriquecimento, treinamento pós-contratação)."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
@@ -1910,7 +1917,9 @@
                 "CHIAVENATO, Idalberto. Comportamento organizacional: a dinâmica do sucesso das organizações. 4. ed. [3ª Reimp.] São Paulo: Atlas, 2025 — definição de clima organizacional citada na resolução",
                 "Questão #3840551 — Instituto AOCP 2026; clima organizacional x cultura organizacional",
                 "CHIAVENATO, Idalberto; CHIAVENATO, Lucas; SOUSA, Aline. Recursos humanos: o capital humano das organizações. 12. ed. Barueri [SP]: Atlas, 2025 — treinamento de curto prazo citado na resolução",
-                "Questão #3840565 — Instituto AOCP 2026; prazos de treinamento e desenvolvimento"
+                "Questão #3840565 — Instituto AOCP 2026; prazos de treinamento e desenvolvimento",
+                "RIBAS, Andréia; SALIM, Cassiano. Gestão de Pessoas para Concursos. 3. ed. São Paulo: Alumnus, 2015 — remuneração por habilidades/multi-habilidades e rotação de cargos (citado na resolução)",
+                "Questão #3443498 — QUADRIX 2025; treinar em diferentes áreas e requalificação contínua"
               ],
               "formato": 2,
               "materia": [
@@ -1943,6 +1952,16 @@
                   "incidencias": [
                     "#3840551"
                   ]
+                },
+                {
+                  "titulo": "Rotação e multi-habilidades: desenvolver em várias áreas",
+                  "regra": "Rodízio por várias áreas (rotação horizontal) amplia habilidades e conhecimentos: requalificação contínua. Em multi-habilidades, o salário sobe com novos conhecimentos para funções inter-relacionadas.",
+                  "porque": "Remuneração por habilidades vincula-se à pessoa, não ao cargo: pelo conhecimento (cientistas/professores) ou por multi-habilidades (funções operacionais). Base em CHA ligada à gestão integrada: avaliação + capacitação constante.",
+                  "exemplo": "Operador rodiziado entre produção e qualidade domina duas funções: sobe a remuneração por multi-habilidades.",
+                  "cai_assim": "Dizer que equipe depende de competição individual por promoção, que meta dispensa relações humanas, ou que, após contratar, não se treina mais.",
+                  "incidencias": [
+                    "#3443498"
+                  ]
                 }
               ],
               "perguntas": [
@@ -1973,6 +1992,14 @@
                 {
                   "pergunta": "Clima é duradouro como a cultura?",
                   "resposta": "Não: clima é perceptivo e conjuntural (termômetro do momento); cultura é profunda e estável no tempo."
+                },
+                {
+                  "pergunta": "O que a rotação de cargos entre áreas desenvolve?",
+                  "resposta": "Habilidades e conhecimentos em várias funções (requalificação contínua) — base da remuneração por multi-habilidades."
+                },
+                {
+                  "pergunta": "Em remuneração por multi-habilidades, o salário sobe por quê?",
+                  "resposta": "Pela aquisição de novos conhecimentos para funções inter-relacionadas — remunera-se a pessoa/habilidade, não o cargo."
                 }
               ],
               "meu_erro": {
