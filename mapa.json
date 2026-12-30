@@ -1870,8 +1870,8 @@
               "id": "CE-7.7",
               "titulo": "Treinamento e desenvolvimento",
               "status": "em-mapeamento",
-              "questoes": 2,
-              "erros": 1,
+              "questoes": 3,
+              "erros": 2,
               "incidencias": [
                 {
                   "texto": "Treinamento: cursos práticos para desenvolver conhecimentos, habilidades e atitudes diante de necessidade imediata e específica (dificuldade com novo sistema acadêmico)",
@@ -1886,14 +1886,21 @@
                   "questoes": [
                     "#3840551"
                   ]
+                },
+                {
+                  "texto": "Treinamento é programa de curto prazo focado no cargo atual (corrigir gaps imediatos de CHA); desenvolvimento é médio/longo prazo (carreira e funções futuras); desenvolvimento organizacional é mudança planejada de longo prazo",
+                  "vezes": 1,
+                  "questoes": [
+                    "#3840565"
+                  ]
                 }
               ],
               "pegadinhas": [
                 "Gestão por competências é o modelo amplo (alinhar CHA aos objetivos); o curso prático para a dificuldade concreta é treinamento.",
                 "Avaliação de desempenho mede/identifica a falha — não é a medida adotada para corrigi-la com capacitação.",
-                "Recrutamento atrai candidatos para vagas; aqui quem recebe o curso já é servidor da casa.",
-                "Clima × cultura: 'valores, crenças e normas que dão identidade' é cultura, não clima.",
-                "'Personalidade da organização' é metáfora da cultura; clima é superficial/transitório, como o 'estado de humor'.",
+                "Treinamento curto e no cargo atual; desenvolvimento médio/longo preparando para funções futuras — nunca inverter.",
+                "Desenvolvimento organizacional é mudança planejada da organização, tipicamente de longo prazo — não é o desenvolvimento pessoal.",
+                "Clima × cultura: valores/crenças/identidade e a 'personalidade' da organização são cultura; clima é percepção/satisfação conjuntural.",
                 "Clima não define caminho: ele reflete como percebem o caminho; quem orienta é a cultura."
               ],
               "questoes_lista": [],
@@ -1901,7 +1908,9 @@
               "fontes": [
                 "Questão #4013479 — Instituto AOCP 2026; treinamento como resposta a dificuldade específica com novo sistema",
                 "CHIAVENATO, Idalberto. Comportamento organizacional: a dinâmica do sucesso das organizações. 4. ed. [3ª Reimp.] São Paulo: Atlas, 2025 — definição de clima organizacional citada na resolução",
-                "Questão #3840551 — Instituto AOCP 2026; clima organizacional x cultura organizacional"
+                "Questão #3840551 — Instituto AOCP 2026; clima organizacional x cultura organizacional",
+                "CHIAVENATO, Idalberto; CHIAVENATO, Lucas; SOUSA, Aline. Recursos humanos: o capital humano das organizações. 12. ed. Barueri [SP]: Atlas, 2025 — treinamento de curto prazo citado na resolução",
+                "Questão #3840565 — Instituto AOCP 2026; prazos de treinamento e desenvolvimento"
               ],
               "formato": 2,
               "materia": [
@@ -1913,6 +1922,16 @@
                   "cai_assim": "Banca troca pelo modelo amplo (gestão por competências), pelo diagnóstico (avaliação de desempenho) ou por atração de vagas (recrutamento).",
                   "incidencias": [
                     "#4013479"
+                  ]
+                },
+                {
+                  "titulo": "Prazos: treinamento curto × desenvolvimento longo",
+                  "regra": "Treinamento é programa de curto prazo, focado no cargo atual: corrigir lacunas imediatas de CHA com aplicação prática rápida. Desenvolvimento é de médio a longo prazo, voltado a funções futuras e à carreira.",
+                  "porque": "Chiavenato e Sousa (2025): treinamento é processo educacional de curto prazo, sistemático, para aprender CHA em função de objetivos organizacionais. Desenvolvimento organizacional é de longo prazo: mudança estrutural/cultural planejada.",
+                  "exemplo": "Curso do novo sistema acadêmico = treinamento (curto, cargo atual). Trilha para assumir chefia em 2 anos = desenvolvimento.",
+                  "cai_assim": "Trocar os prazos: dizer desenvolvimento pessoal curto, DO médio, ou que treinamento prepara para a carreira (isso é desenvolvimento).",
+                  "incidencias": [
+                    "#3840565"
                   ]
                 },
                 {
@@ -1936,6 +1955,14 @@
                   "resposta": "Treinamento: ação concreta de capacitação diante de necessidade específica; gestão por competências é o modelo amplo."
                 },
                 {
+                  "pergunta": "Treinamento é de curto ou longo prazo? E o desenvolvimento?",
+                  "resposta": "Treinamento: curto prazo, cargo atual. Desenvolvimento: médio/longo prazo, funções futuras e carreira."
+                },
+                {
+                  "pergunta": "Quem visa à mudança planejada da organização: desenvolvimento pessoal ou organizacional?",
+                  "resposta": "Desenvolvimento organizacional — mudança estrutural/cultural planejada, tipicamente de longo prazo."
+                },
+                {
                   "pergunta": "O que indica o clima organizacional?",
                   "resposta": "O grau de satisfação dos membros em relação a liderança, comunicação, condições, reconhecimento e desenvolvimento."
                 },
@@ -1949,11 +1976,11 @@
                 }
               ],
               "meu_erro": {
-                "questao": "#3840551",
-                "marquei": "C — clima fornece senso de identidade e indica o caminho/postura diante dos desafios",
-                "por_que": "Isso é função da cultura (normativa/orientadora). Clima não define o caminho: é a percepção dos membros sobre o ambiente, pelo grau de satisfação.",
-                "certa": "B — clima indica o grau de satisfação dos membros em relação a diferentes aspectos",
-                "como_nao_cair": "Viu 'identidade/valores/personalidade' = cultura. Viu 'satisfação/percepção dos membros' = clima."
+                "questao": "#3840565",
+                "marquei": "E — treinamento foca a preparação para a carreira",
+                "por_que": "Preparar para funções futuras/carreira é desenvolvimento (médio/longo prazo). Treinamento é curto prazo, focado no cargo atual e em corrigir lacunas imediatas.",
+                "certa": "C — treinamentos são programas de curto prazo",
+                "como_nao_cair": "Prazo é o discriminador: curto + cargo atual = treinamento; médio/longo + carreira = desenvolvimento; mudança planejada da organização = DO, longo prazo."
               }
             },
             {
