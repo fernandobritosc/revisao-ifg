@@ -480,11 +480,11 @@ def teste_layout_navegacao(html_gerado: str) -> None:
            "o menu lateral móvel declara seu estado acessível")
     checar('class="topic-nav"' in html_gerado and
            all(f'data-section-target="sec-{key}-CC-1-9"' in html_gerado for key in (
-               "materia", "decore", "questoes", "pegadinhas", "incidencias", "fontes"
-           )), "a ficha legada CC-1.9 oferece navegação para as seis seções aprovadas")
+               "materia", "questoes", "pegadinhas", "incidencias", "fontes"
+           )), "a ficha CC-1.9 (convertida) oferece as cinco etapas do formato 2")
     checar('id="sec-materia-CC-1-9"' in html_gerado and
-           'id="sec-decore-CC-1-9"' in html_gerado,
-           "Matéria e Como decorar são seções distintas na ficha legada")
+           'id="sec-decore-CC-1-9"' not in html_gerado,
+           "CC-1.9 convertida não tem seção Como decorar")
     checar("function selecionarAssunto" in build.JS and
            "function mostrarVisaoGeral" in build.JS and
            "mostrarVisaoGeral();" in build.JS and
@@ -522,9 +522,9 @@ def teste_formato2(html_gerado: str) -> None:
         ]
         checar(all(a in html_gerado for a in alvos), f"{aid}: oferece as cinco abas do formato 2")
     checar(
-        'data-section-target="sec-decore-CC-1-9"' in html_gerado
-        and "Como decorar" in html_gerado,
-        "card legado mantém 'Como decorar' até ser convertido",
+        not re.search(r'data-section-target="sec-decore-', html_gerado)
+        and 'id="sec-decore-' not in html_gerado,
+        "nenhum card mantém a etapa 'Como decorar' (todos convertidos)",
     )
 
     mat94 = _secao_html(html_gerado, "sec-materia-CE-9-4")

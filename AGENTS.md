@@ -69,7 +69,7 @@ A hierarquia espelha o edital: `CC-1.1`, `CC-2.3`, `CE-7.5` etc. O edital pulou 
    - `pegadinhas`: no máximo 6, distintas, que façam sentido sem a questão na frente; as 4 primeiras ficam visíveis e o excedente (até 2) vai em `Ver mais N` dentro da própria seção.
    - `pergunta`: `{pergunta, resposta}`, uma pergunta curta; aparece como **Teste rápido** no fim da etapa Matéria do wizard, com "Revelar resposta".
    - Se errou: `meu_erro`: `{questao, marquei, por_que, certa, como_nao_cair}`; aparece no topo da aba **Questões**.
-   - O formato 2 **não tem** `decore`, `mapa`, `mapas` nem `explicacao`, e a ficha não tem a etapa "Como decorar" (o validador reprova se sobrar). As etapas do wizard são Matéria, Questões, Pegadinhas, Onde já caiu e Fontes. O legado mantém "Como decorar" com `decore` e `explicacao` até ser convertido.
+   - O formato 2 **não tem** `decore`, `mapa`, `mapas` nem `explicacao`, e a ficha não tem a etapa "Como decorar" (o validador reprova se sobrar). As etapas do wizard são Matéria, Questões, Pegadinhas, Onde já caiu e Fontes. Os 12 registrados já estão convertidos; card novo nasce no formato 2.
    - Nunca escreva "gabarito A" nem anotação interna no card.
    - Estes limites substituem os tetos das regras 4 e da seção 5 nos cards do formato 2.
 7. **Fechar**: `python validar_cards.py` e `python build.py`. Se o validador reprovar, corrija antes de enviar. Nunca escreva HTML na mão.

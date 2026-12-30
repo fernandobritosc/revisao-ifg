@@ -40,7 +40,7 @@ Redesign aprovado pelo usuário a partir de capturas de um protótipo. A página
 - `topic-pulse`: resumo do tópico na lateral (questões, erros, padrões, incidência máxima) e CTA "Fazer uma revisão rápida".
 - `topic-hero`: código, kicker, título serif, descrição e quatro stat chips.
 - `topic-mode`: abas "1 · Estudar tópico" e "2 · Analisar incidências".
-- `topic-nav` (wizard): etapas numeradas em segmentos iguais — formato 2: 1 Matéria · 2 Questões · 3 Pegadinhas · 4 Onde já caiu · 5 Fontes; o legado inclui Como decorar como etapa 2 (6 no total). Uma visível por vez; reabrir o assunto volta à etapa inicial (`#ASSUNTO/SECAO`).
+- `topic-nav` (wizard): etapas numeradas em segmentos iguais — 1 Matéria · 2 Questões · 3 Pegadinhas · 4 Onde já caiu · 5 Fontes (todos os registrados estão no formato 2). Uma visível por vez; reabrir o assunto volta à etapa inicial (`#ASSUNTO/SECAO`).
 - `wizard-nav`: rodapé fixo da ficha com Voltar · `Etapa X de N` · Continuar (última etapa vira `Concluir` e volta à visão geral). Substitui `app-tabs`/`topic-mode` dentro da ficha (eles somem com assunto aberto).
 - `study-board`: placa navy com o "Seu último erro" (topo de Questões no formato 2) ou âncoras de memorização (legado).
 - `notice`: aviso âmbar (armadilhas) e azul (rastreabilidade).

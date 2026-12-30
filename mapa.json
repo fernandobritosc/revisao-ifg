@@ -116,16 +116,6 @@
           "status": "em-mapeamento",
           "questoes": 1,
           "erros": 0,
-          "decore": {
-            "chave": "CRASE = `a` + artigo definido feminino `a/as`; `a + verbo` = sem crase",
-            "truque": "à=a+a · às=a+as · a uma=a+uma · `a` + verbo não é crase",
-            "erro": "Dizer que `a evitar` tem artigo; confundir `a + verbo`, `a + uma`, `a + a`, `a + as`"
-          },
-          "explicacao": [
-            "Na alternativa correta, `Se o medo nos ajuda a evitar o perigo`, a preposição `a` é seguida do verbo `evitar`, não de artigo. Portanto não há crase.",
-            "Crase = fusão entre preposição `a` + artigo definido feminino `a/as`: `à` = `a` + `a`; `às` = `a` + `as`. Em `às duas turmas`, `à tarefa`, `à ação`, há artigo definido. Em `a uma atividade`, há artigo indefinido `uma`.",
-            "`a + verbo`: crase proibida. `a + artigo indefinido feminino`: crase proibida. Nem toda preposição `a` tem artigo."
-          ],
           "incidencias": [
             {
               "texto": "Preposição `a` não seguida de artigo: `a + verbo`, sem crase (`Se o medo nos ajuda a evitar...`)",
@@ -137,9 +127,8 @@
           ],
           "pegadinhas": [
             "Dizer que `a evitar` tem artigo — `a` é preposição e `evitar` é verbo.",
-            "Confundir `às` com artigo indefinido — `às` = `a` + artigo definido `as`.",
-            "Confundir `à` com outra coisa — `à` = `a` + artigo definido `a`.",
-            "Esquecer `a uma atividade` — `a` + artigo indefinido `uma`, não crase."
+            "Confundir `às`/`à` com artigo indefinido — são `a` + artigo definido `as`/`a`.",
+            "Marcar crase em `a uma atividade` — `a` + indefinido `uma` não funde."
           ],
           "questoes_lista": [
             "#1931678 · AOCP 2021 · Agente em Saneamento (SANESUL) — acerto (A)"
@@ -147,7 +136,24 @@
           "fontes": [
             "Questão #1931678 — AOCP 2021 — preposição `a` antes de verbo não seguida de artigo",
             "Regras de crase citadas na resolução da questão"
-          ]
+          ],
+          "formato": 2,
+          "materia": [
+            {
+              "titulo": "Crase: fusão a + a(s)",
+              "regra": "Crase é a fusão da preposição `a` com o artigo definido feminino `a/as`: `à` = a + a; `às` = a + as. `a` + verbo e `a` + artigo indefinido (`a uma`) não têm crase.",
+              "porque": "Nem toda preposição `a` é seguida de artigo: em `ajuda a evitar`, o `a` é só preposição e `evitar` é verbo — não há o que fundir.",
+              "exemplo": "`ajuda a evitar o perigo`: sem crase. `às duas turmas`, `à tarefa`: com crase (há artigo definido).",
+              "cai_assim": "Dizer que `a evitar` tem artigo, confundir `às` com indefinido ou marcar crase em `a uma atividade`.",
+              "incidencias": [
+                "#1931678"
+              ]
+            }
+          ],
+          "pergunta": {
+            "pergunta": "`Ajuda a evitar o perigo` tem crase? Por quê?",
+            "resposta": "Não: `a` é preposição e `evitar` é verbo, sem artigo definido para fundir."
+          }
         },
         {
           "id": "CC-1.9",
@@ -155,20 +161,6 @@
           "status": "em-mapeamento",
           "questoes": 9,
           "erros": 3,
-          "decore": {
-            "chave": "ARTIGO INDEFINIDO `um` introduz referente; `o/os` referencia",
-            "truque": "um = novo referente indefinido; o = depois referencia o mesmo ser; `o` nem sempre é artigo",
-            "erro": "Dizer que todos os `o` são artigos; confundir artigo indefinido/definido; achar que é só critério semântico; artigo indica só gênero"
-          },
-          "explicacao": [
-            "Artigo indefinido `um`: introduz referente novo no texto. Na frase, `um Leão`, `um ratinho` apresentam os seres; depois `o Leão`, `o ratinho` referenciam. No exemplo da resolução, `um bicho` introduz; `O bicho` referencia o mesmo bicho.",
-            "Nem todos os `o` em destaque são artigos definidores. Em `para o engolir`, o termo `o` é pronome demonstrativo e retoma `ratinho`.",
-            "Os artigos definidos não introduzem referente novo. São os artigos indefinidos que introduzem.",
-            "Não é critério apenas semântico. Artigo pode antepor qualquer classe de palavra; não é só antepor aos substantivos.",
-            "Artigos indicam gênero e número, não só gênero. `o ônibus` singular; `os ônibus` plural.",
-            "Artigos definidos `o/a/os/as` + número. `as galinhas`, `os homens`: definidos + plural. `as`/`os` não são artigos indefinidos. Artigo indefinido = `um/uma/uns/umas`.",
-            "`a` pode ser **preposição** ou **artigo**. `a + verbo`, `a + indefinido`, `a + masculino` = preposição. `a língua` = artigo definido + substantivo."
-          ],
           "incidencias": [
             {
               "texto": "Artigo indefinido `um` introduz referente novo no texto; depois `o/os` referencia o mesmo ser (e nem todo `o`/`os` é artigo definidor; `os` + `que` pode ser pronome demonstrativo `aqueles que...`; `Para os que prestam...` `os` = pronome demonstrativo; `os de seus familiares` `ANULADA` por `direitos` elíptico vs `aqueles`)",
@@ -211,21 +203,12 @@
             }
           ],
           "pegadinhas": [
-            "Dizer que todos os `o` em destaque são artigos que definem substantivos — `para o engolir` tem `o` como pronome demonstrativo.",
-            "Escolher `os` + `que` como artigo definido em `são os que tiveram que trabalhar` — `os` é pronome demonstrativo, substituível por `aqueles`; demais `os` da questão antecedem substantivo.",
-            "`os de seus familiares`: `gabarito=D`, mas `ANULADA`; `os` pode ser artigo definido com `direitos` elíptico OU pronome demonstrativo `aqueles`; demais `os` da questão = artigo definido; usuário `resposta_dada=A`, `acerto=false`.",
-            "Escolher `Para os que prestam mais atenção aos céus` como artigo definido — `os` + `que` = pronome demonstrativo `aqueles`; demais `os` antecedem substantivo/`os detalhes do fim`, `os primórdios`, `os planetas`, `os detalhes`.",
-            "Dizer que artigos definidos introduzem referente novo — `um` introduz; `o/os` referencia.",
-            "Dizer que artigo é definido apenas por critério semântico / só antes de substantivos.",
-            "Dizer que artigo indica só gênero — indica gênero e número.",
-            "Dizer que `as` e `os` são artigos indefinidos — são artigos definidos.",
-            "Dizer que `as galinhas` e `os homens` são singulares — são plurais; artigo indica número.",
-            "Escolher `a` antes de verbo (`ajudar`, `pedir`, `responder`, `tender`) como artigo — é preposição.",
-            "Escolher `a` antes de indefinido (`algumas`, `voluntários`) como artigo — é preposição.",
-            "Em `a qualquer momento`, `a` é preposição + `qualquer` pronome indefinido; `a qualquer momento` é locução adverbial temporal, não artigo; distrator: `Acabou a graça`, `A filha`, `tornar a vida`, `transgredir a lista` usam artigo.",
-            "Esquecer `a língua`: `a` artigo definido + `língua`.",
-            "`substantivo` quanto ao `gênero`: `IV` errada; `filho/filha` NÃO `dois gêneros sem flexão`, há `flexão`; `artista` = dois gêneros sem flexão; `I/II/III` certas; `gabarito=E`.",
-            "`esponja` NÃO `artigo`/`pronome`/`verbo`; `a` `artigo definido`; `esponja` `substantivo`; `gabarito=D`."
+            "Escolher `os` + `que` como artigo definido (`são os que tiveram que trabalhar`) — é pronome demonstrativo, substituível por `aqueles`.",
+            "Dizer que artigos definidos introduzem referente novo — quem introduz é o indefinido `um`; `o/os` referencia.",
+            "Dizer que artigo indica só gênero — indica gênero e número (`as galinhas` é plural).",
+            "Dizer que `as` e `os` são artigos indefinidos — são definidos; indefinidos são `um/uma/uns/umas`.",
+            "Escolher `a` antes de verbo (`ajudar`) ou de indefinido (`algumas`) como artigo — é preposição.",
+            "Dizer que `filho/filha` são dois gêneros sem flexão — há flexão; dois gêneros sem flexão é o caso de `artista`."
           ],
           "questoes_lista": [
             "#1770925 · AOCP 2021 · Professor (Pref Teresópolis)/Língua Portuguesa — ERRO (marquei D, gabarito A)",
@@ -238,15 +221,74 @@
             "Questão #2191803 — AOCP 2017 — sem gabarito formal; julgamento Errado",
             "O Pequeno Príncipe — excerto citado: “Eu caço as galinhas e os homens me caçam.”",
             "Questão #1422334 — AOCP 2015 — `a` artigo em `a língua` vs preposição",
-            "Questão #1430996 — Instituto AOCP 2015 — `a qualquer momento` = preposição + pronome indefinido `qualquer`; locução adverbial temporal; gabarito B; `Rosely Sayao`, `http://www1.folha.uol.com.br/colunas/roselysayao/2014/07/1489356-a-lista-de-desejos.shtml`",
-            "Questão #1421915 — Instituto AOCP 2014 — `os` + `que` = pronome demonstrativo, substituível por `aqueles`; não artigo definido; gabarito C; `Marcelo Gleiser`, `http://www1.folha.uol.com.br/colunas/marcelogleiser/2013/12/1388789-homenagem-ao-fracasso.shtml`; `(e mais 20 concursos)` ignorado",
-            "Questão #1434168 — Instituto AOCP 2014 — `os de seus familiares` `ANULADA`; gabarito D; `os` artigo definido com `direitos` elíptico OU pronome demonstrativo `aqueles`; usuário A `acerto=false`; `Mônica Tarantino`, `http://www.istoe.com.br/colunas-e-blogs/coluna/327091_CULTU-RAL+PARA+CONTROLAR+A+DIABETES`; `(e mais 3 concursos)` ignorado",
-            "Questão #1428891 — Instituto AOCP 2014 — `Para os que prestam mais atenção aos céus` `os` pronome demonstrativo `aqueles`; não artigo; gabarito C; `Marcelo Gleiser`, `http://www1.folha.uol.com.br/colunas/marcelogleiser/2013/12/1390952-o-fim-e-o-comeco.shtml`",
-            "Questão #4006033 — Instituto AOCP 2026 — `substantivo` quanto ao `gênero`, `NGB`, `Mattoso Câmara`, `sobrecomum`, `epiceno`, `gênero único`, `filho/filha`, `artista`; gabarito E; `I/II/III`.",
-            "Questão #3099010 — Instituto AOCP 2024 — `esponja` `substantivo`; `a` `artigo definido`; `com` preposição; `já` advérbio; `tô indo` locução verbal; `sim` advérbio; `hehe` onomatopeia; gabarito D; `https://www.riocontraoaedes.rj.gov.br/material-para-baixar`; `(e mais 2 concursos)` ignorado",
+            "Questão #1430996 — Instituto AOCP 2015 — `a qualquer momento` = preposição + pronome indefinido `qualquer`; locução adverbial temporal; resposta registrada; `Rosely Sayao`, `http://www1.folha.uol.com.br/colunas/roselysayao/2014/07/1489356-a-lista-de-desejos.shtml`",
+            "Questão #1421915 — Instituto AOCP 2014 — `os` + `que` = pronome demonstrativo, substituível por `aqueles`; não artigo definido; resposta registrada; `Marcelo Gleiser`, `http://www1.folha.uol.com.br/colunas/marcelogleiser/2013/12/1388789-homenagem-ao-fracasso.shtml`; `(e mais 20 concursos)` ignorado",
+            "Questão #1434168 — Instituto AOCP 2014 — `os de seus familiares` `ANULADA`; resposta registrada; `os` artigo definido com `direitos` elíptico OU pronome demonstrativo `aqueles`; o aluno A; `Mônica Tarantino`, `http://www.istoe.com.br/colunas-e-blogs/coluna/327091_CULTU-RAL+PARA+CONTROLAR+A+DIABETES`; `(e mais 3 concursos)` ignorado",
+            "Questão #1428891 — Instituto AOCP 2014 — `Para os que prestam mais atenção aos céus` `os` pronome demonstrativo `aqueles`; não artigo; resposta registrada; `Marcelo Gleiser`, `http://www1.folha.uol.com.br/colunas/marcelogleiser/2013/12/1390952-o-fim-e-o-comeco.shtml`",
+            "Questão #4006033 — Instituto AOCP 2026 — `substantivo` quanto ao `gênero`, `NGB`, `Mattoso Câmara`, `sobrecomum`, `epiceno`, `gênero único`, `filho/filha`, `artista`; resposta registrada; `I/II/III`.",
+            "Questão #3099010 — Instituto AOCP 2024 — `esponja` `substantivo`; `a` `artigo definido`; `com` preposição; `já` advérbio; `tô indo` locução verbal; `sim` advérbio; `hehe` onomatopeia; resposta registrada; `https://www.riocontraoaedes.rj.gov.br/material-para-baixar`; `(e mais 2 concursos)` ignorado",
             "Carol Castro — 5 dicas da ciência para você tomar boas decisões",
             "Adaptado de http://super.abril.com.br/blogs/cienciamaluca/5-dicas-daciencia-para-voce-tomar-boas-decisoes/"
-          ]
+          ],
+          "formato": 2,
+          "materia": [
+            {
+              "titulo": "`um` introduz, `o` referencia",
+              "regra": "Artigo indefinido `um` introduz referente novo; depois, `o/os` referencia o mesmo ser. E nem todo `o/os` é artigo definidor: `os` + `que` pode ser pronome demonstrativo (= aqueles).",
+              "porque": "Em `para o engolir`, `o` é pronome demonstrativo que retoma `ratinho` — não define substantivo. Definido nunca introduz referente novo.",
+              "exemplo": "`um bicho` aparece; `O bicho` retoma o mesmo. `São os que tiveram que trabalhar`: `os` = aqueles.",
+              "cai_assim": "Dizer que todos os `o` em destaque são artigos definidos, ou que definido introduz referente novo.",
+              "incidencias": [
+                "#1770925",
+                "#1421915",
+                "#1434168",
+                "#1428891"
+              ]
+            },
+            {
+              "titulo": "Definido indica gênero e número",
+              "regra": "Artigos definidos `o/a/os/as` indicam gênero **e** número; indefinidos são `um/uma/uns/umas`. Artigo pode antepor qualquer classe de palavra, não só substantivo.",
+              "porque": "O critério não é só semântico: `as galinhas` e `os homens` são definidos e plurais — `as/os` nunca são indefinidos.",
+              "exemplo": "`o ônibus` (singular) × `os ônibus` (plural): o artigo carrega gênero e número.",
+              "cai_assim": "Dizer que `as/os` são indefinidos, que artigo indica só gênero, ou que artigo só antecede substantivo.",
+              "incidencias": [
+                "#2191803"
+              ]
+            },
+            {
+              "titulo": "`a`: artigo ou preposição",
+              "regra": "`a` + substantivo definido = artigo (`a língua`). `a` + verbo, + indefinido ou + masculino = preposição. Em `a qualquer momento`, `a` é preposição e `qualquer`, pronome indefinido.",
+              "porque": "O teste é o que vem depois: substantivo definido pede artigo; verbo/indefinido pede só a preposição.",
+              "exemplo": "`a língua` (artigo) × `a evitar`, `a uma atividade`, `a qualquer momento` (preposição).",
+              "cai_assim": "Escolher `a` antes de verbo ou de indefinido como se fosse artigo definido.",
+              "incidencias": [
+                "#1422334",
+                "#1430996"
+              ]
+            },
+            {
+              "titulo": "Substantivo: gênero e classe na frase",
+              "regra": "Quanto ao gênero, há substantivos de dois gêneros sem flexão (`artista`), sobrecomuns (`criança`, `testemunha`: gênero único) e epicenos (`cobra`, `jacaré`: + macho/fêmea). `filho/filha` têm flexão.",
+              "porque": "Na frase, cada palavra vale pela função: `esponja` nomeia (substantivo); `a` antes dela é artigo definido; `com` é preposição.",
+              "exemplo": "`Tô indo`: locução verbal. `Hehe`: onomatopeia. `Sim`/`já`: advérbios.",
+              "cai_assim": "Dizer que `filho/filha` são dois gêneros sem flexão, ou classificar `esponja` como artigo/pronome/verbo.",
+              "incidencias": [
+                "#4006033",
+                "#3099010"
+              ]
+            }
+          ],
+          "pergunta": {
+            "pergunta": "Em `são os que tiveram que trabalhar`, `os` é artigo definido?",
+            "resposta": "Não: `os` + `que` é pronome demonstrativo (= aqueles...). Artigo definido antecede substantivo."
+          },
+          "meu_erro": {
+            "questao": "#1434168",
+            "marquei": "A — `a pessoa conhece os recursos públicos` (tratei como a exceção pedida)",
+            "por_que": "A EXCETO é a D: em `os de seus familiares`, `os` não antecede substantivo expresso (vale por `direitos` elíptico ou como pronome `aqueles`) — não é artigo definido típico como nas demais.",
+            "certa": "D — `defender seus direitos e os de seus familiares` é a alternativa em que `os` não funciona como artigo definido",
+            "como_nao_cair": "Em questão EXCETO de artigo, cheque cada `o/os`: se não antecede substantivo expresso (`os` + que/de = `aqueles`), ele é a exceção."
+          }
         },
         {
           "id": "CC-1.10",
@@ -632,17 +674,6 @@
           "questoes": 1,
           "erros": 0,
           "nota": "O Anexo III cita da CF apenas o Título III, Cap. VII e o Título VIII, Caps. III e IV. Este nó foi criado porque a questão #2775249 cobrou os arts. 18, 20, 21, 26 e 28 — fora desse recorte. Fica registrado para não perder a informação; o usuário decide se mantém.",
-          "decore": {
-            "chave": "UNIÃO × ESTADOS",
-            "truque": "18 = entes da federação · 20 = bens da União · 21 = competências da União · 26 = bens dos Estados · 28 = eleição do governador",
-            "erro": "Território não é ente autônomo; minério do subsolo é da União; 1º turno da eleição é no PRIMEIRO domingo de outubro."
-          },
-          "explicacao": [
-            "São entes autônomos da federação apenas União, Estados, Distrito Federal e Municípios (art. 18). Territórios integram a União e não são entes autônomos (§2º).",
-            "Bens da União (art. 20): recursos minerais, inclusive os do subsolo, e terras devolutas indispensáveis à defesa das fronteiras, fortificações, vias federais e preservação ambiental.",
-            "Bens dos Estados (art. 26): terras devolutas não compreendidas entre as da União. Competência da União (art. 21, VI): autorizar e fiscalizar produção e comércio de material bélico.",
-            "Governador e vice: 1º turno no primeiro domingo de outubro; 2º turno, se houver, no último domingo de outubro; posse em 6 de janeiro (art. 28)."
-          ],
           "incidencias": [
             {
               "texto": "Territórios não são entes autônomos: integram a União (art. 18, §2º)",
@@ -682,7 +713,7 @@
           ],
           "pegadinhas": [
             "Colocar Territórios como entes autônomos da federação.",
-            "Atribuir recursos minerais e subsolo aos Estados e ao DF.",
+            "Atribuir recursos minerais e subsolo aos Estados e ao DF — são bens da União.",
             "Trocar 'primeiro domingo' por 'último domingo' no 1º turno da eleição de governador.",
             "Dizer que todas as terras devolutas são dos Estados — as de defesa/vias/ambiente são da União."
           ],
@@ -697,7 +728,34 @@
             "CF/88 art. 26, IV",
             "CF/88 art. 28",
             "Questão #2775249 — AOCP 2024 (PM PE)"
-          ]
+          ],
+          "formato": 2,
+          "materia": [
+            {
+              "titulo": "Federação, bens e terras devolutas",
+              "regra": "Entes autônomos: União, Estados, DF e Municípios (art. 18); territórios integram a União. Bens da União (art. 20): minerais do subsolo e terras devolutas de defesa/vias/ambiente. As demais terras devolutas são dos Estados (art. 26).",
+              "porque": "Território não é ente autônomo (§2º), e o subsolo mineral não é dos Estados: é bem da União (XXIX→IX do art. 20).",
+              "exemplo": "Minério extraído em estado: o recurso é da União. Terra devoluta comum: do Estado; a de fronteira/defesa: da União.",
+              "cai_assim": "Colocar Territórios como entes autônomos ou atribuir o subsolo aos Estados/DF.",
+              "incidencias": [
+                "#2775249"
+              ]
+            },
+            {
+              "titulo": "Competência e eleição de governador",
+              "regra": "A União autoriza e fiscaliza produção e comércio de material bélico (art. 21, VI). Governador: 1º turno no **primeiro** domingo de outubro; 2º, se houver, no último domingo; posse em 6 de janeiro (art. 28).",
+              "porque": "A troca clássica é primeiro↔último domingo no 1º turno — o texto do art. 28 é expresso.",
+              "exemplo": "Eleição estadual em ano par: confira o calendário no primeiro domingo de outubro.",
+              "cai_assim": "Trocar `primeiro domingo` por `último domingo` no 1º turno, ou dar o material bélico aos Estados.",
+              "incidencias": [
+                "#2775249"
+              ]
+            }
+          ],
+          "pergunta": {
+            "pergunta": "Territórios federais são entes autônomos da federação?",
+            "resposta": "Não: integram a União (art. 18, §2º). Entes autônomos são União, Estados, DF e Municípios."
+          }
         }
       ]
     },
@@ -735,17 +793,6 @@
           "status": "em-mapeamento",
           "questoes": 5,
           "erros": 0,
-          "decore": {
-            "chave": "CPU = Unidade Central de Processamento (chip que executa as instruções)",
-            "truque": "U + C + A = Unidade de Controle e Unidade de Lógica e Aritmética; registradores são pequenos registros dentro do chip",
-            "erro": "Erros clássicos: afirmar que a CPU tem portas de conexão (USB/LPT); que contém ROM; que usa o HD como memória primária; que tem suporte a plug-and-play"
-          },
-          "explicacao": [
-            "CPU (Unidade Central de Processamento) é o chip responsável por interpretar e executar as instruções dos programas; é o dispositivo eletrônico mais importante do computador.",
-            "O chip é formado por dois blocos funcionais: a Unidade de Controle (UC), que gerencia, decodifica e executa as instruções, e a Unidade de Lógica e Aritmética (ULA), que realiza os cálculos lógicos e aritméticos.",
-            "Dentro do encapsulamento da CPU também existem os registradores: unidades muito pequenas e extremamente rápidas de memória.",
-            "Memórias dentro da CPU: registradores e cache. Não há ROM nem HD dentro da CPU — a ROM fica na placa-mãe e o HD é um dispositivo de memória secundária, não a memória primária das informações."
-          ],
           "incidencias": [
             {
               "texto": "CPU é o chip que interpreta e executa as instruções dos programas; se constitui pela ULA, UC e Registradores",
@@ -778,8 +825,8 @@
             }
           ],
           "pegadinhas": [
-            "Assumir que a CPU tem portas USB/LPT — as portas ficam no gabinete e chegam à placa-mãe por barramentos",
-            "Assumir que ROM/HD estão dentro da CPU — dentro do encapsulamento são a cache e os registradores"
+            "Assumir que a CPU tem portas USB/LPT — as portas ficam no gabinete e chegam à placa-mãe por barramentos.",
+            "Assumir que ROM/HD estão dentro da CPU — dentro do encapsulamento são a cache e os registradores."
           ],
           "questoes_lista": [
             "#2016286 · AOCP 2022 · Assistente em Administração (Pref Belém (PA)) — acerto (D)",
@@ -789,7 +836,37 @@
             "#1912989 · AOCP 2022 · Assistente em Previdência (IPE Prev) — acerto (B)"
           ],
           "fora_do_resumo": [],
-          "fontes": []
+          "fontes": [],
+          "formato": 2,
+          "materia": [
+            {
+              "titulo": "CPU: UC, ULA e registradores",
+              "regra": "CPU é o chip que interpreta e executa as instruções dos programas. Dentro dele: Unidade de Controle (UC, decodifica/executa), Unidade de Lógica e Aritmética (ULA, calcula) e registradores, memórias minúsculas e rápidas.",
+              "porque": "Portas USB/LPT não ficam na CPU: ficam no gabinete/placa-mãe, ligadas por barramentos. Dentro do encapsulamento só cache e registradores.",
+              "exemplo": "Decodificar instrução = UC; somar dois valores = ULA; guardar dado temporário rapidinho = registrador.",
+              "cai_assim": "Afirmar que CPU tem portas, contém ROM ou usa o HD como memória primária.",
+              "incidencias": [
+                "#2016286",
+                "#2254167"
+              ]
+            },
+            {
+              "titulo": "Memórias: ROM e cache",
+              "regra": "ROM é memória só de leitura (não grava/altera/apaga) e não volátil: os dados ficam mesmo desligando. Cache é memória de acesso rápido (SRAM) que trabalha junto do processador, entre a DRAM e a CPU.",
+              "porque": "ROM fica na placa-mãe, não dentro da CPU; HD é memória secundária, não a primária das informações em execução.",
+              "exemplo": "Firmware gravado na ROM sobrevive ao desligamento; cache entrega o dado à CPU antes da DRAM.",
+              "cai_assim": "Dizer que ROM é volátil/gravável, ou que a cache substitui a RAM principal.",
+              "incidencias": [
+                "#2017771",
+                "#1912989",
+                "#2253409"
+              ]
+            }
+          ],
+          "pergunta": {
+            "pergunta": "O que fica dentro do encapsulamento da CPU?",
+            "resposta": "Registradores e cache (além de UC e ULA). ROM fica na placa-mãe; HD é memória secundária externa."
+          }
         },
         {
           "id": "CC-4.2",
@@ -805,19 +882,6 @@
           "status": "em-mapeamento",
           "questoes": 6,
           "erros": 2,
-          "decore": {
-            "chave": "EXCEL: CIFRÃO, SOMASE(S), MAIOR, SE(E()), MACROS E GRÁFICO DINÂMICO",
-            "truque": "$ fixa coluna/linha; SOMASE(S) soma com critérios; MAIOR(matriz;k) devolve o k-ésimo maior; SE(teste;verdadeiro;falso) escolhe conforme a condição e E() exige todas; CSV não bloqueia a pasta, macro atualiza dados e gráfico; referências estruturadas da Tabela mais gráfico nela geram atualização automática.",
-            "erro": "SOMA não admite critérios; CONT.SE conta, não soma; MÉDIASES calcula média; gráfico com intervalo fixo não acompanha linhas novas. Erro meu em #3814702: marquei 22 (B), o correto é 13 (C)."
-          },
-          "explicacao": [
-            "Referência relativa: sem cifrão, a célula se ajusta ao deslocamento (B1 em C1 → C3 vira B3); absoluta: o cifrão congela — $A1 fixa coluna, A$1 fixa linha, $A$1 fixa ambas. Em #3814702, =$A$1+B1 em C1 vira =$A$1+B3 em C3 → 13; eu marquei 22 (B). O enunciado pede o VALOR, não a fórmula.",
-            "SOMASE e SOMASES somam só quando os critérios são verdadeiros: SOMASE(intervalo; critérios; intervalo_soma) e SOMASES(intervalo_soma; intervalo_crít1; crit1; ...). Em #3966929, soma [Valor] com [Pago] = Sim e mês de H1; em #4021771, =SOMASE(B3:B7;\"<>100\";C3:C7) soma 50 + 20 + 35 + 15 = 120 — o critério vai entre aspas e o intervalo_soma pode diferir do avaliado.",
-            "Referências estruturadas (Vendas[Valor], Vendas[Pago]) e gráfico criado a partir da Tabela tornam a solução dinâmica: novas linhas entram sozinhas na fórmula e no gráfico. Intervalo fixo ou área de impressão não têm esse efeito.",
-            "SE(teste; verdadeiro; falso) escolhe um valor conforme a condição; E() só é verdadeiro se TODOS os argumentos forem. Em #3967468: E(C2>100; C3<600) é falso porque C2 = 100 não é maior que 100, então C4 = C2/2 = 50 e C5 = 100 + 500 + 50 = 650, não 850.",
-            "MAIOR(matriz; k) devolve o k-ésimo maior valor. Em #4024499, =MAIOR(B3:B7;2) sobre 300, 253, 188, 122 e 107 retorna 253 — o segundo maior —, não 300. O item estava ERRADO.",
-            "Em #4067605: CSV é formato de importação, não bloqueia a pasta; macros atualizam dados externos e gráficos mantendo fórmulas, classificação e impressão. Tabela estruturada não invalida fórmulas, e quebras/numeração de página podem ser definidas antes de imprimir. Gabarito B; comentário elaborado do enunciado, sem resolução publicada."
-          ],
           "incidencias": [
             {
               "texto": "Excel: cifrão cria referência absoluta — $A$1 permanece ao copiar, enquanto a relativa B1 vira B3; valor exibido em C3 = 13",
@@ -857,13 +921,12 @@
             }
           ],
           "pegadinhas": [
-            "Esquecer que $ antes da coluna e da linha ($A$1) congela a referência por completo.",
-            "Confundir fórmula copiada com valor exibido: a questão pede o valor (13), não a fórmula. Erro meu em #3814702: marquei 22 (B); o correto é 13 (C).",
-            "SOMA não admite critérios (use SOMASES); CONT.SE conta e MÉDIASES calcula média. Critério \"<>100\" é diferente de 100, não menor; intervalo_soma pode diferir do avaliado.",
-            "Gráfico com intervalo fixo ou área de impressão não acompanha novas linhas: deve nascer da Tabela.",
-            "MAIOR(matriz;2) é o SEGUNDO maior, não o maior da lista. Em #4024499, o enunciado dizia 300, mas o correto é 253.",
-            "Cuidado com limites rígidos em SE/E: C2 = 100 NÃO é maior que 100; uma proposição falsa derruba o E() e leva ao valor falso. Em #3967468, o total é 650, não 850.",
-            "Não ache que CSV bloqueia a planilha, que classificar em tabela invalida fórmulas ou que quebras de página só se definem ao imprimir. Erro meu em #4067605: marquei D; o correto é B."
+            "Esquecer o cifrão: em `$A$1`, coluna **e** linha ficam congeladas ao copiar.",
+            "Responder a fórmula copiada quando o enunciado pede o valor (13, não a fórmula).",
+            "Usar SOMA para somar com critério — SOMA não admite; CONT.SE conta, MÉDIASES tira média.",
+            "Achar que gráfico de intervalo fixo acompanha linhas novas — só o gráfico nascido da Tabela acompanha.",
+            "Ler MAIOR(matriz;2) como o maior: é o segundo maior (253, não 300).",
+            "Tratar 100 como maior que 100 em SE/E(): um teste falso derruba o E() inteiro (total 650, não 850)."
           ],
           "questoes_lista": [],
           "fora_do_resumo": [],
@@ -873,8 +936,64 @@
             "Resolução da questão #4021771 (CEBRASPE/CESPE 2026) — SOMASE com critério \"<>100\" e intervalo_soma C3:C7",
             "Resolução da questão #4024499 (CEBRASPE/CESPE 2026) — função MAIOR(matriz; k), k-ésimo maior valor",
             "Resolução da questão #3967468 (CEBRASPE/CESPE 2026) — SE com E() aninhado e SOMA(C2:C4) = 650",
-            "Questão #4067605 (INSTITUTO MAIS 2026) — gabarito B informado no enunciado; comentário elaborado a partir do enunciado, SEM resolução publicada (não é fonte externa)"
-          ]
+            "Questão #4067605 (INSTITUTO MAIS 2026) — resposta registrada informado no enunciado; comentário elaborado a partir do enunciado, SEM resolução publicada (não é fonte externa)"
+          ],
+          "formato": 2,
+          "materia": [
+            {
+              "titulo": "SOMASE/SOMASES e tabela dinâmica",
+              "regra": "SOMASE/SOMASES somam só com critérios verdadeiros (critério entre aspas); intervalo_soma pode diferir do avaliado. Referências estruturadas e gráfico nascido da Tabela acompanham linhas novas sozinhos.",
+              "porque": "O intervalo_soma pode ser diferente do intervalo avaliado — e gráfico de intervalo fixo não acompanha inclusão de linhas.",
+              "exemplo": "`=SOMASE(B3:B7;\"<>100\";C3:C7)` soma 50 + 20 + 35 + 15 = 120 (≠100, não menor).",
+              "cai_assim": "Usar SOMA esperando critério, ou gráfico/área de impressão fixa achando que atualiza.",
+              "incidencias": [
+                "#3966929",
+                "#4021771"
+              ]
+            },
+            {
+              "titulo": "Referência absoluta ($) e valor exibido",
+              "regra": "Sem cifrão, a referência se ajusta ao deslocar (B1 em C1 → C3 vira B3); `$A1` fixa a coluna, `A$1` fixa a linha, `$A$1` fixa ambas. O enunciado costuma pedir o **valor**, não a fórmula copiada.",
+              "porque": "Esquecer um cifrão muda a célula destino — e trocar valor por fórmula é o erro que derruba a questão.",
+              "exemplo": "`=$A$1+B1` copiado de C1 para C3 vira `=$A$1+B3` → valor 13.",
+              "cai_assim": "Marcar o valor da referência relativa sem o cifrão, ou responder a fórmula quando pediram o número.",
+              "incidencias": [
+                "#3814702"
+              ]
+            },
+            {
+              "titulo": "SE/E() e MAIOR: condição e posição",
+              "regra": "SE(teste; verdadeiro; falso) escolhe conforme a condição; E() só é verdade se **todos** forem verdadeiros — um falso leva ao valor falso. MAIOR(matriz; k) devolve o k-ésimo maior valor.",
+              "porque": "Limites são rígidos: 100 não é maior que 100. E `MAIOR(...,2)` é o segundo maior, não o maior da lista.",
+              "exemplo": "Em #3967468, E(C2>100; C3<600) falha (C2=100) → C4=50 → total 650. MAIOR(B3:B7;2) = 253, não 300.",
+              "cai_assim": "Tratar `>=` como `>`, ou ler MAIOR com k=2 como se fosse o máximo.",
+              "incidencias": [
+                "#4024499",
+                "#3967468"
+              ]
+            },
+            {
+              "titulo": "CSV, macros e impressão",
+              "regra": "CSV é importação de dados externos — não bloqueia a pasta. Macro atualiza dados e gráfico mantendo fórmulas, classificação e impressão; tabela estruturada não invalida fórmulas; quebras se definem antes de imprimir.",
+              "porque": "Classificar em tabela e usar macro são recursos de automação: mantêm o vínculo com os dados, não quebram a pasta.",
+              "exemplo": "Importar CSV, montar Tabela + gráfico e rodar macro de atualização: fórmulas e impressão continuam ativas.",
+              "cai_assim": "Achar que CSV bloqueia conteúdo, que tabela invalida fórmulas ou que quebra de página só existe na impressão.",
+              "incidencias": [
+                "#4067605"
+              ]
+            }
+          ],
+          "pergunta": {
+            "pergunta": "SOMA aceita critérios como `\"<>100\"` no Excel?",
+            "resposta": "Não. Para somar com critério use SOMASE/SOMASES; SOMA só soma o intervalo."
+          },
+          "meu_erro": {
+            "questao": "#4067605",
+            "marquei": "D — classificar em tabela estruturada invalida as fórmulas e impede a atualização automática dos gráficos",
+            "por_que": "Classificar em tabela não invalida fórmulas: a macro atualiza dados externos e o gráfico mantendo fórmulas, classificação e impressão ativas — e CSV é importação, não bloqueio.",
+            "certa": "B — macros possibilitam atualizar dados externos e gerar gráficos mantendo fórmulas, classificação e impressão",
+            "como_nao_cair": "Em Excel 365, desconfie de 'bloqueia/invalida/impede': CSV importa, tabela estruturada dinamiza e macro atualiza sem quebrar a pasta."
+          }
         },
         {
           "id": "CC-4.5",
@@ -898,17 +1017,6 @@
           "status": "em-mapeamento",
           "questoes": 1,
           "erros": 0,
-          "decore": {
-            "chave": "CD-RW: disco óptico regravável de armazenamento externo",
-            "truque": "RW = Read and Write — grava e regrava a mesma área; mídia não-volátil",
-            "erro": "Aceitar que CD-RW é write-once, volátil ou que tem senha de proteção"
-          },
-          "explicacao": [
-            "Disco óptico é mídia de armazenamento externo (não fica dentro do computador) que usa luz para ler/gravar dados em discos com reflexos.",
-            "A sigla CD-RW significa Compact Disc Read Write: 'Read' acesso à leitura, 'Write' gravação — e a mídia pode ser gravada e regravada várias vezes (apagando a área anterior).",
-            "A regravabilidade é o que torna CD-RW mais caro; CD-R (write-once) é mais barato. A capacidade de um CD é de ~700 MB, semelhante ao R.",
-            "Diferenças vistas nas alternativas erradas: CD-RW não tem senha de proteção por padrão, e mídias ópticas são não-voláteis (dados não são perdidos quando o computador é desligado)."
-          ],
           "incidencias": [
             {
               "texto": "CD-RW permite gravação e regravação (RW = Read and Write)",
@@ -919,16 +1027,33 @@
             }
           ],
           "pegadinhas": [
-            "Achar que CD-RW é write-once como CD-R",
-            "Achar que CD-RW tem senha de proteção",
-            "Achar que é volátil",
-            "Achar que capacidade é maior que CD-R"
+            "Achar que CD-RW é write-once como o CD-R.",
+            "Achar que CD-RW tem senha de proteção por padrão.",
+            "Achar que mídia óptica é volátil — dados persistem desligada.",
+            "Achar que a capacidade do CD-RW é maior que a do CD-R — ambas ~700 MB."
           ],
           "questoes_lista": [
             "#2251461"
           ],
           "fora_do_resumo": [],
-          "fontes": []
+          "fontes": [],
+          "formato": 2,
+          "materia": [
+            {
+              "titulo": "CD-RW: grava e regrava",
+              "regra": "CD-RW (Compact Disc Read Write) é disco óptico de armazenamento externo que grava **e regrava** a mesma área, apagando a anterior. É mídia não volátil; capacidade ~700 MB, semelhante à do CD-R.",
+              "porque": "Regravável custa mais que o CD-R write-once; senha de proteção não é padrão do CD-RW, e dado óptico não se perde ao desligar.",
+              "exemplo": "CD-RW: apaga e regrava várias vezes. CD-R: grava uma vez só, mais barato.",
+              "cai_assim": "Achar que CD-RW é write-once, volátil, tem senha por padrão ou capacidade maior que a do CD-R.",
+              "incidencias": [
+                "#2251461"
+              ]
+            }
+          ],
+          "pergunta": {
+            "pergunta": "CD-RW é write-once como o CD-R?",
+            "resposta": "Não: RW = regravável (grava e regrava a mesma área). Write-once é o CD-R."
+          }
         }
       ]
     },
@@ -945,19 +1070,6 @@
               "status": "em-mapeamento",
               "questoes": 10,
               "erros": 2,
-              "decore": {
-                "chave": "CLAREZA + IMPERSOALIDADE",
-                "truque": "C-O-C-C-I-F-N = Clareza, Objetividade, Concisão, Coesão, Impessoalidade, Formalidade, Norma-padrão",
-                "erro": "Culta ≠ rebuscada. Padrão culto fica acima de regionalismos e modismos — não confunda com impessoalidade ('isento da individualidade'), que é outro atributo."
-              },
-              "explicacao": [
-                "Redação oficial é o modo pelo qual o Poder Público redige comunicações oficiais e atos normativos. A finalidade é uma só: comunicar com objetividade e máxima clareza.",
-                "Os 7 atributos vêm do art. 37 da CF (publicidade, impessoalidade e eficiência). Decore a sigla C-O-C-C-I-F-N: Clareza e precisão · Objetividade · Concisão · Coesão e coerência · Impessoalidade · Formalidade e padronização · Norma padrão.",
-                "Na prova: clareza = frases curtas e ordem direta; concisão = corte de adjetivos e advérbios; impessoalidade = texto em nome do serviço, sem 'eu' e sem opinião; formalidade = linguagem culta, simples e uniforme.",
-                "Clareza na prática (MRPR 3.1): palavras simples, sigla explicada na 1ª referência, tempo verbal uniforme, sinonímia só quando necessária — nunca por estilo.",
-                "Concisão não é economia de pensamento: corte só o inútil e redundante. Dispense detalhes irrelevantes, adjetivos e advérbios inúteis e subordinação excessiva. Coesão = referência, substituição, elipse, conjunção. Coerência = ideias em ordem lógica.",
-                "Regra de ouro: culta não é rebuscada. O padrão culto é imprescindível porque fica acima das diferenças lexicais, morfológicas, sintáticas e regionais, dos modismos e das particularidades. Na dúvida, consulte dicionário e gramática (MRPR 3.6)."
-              ],
               "incidencias": [
                 {
                   "texto": "Linguagem culta, mas não rebuscada",
@@ -1013,18 +1125,12 @@
                 }
               ],
               "pegadinhas": [
-                "Trocar 'simples' por 'rebuscado': culta não quer dizer pomposa.",
-                "Usar 'formalidade' para defender frase longa — o certo é ordem direta.",
-                "Vender adjetivação ou opinião pessoal como 'enriquecimento' ou 'proximidade'.",
-                "Pessoalizar o haver em locução verbal: 'podem haver' no lugar de 'pode haver'.",
-                "Aceitar variação regional ou campanha de massa como exceção à norma padrão.",
-                "Trocar a lista de atributos por palavras parecidas: estilo e zelo, originalidade, detalhamento, suficiência, subjetividade, pessoalidade, informalidade.",
-                "Acreditar que figuras literárias são 'desejáveis' na formalidade — erro real: a correta era consulta ao dicionário.",
-                "Confundir clareza com ocultar informação, mudar o conteúdo ou adotar linguagem coloquial.",
-                "Achar que concisão autoriza cortar passagem substancial para encurtar — isso fere a precisão.",
-                "Confundir coesão com paralelismo sintático, pessoalidade ou informalidade.",
-                "Atribuir a razão do padrão culto à impessoalidade ('isento da individualidade') — erro real: isso é outro atributo.",
-                "Nas alternativas, trocar o atributo: A = impessoalidade, C = coesão, D = objetividade; só B é norma padrão."
+                "Trocar 'simples' por 'rebuscado': culta não quer dizer pomposa nem cheia de figuras literárias.",
+                "Vender adjetivação ou opinião pessoal como 'enriquecimento' ou 'proximidade' — impessoalidade é texto em nome do serviço.",
+                "Trocar a lista de atributos por parecidas: estilo, originalidade, suficiência, subjetividade, pessoalidade, informalidade.",
+                "Achar que concisão autoriza cortar passagem substancial — cortar o essencial fere a precisão.",
+                "Confundir coesão com paralelismo sintático ou com informalidade.",
+                "Atribuir a razão do padrão culto à impessoalidade ('isento da individualidade') — isso é outro atributo."
               ],
               "questoes_lista": [
                 "#3803997 · AOCP 2026 · Fiscal Sanitarista (SES-SC) — acerto (E)",
@@ -1048,7 +1154,58 @@
                 "Questões #3803997, #3563761, #3564013, #3564434, #3566142, #3626039, #3626147, #2853348, #2919359 e #2959223 (AOCP)",
                 "KASPARY, Adalberto J. — Redação Oficial: normas e modelos (2017)"
               ],
-              "notas": "Questões de outros cargos reaproveitadas: o ponto cobrado é o mesmo do edital IFG/301. A questão #3626039 toca CE-10.1 (memorando extinto no âmbito federal, absorvido pelo padrão ofício), mas não cobrou esse ponto — o texto está no bruto."
+              "notas": "Questões de outros cargos reaproveitadas: o ponto cobrado é o mesmo do edital IFG/301. A questão #3626039 toca CE-10.1 (memorando extinto no âmbito federal, absorvido pelo padrão ofício), mas não cobrou esse ponto — o texto está no bruto.",
+              "formato": 2,
+              "materia": [
+                {
+                  "titulo": "Concisão, coesão e clareza na prática",
+                  "regra": "Clareza: frases curtas, ordem direta, palavras simples, sigla explicada na 1ª referência. Concisão: corte só o inútil/redundante, nunca passagem substancial. Coesão: referência, substituição, elipse, conjunção.",
+                  "porque": "A finalidade única da redação oficial é comunicar com objetividade e máxima clareza (MRPR 3.1 e 3.3).",
+                  "exemplo": "Trocar sinônimo só quando necessário — nunca por estilo; economizar palavras sem cortar ideia.",
+                  "cai_assim": "Defender frase longa pela 'formalidade', ou cortar conteúdo essencial em nome da concisão.",
+                  "incidencias": [
+                    "#3626147",
+                    "#2853348",
+                    "#2919359",
+                    "#3626039",
+                    "#3563761"
+                  ]
+                },
+                {
+                  "titulo": "Norma padrão ≠ rebuscado",
+                  "regra": "Linguagem culta, mas não rebuscada: o padrão culto fica **acima** das diferenças lexicais, morfológicas, sintáticas e regionais, dos modismos e particularidades. Na dúvida, consulte dicionário e gramática (MRPR 3.6).",
+                  "porque": "A razão do padrão culto é uniformidade/transparência — não a impessoalidade ('isento da individualidade'), que é outro atributo.",
+                  "exemplo": "Palavra simples e correta vence a pomposa; variação regional não é exceção à norma-padrão.",
+                  "cai_assim": "Trocar 'simples' por 'rebuscado', ou atribuir a razão do padrão culto à impessoalidade.",
+                  "incidencias": [
+                    "#3803997",
+                    "#3564434",
+                    "#2959223",
+                    "#3566142"
+                  ]
+                },
+                {
+                  "titulo": "Os 7 atributos (C-O-C-C-I-F-N)",
+                  "regra": "Clareza e precisão · Objetividade · Concisão · Coesão e coerência · Impessoalidade · Formalidade e padronização · Norma padrão. Sem 'eu' e sem opinião pessoal na impessoalidade.",
+                  "porque": "A banca troca itens da lista por palavras parecidas: estilo, originalidade, subjetividade, pessoalidade, informalidade.",
+                  "exemplo": "Decore C-O-C-C-I-F-N e case cada definição ao atributo certo antes de marcar.",
+                  "cai_assim": "Aceitar 'pessoalidade'/'informalidade'/'originalidade' como atributos da lista oficial.",
+                  "incidencias": [
+                    "#3564013"
+                  ]
+                }
+              ],
+              "pergunta": {
+                "pergunta": "Qual sigla lista os 7 atributos da redação oficial?",
+                "resposta": "C-O-C-C-I-F-N: Clareza, Objetividade, Concisão, Coesão, Impessoalidade, Formalidade, Norma-padrão."
+              },
+              "meu_erro": {
+                "questao": "#2959223",
+                "marquei": "A — dever de ser isenta da interferência da individualidade de quem elabora (impessoalidade)",
+                "por_que": "Isso é a razão da impessoalidade. A questão pedia formalidade/padronização: o padrão culto é imprescindível por estar acima das diferenças regionais e dos modismos (MRPR 3.6).",
+                "certa": "B — estar acima das diferenças lexicais, morfológicas, sintáticas e regionais, dos modismos e das particularidades",
+                "como_nao_cair": "Cada distrator era a razão de outro atributo (A impessoalidade, C coesão, D objetividade): case o atributo pedido antes de marcar."
+              }
             },
             {
               "id": "CE-1.2",
@@ -1070,19 +1227,6 @@
               "questoes": 6,
               "erros": 2,
               "status": "em-mapeamento",
-              "decore": {
-                "chave": "Arquivologia em 6 pontos: singular/múltiplo · propriedades · público vs privado · fases · setorial/geral · permanente",
-                "truque": "SINGULAR=1 instituição, MÚLTIPLO=várias · propriedades: naturalidade, autenticidade, unicidade, organicidade, IMPARCIALIDADE · arquivo público: produzido E recebido por órgão público (Lei 8.159/91, art. 7º) · fases: corrente -> intermediário -> permanente · extensão: SETORIAL=uma unidade, GERAL/CENTRAL=várias · permanente: difusão, descrição, arranjo, ordenação; CLASSIFICAÇÃO NÃO",
-                "erro": "Confundir singular/múltiplo com fases ou localização · dizer parcialidade é propriedade (é imparcialidade) · dizer arquivo público é só produzido ou só recebido · confundir intermediário com corrente/permanente · 4 fases com descarte · valor terciário · horizontal/vertical é arquivamento · dizer classificação é atividade do permanente; no permanente é arranjo"
-              },
-              "explicacao": [
-                "Singular vs múltiplo: a classificação dos arquivos em singulares e múltiplos fundamenta-se na quantidade de instituições atendidas. Arquivo singular atende a uma única entidade, instituição ou produtor documental; arquivo múltiplo atende a mais de uma entidade ou reúne documentos de diferentes instituições/produtores.",
-                "Propriedades arquivísticas dos documentos: naturalidade, autenticidade, unicidade, organicidade e imparcialidade. A naturalidade vem da forma contínua e espontânea de produção; a autenticidade decorre de produção, manutenção e custódia regulares; a unicidade é o lugar próprio de cada documento; a organicidade é a relação natural com o conjunto do mesmo produtor; a imparcialidade é a ausência de intenção de construir uma versão para o futuro.",
-                "Arquivos públicos: são os conjuntos de documentos produzidos e recebidos por órgãos públicos, no exercício de funções administrativas, legislativas ou judiciárias. A base legal é o art. 7º da Lei 8.159/91. Arquivo público não é só produzido nem só recebido, e arquivo privado não faz parte da definição.",
-                "Fases do arquivo por idade: arquivo corrente/ativo usa com frequência e fica junto ao produtor; arquivo intermediário/semiativo tem baixo uso, aguarda destinação final e pode ficar fora da unidade produtora; arquivo permanente preserva documentos sem relação com a finalidade original, por valor histórico, probatório ou informativo.",
-                "Quanto à extensão de atuação: arquivo setorial atende a uma determinada unidade ou setor da organização; arquivo geral ou central é responsável pelo armazenamento e gestão de documentos de várias unidades ou setores.",
-                "Atividades típicas do arquivo permanente: difusão, descrição, arranjo e ordenação. Classificação documental NÃO é atividade típica do permanente; no arquivo permanente, o papel é executado pelo arranjo. Classificação se aplica a arquivos correntes e intermediários."
-              ],
               "incidencias": [
                 {
                   "texto": "Classificação singular/múltiplo: critério é a quantidade de instituições atendidas (singular = uma; múltiplo = várias)",
@@ -1128,23 +1272,12 @@
                 }
               ],
               "pegadinhas": [
-                "Dizer que singular/múltiplo depende da finalidade dos documentos — não depende, depende da quantidade de instituições atendidas.",
-                "Confundir singular/múltiplo com corrente/intermediário/permanente — esses são por idade dos documentos.",
-                "Confundir singular/múltiplo com centralizado/descentralizado — esses são por localização física.",
-                "Confundir singular/múltiplo com público/privado — esses são por natureza jurídica da instituição.",
+                "Dizer que singular/múltiplo depende da finalidade — depende da quantidade de instituições atendidas.",
                 "Dizer que parcialidade é propriedade arquivística — a correta é imparcialidade.",
-                "Dizer que arquivo publico e so produzido ou so recebido — e produzido E recebido (art. 7o, Lei 8.159/91).",
-                "Dizer que arquivos privados tambem sao arquivos públicos — privado e privado, separado do publico.",
-                "Confundir fases do arquivo (corrente/intermediário/permanente) com classificação singular/múltiplo — essas são por quantidade de instituições atendidas.",
-                "Dizer que arquivo intermediário é sinônimo de arquivo corrente — são fases distintas por idade e frequência de uso.",
-                "Dizer que há 4 fases do arquivo: corrente, intermediário, permanente ou descarte — descarte é destinação final, não fase.",
-                "Dizer que há valor terciário — valor é primário/secundário.",
-                "Confundir extensão de atuação (setorial/geral ou central) com singular/múltiplo ou com localização.",
-                "Dizer que natureza é arquivo especial/especializado/geral — natureza é público/privado.",
-                "Confundir horizontal/vertical com gênero — horizontal/vertical é arquivamento; gênero é textual/iconográfico/cartográfico/informático...",
-                "Dizer que classificação documental é atividade típica do arquivo permanente — no permanente, arranjo substitui; classificação vale em corrente/intermediário.",
-                "Confundir arranjo com classificação no arquivo permanente.",
-                "Esquecer difusão, descrição ou ordenação como atividades do arquivo permanente."
+                "Dizer que arquivo público é só produzido ou só recebido — é produzido E recebido (art. 7º, Lei 8.159/91).",
+                "Confundir intermediário com corrente — fases distintas por idade e frequência de uso.",
+                "Inventar a 4ª fase (descarte) ou o valor terciário — descarte é destinação; valor é primário/secundário.",
+                "Dizer que classificação é atividade típica do permanente — no permanente, arranjo substitui."
               ],
               "questoes_lista": [
                 "#4076132 · AOCP 2025 · Arquivista (IF PB) — ERRO (marquei C, gabarito E)",
@@ -1160,7 +1293,63 @@
                 "Lei 8.159/91, art. 7o — definicao de arquivos publicos",
                 "Fases do arquivo: corrente/intermediário/permanente (PAES, 1986)",
                 "PAES, Marilena Leite. Arquivo: teoria e prática. Rio de Janeiro: FGV, 1986."
-              ]
+              ],
+              "formato": 2,
+              "materia": [
+                {
+                  "titulo": "Classificação dos arquivos",
+                  "regra": "Singular × múltiplo: critério é a **quantidade de instituições atendidas** (uma × várias). Setorial × geral/central: extensão de atuação (uma unidade × várias).",
+                  "porque": "Critérios diferentes respondem perguntas diferentes: quantas instituições, quais unidades, há quanto tempo o documento existe.",
+                  "exemplo": "Arquivo de um só órgão = singular; arquivo central de vários setores = geral. O mesmo arquivo pode ser singular e setorial.",
+                  "cai_assim": "Dizer que singular/múltiplo depende da finalidade, ou trocar os cortes entre si.",
+                  "incidencias": [
+                    "#4076132",
+                    "#3020327"
+                  ]
+                },
+                {
+                  "titulo": "Propriedades arquivísticas",
+                  "regra": "Naturalidade (produção contínua/espontânea), autenticidade (produção/custódia regulares), unicidade (lugar próprio), organicidade (relação natural com o conjunto do produtor) e imparcialidade (sem intenção de construir versão do futuro).",
+                  "porque": "`Parcialidade` é o oposto da propriedade correta: a lista traz **imparcialidade**.",
+                  "exemplo": "Documento produzido no fluxo normal do órgão: naturalidade + organicidade com o conjunto.",
+                  "cai_assim": "Marcar parcialidade como propriedade arquivística.",
+                  "incidencias": [
+                    "#3563764"
+                  ]
+                },
+                {
+                  "titulo": "Arquivo público e fases por idade",
+                  "regra": "Arquivos públicos (Lei 8.159/91, art. 7º): produzidos **e** recebidos por órgãos públicos. Fases: corrente (uso frequente) → intermediário (baixo uso, aguarda destinação) → permanente (valor histórico/probatório).",
+                  "porque": "Descarte é destinação final, não quarta fase; valor é primário/secundário, não terciário.",
+                  "exemplo": "Pasta consultada toda semana = corrente; caixa no arquivo morto aguardando avaliação = intermediário.",
+                  "cai_assim": "Dizer 'só produzido ou só recebido', confundir intermediário com corrente, ou inventar a 4ª fase.",
+                  "incidencias": [
+                    "#3097531",
+                    "#3035631"
+                  ]
+                },
+                {
+                  "titulo": "Atividades do arquivo permanente",
+                  "regra": "Típicas do permanente: difusão, descrição, arranjo e ordenação. **Classificação não é típica do permanente** — lá, o arranjo executa esse papel; classificação vale para corrente e intermediário.",
+                  "porque": "O permanente preserva e dá acesso ao acervo; classificar encerra-se nas fases de uso corrente/intermediário.",
+                  "exemplo": "Pergunta 'NÃO é típica': elimine difusão, descrição, arranjo e ordenação — sobra classificação.",
+                  "cai_assim": "Marcar classificação como atividade típica do permanente, ou esquecer difusão/descrição/ordenação.",
+                  "incidencias": [
+                    "#3035678"
+                  ]
+                }
+              ],
+              "pergunta": {
+                "pergunta": "Qual atividade NÃO é típica do arquivo permanente?",
+                "resposta": "Classificação documental — no permanente, esse papel é do arranjo; classificação vale em corrente/intermediário."
+              },
+              "meu_erro": {
+                "questao": "#3035678",
+                "marquei": "C — arranjo documental",
+                "por_que": "Arranjo **é** típico do permanente (reunir/ordenar para consulta). A que NÃO é típica é classificação: no permanente, o arranjo executa esse papel.",
+                "certa": "D — classificação documental",
+                "como_nao_cair": "Em pergunta 'NÃO típica do permanente', elimine difusão, descrição, arranjo e ordenação; sobrou classificação."
+              }
             },
             {
               "id": "CE-2.2",
@@ -1275,19 +1464,6 @@
               "status": "em-mapeamento",
               "questoes": 10,
               "erros": 6,
-              "decore": {
-                "chave": "Motivação = INTENSIDADE · DIREÇÃO · PERSISTÊNCIA do esforço",
-                "truque": "R-M-H-G-C = Robbins (3 componentes) · Maslow (5 níveis) · Herzberg (2 fatores) · McGregor (X/Y) · McClelland (3 necessidades)",
-                "erro": "Achar que satisfação vem dos higiênicos (salário, benefícios, supervisão): quem satisfaz são os motivacionais, intrínsecos ao cargo (errei #3145583 marcando C; gabarito B)."
-              },
-              "explicacao": [
-                "Robbins (2005): motivação = INTENSIDADE, DIREÇÃO e PERSISTÊNCIA do esforço rumo à meta. Intensidade = quanto empenho; direção = para onde o esforço vai; persistência = quanto tempo ele dura. Participação, desafio e autonomia são técnicas motivacionais, não os componentes — errei #2853353 marcando D; gabarito C.",
-                "McGregor — Teoria X: pessoas evitam trabalho e responsabilidade; precisam de controle externo, ameaça de punição e supervisão rígida. Teoria Y: trabalho é natural; há autodireção, autocontrole, criatividade e aceitação de responsabilidade. Na prova, Y = autonomia, participação nas decisões, confiança e desenvolvimento — não premiação financeira de curto prazo (errei #3626127 marcando B; gabarito C).",
-                "Herzberg: higiênicos atuam no contexto (salário, benefícios, condições físicas, segurança, políticas, relacionamento) e só reduzem insatisfação; motivacionais atuam no conteúdo do cargo (autonomia, reconhecimento, responsabilidade, crescimento) e geram engajamento — foi o que faltou em #4003740. Higiênicos = insatisfacientes; motivacionais = satisfacientes, intrínsecos e sob controle do indivíduo.",
-                "Na prova: estrutura física, materiais, vales, transporte ou horários = higiênico; autonomia pedagógica, reconhecimento por metas, participação nas decisões ou enriquecimento do cargo = motivacional. Centralizar decisões na direção e reforçar o controle parecem melhorias, mas retiram responsabilidade — o contrário dos fatores motivacionais.",
-                "Maslow — hierarquia das necessidades: fisiológicas (base) → segurança (proteção e estabilidade; surgem quando as fisiológicas estão satisfeitas) → sociais (afiliação e pertencimento; a frustração gera solidão) → estima (autoconfiança, prestígio e reconhecimento) → autorrealização (realizar o próprio potencial e crescer continuamente). Na questão #4013458, a sequência correta foi 2–3–4–1; o meio da pirâmide é sociais (#3539308). Estabilidade no emprego = segurança; reconhecimento/prestígio = estima (errei #4077134 marcando A; gabarito C).",
-                "McClelland — Teoria das Necessidades Adquiridas: REALIZAÇÃO = objetivos difíceis, superar os outros e ser reconhecido; PODER = influenciar/controlar pessoas e ter autoridade; AFILIAÇÃO = relações próximas, amizade e evitar conflito. Na prova: casos complexos + reconhecimento = realização (gabarito A em #3035449); comando/influência = poder; aceitação dos pares = afiliação."
-              ],
               "incidencias": [
                 {
                   "texto": "Teoria Bifatorial de Herzberg: higiênicos evitam insatisfação (= insatisfacientes); motivacionais (autonomia, reconhecimento, responsabilidade) geram engajamento (= satisfacientes), são intrínsecos e estão sob controle do indivíduo. Salário e benefícios são higiênicos: precários geram insatisfação, mas não motivam",
@@ -1332,14 +1508,12 @@
                 }
               ],
               "pegadinhas": [
-                "Confundir higiênicos com motivacionais: salário, benefícios e reforma só evitam insatisfação; motivacionais elevam satisfação. Erro meu em #3539299.",
-                "Controlar horários e demandas não motiva — aumenta conformidade, não engajamento.",
-                "Centralizar decisões retira responsabilidade, que é fator motivacional em Herzberg.",
-                "Inverter Maslow: estabilidade no emprego = segurança, não fisiológicas (erro meu #4077134); reconhecimento/prestígio = estima; solidão/pertencer = sociais (meio). Errei também #4013458.",
-                "Chamar premiação financeira por metas individuais de Teoria Y (erro meu em #3626127: marquei B; gabarito C) — Y é autonomia, participação e desenvolvimento.",
-                "Confundir realização com poder (comando/influência) ou afiliação (aprovação dos pares): realização é desafio difícil + reconhecimento.",
-                "Trocar os componentes da motivação por técnicas (participação, desafio, autonomia) ou por controle/supervisão: são intensidade, direção e persistência (erro meu #2853353).",
-                "Dizer que satisfação depende dos higiênicos: Herzberg = motivacionais elevam satisfação, higiênicos só evitam insatisfação (erro #3145583)."
+                "Confundir higiênicos com motivacionais: salário e benefícios só evitam insatisfação; quem satisfaz é o motivacional.",
+                "Centralizar decisões 'para melhorar': retira responsabilidade, que é fator motivacional em Herzberg.",
+                "Chamar estabilidade no emprego de fisiológica — é segurança; reconhecimento/prestígio é estima; solidão é sociais.",
+                "Chamar premiação financeira por metas de Teoria Y — Y é autonomia, participação e desenvolvimento.",
+                "Confundir realização com poder (comando/influência) ou afiliação (aceitação dos pares).",
+                "Trocar os componentes de Robbins por técnicas (participação, desafio, autonomia): são intensidade, direção e persistência."
               ],
               "questoes_lista": [],
               "fora_do_resumo": [],
@@ -1354,7 +1528,68 @@
                 "Chiavenato, Idalberto. Administração geral e pública. 2. ed. Rio de Janeiro: Elsevier, 2008. 4ª reimpressão — fatores higiênicos: salário, benefícios sociais, políticas, clima e regulamentos; ótimos evitam insatisfação, péssimos provocam insatisfação",
                 "CHIAVENATO, Idalberto. Recursos Humanos: o capital humano das organizações. São Paulo: Atlas, 8ª ed., 4ª reimpressão, 2008, p. 69 — higiênicos = insatisfacientes; motivacionais = satisfacientes (citado na resolução #2984579)",
                 "RIBAS, Andréia; SALIM, Cassiano. Gestão de Pessoas para Concursos. 3. ed. São Paulo: Alumnus, 2015 — para Herzberg, salário não é fator motivacional, e sim higiênico"
-              ]
+              ],
+              "formato": 2,
+              "materia": [
+                {
+                  "titulo": "Herzberg: higiênicos × motivacionais",
+                  "regra": "Higiênicos atuam no **contexto** (salário, benefícios, supervisão) e só reduzem insatisfação. Motivacionais atuam no **conteúdo** (autonomia, reconhecimento, responsabilidade) e geram satisfação.",
+                  "porque": "Salário precário insatisfaz, mas salário bom não motiva: quem eleva a satisfação é o motivacional, intrínseco ao cargo.",
+                  "exemplo": "Reforma do escritório = higiênico. Enriquecer o cargo com autonomia = motivacional.",
+                  "cai_assim": "Dizer que a satisfação depende dos higiênicos, ou que controlar horários motiva.",
+                  "incidencias": [
+                    "#4003740",
+                    "#3539299",
+                    "#2984579",
+                    "#3145583"
+                  ]
+                },
+                {
+                  "titulo": "Maslow: a hierarquia das necessidades",
+                  "regra": "Fisiológicas → segurança → sociais → estima → autorrealização. Estabilidade = segurança; solidão/pertencer = sociais (meio); reconhecimento/prestígio = estima; realizar o potencial = autorrealização.",
+                  "porque": "As necessidades surgem em ordem: segurança só após as fisiológicas satisfeitas; frustração social gera solidão.",
+                  "exemplo": "Pedido de estabilidade = segurança. Elogio por meta batida = estima, não fisiológica.",
+                  "cai_assim": "Inverter a pirâmide, ou chamar estabilidade de necessidade fisiológica.",
+                  "incidencias": [
+                    "#4013458",
+                    "#3539308",
+                    "#4077134",
+                    "#3145583"
+                  ]
+                },
+                {
+                  "titulo": "McGregor X/Y e Robbins: componentes",
+                  "regra": "Motivação (Robbins) = intensidade, direção e persistência do esforço. Teoria Y: trabalho é natural — autonomia, participação, confiança, autodireção. Teoria X: evitar trabalho/responsabilidade, controle externo e punição.",
+                  "porque": "Participação, desafio e autonomia são **técnicas** motivacionais, não os componentes de Robbins; premiação financeira curta não é Teoria Y.",
+                  "exemplo": "Dar voz nas decisões e confiar = Y. Supervisão rígida e ameaça = X.",
+                  "cai_assim": "Afirmar que premiação por metas é Teoria Y, ou trocar os componentes por técnicas.",
+                  "incidencias": [
+                    "#3626127",
+                    "#2853353"
+                  ]
+                },
+                {
+                  "titulo": "McClelland: três necessidades adquiridas",
+                  "regra": "Realização: objetivos difíceis, superar os outros, ser reconhecido. Poder: influenciar/controlar pessoas, ter autoridade. Afiliação: relações próximas, amizade, aceitação dos pares, evitar conflito.",
+                  "porque": "Cada necessidade tem verbo próprio: realizar/desafiar, influenciar/comandar, aproximar-se/confraternizar.",
+                  "exemplo": "Caso complexo + reconhecimento = realização; comando sobre a equipe = poder; popularidade com pares = afiliação.",
+                  "cai_assim": "Confundir realização (desafio) com poder (comando) ou com afiliação (aprovação dos pares).",
+                  "incidencias": [
+                    "#3035449"
+                  ]
+                }
+              ],
+              "pergunta": {
+                "pergunta": "Em Herzberg, salário alto gera satisfação com o cargo?",
+                "resposta": "Não: salário é higiênico — no máximo reduz insatisfação. Quem eleva a satisfação são os motivacionais (autonomia, reconhecimento, responsabilidade)."
+              },
+              "meu_erro": {
+                "questao": "#3145583",
+                "marquei": "C — Apenas II e III",
+                "por_que": "A II está errada: para Herzberg, a satisfação depende dos motivacionais; higiênicos (salário, supervisão) só evitam insatisfação. I (estima) e III (motivacionais intrínsecos) estão certas.",
+                "certa": "B — Apenas I e III",
+                "como_nao_cair": "Em Herzberg, se a assertiva diz 'satisfação depende de higiênicos', ela está errada — troque por motivacionais."
+              }
             },
             {
               "id": "CE-7.5",
