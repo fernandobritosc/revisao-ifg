@@ -44,7 +44,7 @@ Redesign aprovado pelo usuário a partir de capturas de um protótipo. A página
 - `wizard-nav`: rodapé fixo da ficha com Voltar · `Etapa X de N` · Continuar (última etapa vira `Concluir` e volta à visão geral). Substitui as antigas abas do cabeçalho e o `topic-mode`, ambos removidos.
 - `study-board`: placa navy com o "Seu último erro" (topo de Questões no formato 2) ou âncoras de memorização (legado).
 - `notice`: aviso âmbar (armadilhas) e azul (rastreabilidade).
-- `recall`: teste rápido com resposta oculta até "Revelar resposta"; fecha a Matéria no formato 2 e fica em Como decorar no legado.
+- `recall`: deck de teste rápido estilo Anki (cards roláveis com snap, Anterior/Próxima, contador `1/N`, revelar por card; sem agendamento espaçado); fecha a Matéria no formato 2. Card legado sem `perguntas` cai no lembrete único antigo.
 - `lesson-layout`: roteiro sticky à esquerda e `lesson-card` numeradas à direita. No formato 2, os blocos são ordenados por incidência e os de `2×` ou mais ganham selo de frequência no cabeçalho.
 - `inc-card`: badge de frequência colorido + enunciado + IDs em `<details>`.
 

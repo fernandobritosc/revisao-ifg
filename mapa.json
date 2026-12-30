@@ -150,10 +150,20 @@
               ]
             }
           ],
-          "pergunta": {
-            "pergunta": "`Ajuda a evitar o perigo` tem crase? Por quê?",
-            "resposta": "Não: `a` é preposição e `evitar` é verbo, sem artigo definido para fundir."
-          }
+          "perguntas": [
+            {
+              "pergunta": "`Ajuda a evitar o perigo` tem crase? Por quê?",
+              "resposta": "Não: `a` é preposição e `evitar` é verbo, sem artigo definido para fundir."
+            },
+            {
+              "pergunta": "Em `às duas turmas` e `a uma atividade`, onde há crase?",
+              "resposta": "Só em `às`: a + as (artigo definido). `a uma` = a + indefinido, sem crase."
+            },
+            {
+              "pergunta": "`à` é a fusão de quê?",
+              "resposta": "Preposição `a` + artigo definido `a`. Sem artigo depois (ex.: a + verbo), não há crase."
+            }
+          ]
         },
         {
           "id": "CC-1.9",
@@ -278,17 +288,31 @@
               ]
             }
           ],
-          "pergunta": {
-            "pergunta": "Em `são os que tiveram que trabalhar`, `os` é artigo definido?",
-            "resposta": "Não: `os` + `que` é pronome demonstrativo (= aqueles...). Artigo definido antecede substantivo."
-          },
           "meu_erro": {
             "questao": "#1434168",
             "marquei": "A — `a pessoa conhece os recursos públicos` (tratei como a exceção pedida)",
             "por_que": "A EXCETO é a D: em `os de seus familiares`, `os` não antecede substantivo expresso (vale por `direitos` elíptico ou como pronome `aqueles`) — não é artigo definido típico como nas demais.",
             "certa": "D — `defender seus direitos e os de seus familiares` é a alternativa em que `os` não funciona como artigo definido",
             "como_nao_cair": "Em questão EXCETO de artigo, cheque cada `o/os`: se não antecede substantivo expresso (`os` + que/de = `aqueles`), ele é a exceção."
-          }
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em `são os que tiveram que trabalhar`, `os` é artigo definido?",
+              "resposta": "Não: `os` + `que` é pronome demonstrativo (= aqueles...). Artigo definido antecede substantivo."
+            },
+            {
+              "pergunta": "Em `são os que tiveram que trabalhar`, `os` é artigo definido?",
+              "resposta": "Não: `os` + `que` = pronome demonstrativo (= aqueles). Artigo definido antecede substantivo."
+            },
+            {
+              "pergunta": "`As galinhas` e `um leão`: definidos ou indefinidos?",
+              "resposta": "`As galinhas`: definido e plural. `Um leão`: indefinido, introduz referente novo."
+            },
+            {
+              "pergunta": "`A língua` × `a ajudar`: artigo ou preposição?",
+              "resposta": "`A língua`: artigo definido. `A ajudar`: só preposição (a + verbo)."
+            }
+          ]
         },
         {
           "id": "CC-1.10",
@@ -615,17 +639,31 @@
               ]
             }
           ],
-          "pergunta": {
-            "pergunta": "A compatibilidade de horários, sozinha, autoriza acumular dois cargos públicos?",
-            "resposta": "Não. Ela é condição necessária, mas o caso precisa se enquadrar numa das exceções do art. 37, XVI."
-          },
           "meu_erro": {
             "questao": "#3014254",
             "marquei": "B — se conseguisse a equiparação, os acréscimos seriam computados e acumulados para acréscimos ulteriores",
             "por_que": "O XIV veda computar/acumular acréscimos para ulterior concessão, e o XIII veda equiparação; a certa é o VII, greve nos termos de lei específica.",
             "certa": "D — o direito de greve do servidor é previsto na CF, nos termos e limites definidos em lei específica (VII)",
             "como_nao_cair": "Em questão do art. 37, procure XIV (acréscimos não acumulam) e XIII (sem equiparação) antes de marcar; greve = 'lei específica', nunca 'qualquer lei'."
-          }
+          },
+          "perguntas": [
+            {
+              "pergunta": "A compatibilidade de horários, sozinha, autoriza acumular dois cargos públicos?",
+              "resposta": "Não. Ela é condição necessária, mas o caso precisa se enquadrar numa das exceções do art. 37, XVI."
+            },
+            {
+              "pergunta": "Quais são os princípios expressos do art. 37, caput?",
+              "resposta": "LIMPE: Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência."
+            },
+            {
+              "pergunta": "O que o art. 37, XII proíbe?",
+              "resposta": "Que vencimentos do Legislativo/Judiciário superem os do Executivo."
+            },
+            {
+              "pergunta": "Professor pode acumular com cargo de qualquer natureza?",
+              "resposta": "Sim, pela EC 138/2025 — com compatibilidade de horários e respeito ao teto."
+            }
+          ]
         },
         {
           "id": "CC-2.2",
@@ -752,10 +790,20 @@
               ]
             }
           ],
-          "pergunta": {
-            "pergunta": "Territórios federais são entes autônomos da federação?",
-            "resposta": "Não: integram a União (art. 18, §2º). Entes autônomos são União, Estados, DF e Municípios."
-          }
+          "perguntas": [
+            {
+              "pergunta": "Territórios federais são entes autônomos da federação?",
+              "resposta": "Não: integram a União (art. 18, §2º). Entes autônomos são União, Estados, DF e Municípios."
+            },
+            {
+              "pergunta": "Quem é dono dos recursos minerais do subsolo?",
+              "resposta": "A União (art. 20, IX) — inclusive os do subsolo."
+            },
+            {
+              "pergunta": "Que dia é o 1º turno da eleição de governador?",
+              "resposta": "Primeiro domingo de outubro (art. 28); posse em 6 de janeiro."
+            }
+          ]
         }
       ]
     },
@@ -863,10 +911,20 @@
               ]
             }
           ],
-          "pergunta": {
-            "pergunta": "O que fica dentro do encapsulamento da CPU?",
-            "resposta": "Registradores e cache (além de UC e ULA). ROM fica na placa-mãe; HD é memória secundária externa."
-          }
+          "perguntas": [
+            {
+              "pergunta": "O que fica dentro do encapsulamento da CPU?",
+              "resposta": "Registradores e cache (além de UC e ULA). ROM fica na placa-mãe; HD é memória secundária externa."
+            },
+            {
+              "pergunta": "O que compõe a CPU?",
+              "resposta": "UC (decodifica/executa), ULA (calcula) e registradores."
+            },
+            {
+              "pergunta": "ROM é volátil?",
+              "resposta": "Não: ROM é só de leitura e não volátil — os dados ficam ao desligar."
+            }
+          ]
         },
         {
           "id": "CC-4.2",
@@ -983,17 +1041,31 @@
               ]
             }
           ],
-          "pergunta": {
-            "pergunta": "SOMA aceita critérios como `\"<>100\"` no Excel?",
-            "resposta": "Não. Para somar com critério use SOMASE/SOMASES; SOMA só soma o intervalo."
-          },
           "meu_erro": {
             "questao": "#4067605",
             "marquei": "D — classificar em tabela estruturada invalida as fórmulas e impede a atualização automática dos gráficos",
             "por_que": "Classificar em tabela não invalida fórmulas: a macro atualiza dados externos e o gráfico mantendo fórmulas, classificação e impressão ativas — e CSV é importação, não bloqueio.",
             "certa": "B — macros possibilitam atualizar dados externos e gerar gráficos mantendo fórmulas, classificação e impressão",
             "como_nao_cair": "Em Excel 365, desconfie de 'bloqueia/invalida/impede': CSV importa, tabela estruturada dinamiza e macro atualiza sem quebrar a pasta."
-          }
+          },
+          "perguntas": [
+            {
+              "pergunta": "SOMA aceita critérios como `\"<>100\"` no Excel?",
+              "resposta": "Não. Para somar com critério use SOMASE/SOMASES; SOMA só soma o intervalo."
+            },
+            {
+              "pergunta": "Qual função soma com critério `\"<>100\"`?",
+              "resposta": "SOMASE/SOMASES — SOMA não admite critérios; CONT.SE conta, MÉDIASES tira média."
+            },
+            {
+              "pergunta": "`MAIOR(B3:B7;2)` retorna o quê?",
+              "resposta": "O 2º maior valor do intervalo — não o maior."
+            },
+            {
+              "pergunta": "O gráfico deve nascer de onde para acompanhar linhas novas?",
+              "resposta": "Da Tabela (referências estruturadas); intervalo fixo não acompanha."
+            }
+          ]
         },
         {
           "id": "CC-4.5",
@@ -1050,10 +1122,20 @@
               ]
             }
           ],
-          "pergunta": {
-            "pergunta": "CD-RW é write-once como o CD-R?",
-            "resposta": "Não: RW = regravável (grava e regrava a mesma área). Write-once é o CD-R."
-          }
+          "perguntas": [
+            {
+              "pergunta": "CD-RW é write-once como o CD-R?",
+              "resposta": "Não: RW = regravável (grava e regrava a mesma área). Write-once é o CD-R."
+            },
+            {
+              "pergunta": "O que significa RW em CD-RW?",
+              "resposta": "Read Write: grava e regrava a mesma área, apagando a anterior."
+            },
+            {
+              "pergunta": "CD-RW é volátil ou tem senha por padrão?",
+              "resposta": "Nem um nem outro: mídia não volátil e sem senha por padrão."
+            }
+          ]
         }
       ]
     },
@@ -1195,17 +1277,27 @@
                   ]
                 }
               ],
-              "pergunta": {
-                "pergunta": "Qual sigla lista os 7 atributos da redação oficial?",
-                "resposta": "C-O-C-C-I-F-N: Clareza, Objetividade, Concisão, Coesão, Impessoalidade, Formalidade, Norma-padrão."
-              },
               "meu_erro": {
                 "questao": "#2959223",
                 "marquei": "A — dever de ser isenta da interferência da individualidade de quem elabora (impessoalidade)",
                 "por_que": "Isso é a razão da impessoalidade. A questão pedia formalidade/padronização: o padrão culto é imprescindível por estar acima das diferenças regionais e dos modismos (MRPR 3.6).",
                 "certa": "B — estar acima das diferenças lexicais, morfológicas, sintáticas e regionais, dos modismos e das particularidades",
                 "como_nao_cair": "Cada distrator era a razão de outro atributo (A impessoalidade, C coesão, D objetividade): case o atributo pedido antes de marcar."
-              }
+              },
+              "perguntas": [
+                {
+                  "pergunta": "Qual sigla lista os 7 atributos da redação oficial?",
+                  "resposta": "C-O-C-C-I-F-N: Clareza, Objetividade, Concisão, Coesão, Impessoalidade, Formalidade, Norma-padrão."
+                },
+                {
+                  "pergunta": "Linguagem culta é sinônimo de rebuscada?",
+                  "resposta": "Não: culta ≠ rebuscada. Padrão culto = simples e correto, acima de regionalismos e modismos."
+                },
+                {
+                  "pergunta": "O que a concisão corta — e o que ela nunca corta?",
+                  "resposta": "Corta adjetivo/advérbio inútil e redundância; nunca passagem substancial."
+                }
+              ]
             },
             {
               "id": "CE-1.2",
@@ -1339,17 +1431,31 @@
                   ]
                 }
               ],
-              "pergunta": {
-                "pergunta": "Qual atividade NÃO é típica do arquivo permanente?",
-                "resposta": "Classificação documental — no permanente, esse papel é do arranjo; classificação vale em corrente/intermediário."
-              },
               "meu_erro": {
                 "questao": "#3035678",
                 "marquei": "C — arranjo documental",
                 "por_que": "Arranjo **é** típico do permanente (reunir/ordenar para consulta). A que NÃO é típica é classificação: no permanente, o arranjo executa esse papel.",
                 "certa": "D — classificação documental",
                 "como_nao_cair": "Em pergunta 'NÃO típica do permanente', elimine difusão, descrição, arranjo e ordenação; sobrou classificação."
-              }
+              },
+              "perguntas": [
+                {
+                  "pergunta": "Qual atividade NÃO é típica do arquivo permanente?",
+                  "resposta": "Classificação documental — no permanente, esse papel é do arranjo; classificação vale em corrente/intermediário."
+                },
+                {
+                  "pergunta": "Arquivo público é só produzido ou só recebido?",
+                  "resposta": "Produzido **e** recebido por órgão público (Lei 8.159/91, art. 7º)."
+                },
+                {
+                  "pergunta": "Singular × múltiplo: qual é o critério?",
+                  "resposta": "Quantidade de instituições atendidas: singular = uma; múltiplo = várias."
+                },
+                {
+                  "pergunta": "Parcialidade é propriedade arquivística?",
+                  "resposta": "Não: a propriedade é imparcialidade — ausência de intenção de construir versão do futuro."
+                }
+              ]
             },
             {
               "id": "CE-2.2",
@@ -1579,17 +1685,27 @@
                   ]
                 }
               ],
-              "pergunta": {
-                "pergunta": "Em Herzberg, salário alto gera satisfação com o cargo?",
-                "resposta": "Não: salário é higiênico — no máximo reduz insatisfação. Quem eleva a satisfação são os motivacionais (autonomia, reconhecimento, responsabilidade)."
-              },
               "meu_erro": {
                 "questao": "#3145583",
                 "marquei": "C — Apenas II e III",
                 "por_que": "A II está errada: para Herzberg, a satisfação depende dos motivacionais; higiênicos (salário, supervisão) só evitam insatisfação. I (estima) e III (motivacionais intrínsecos) estão certas.",
                 "certa": "B — Apenas I e III",
                 "como_nao_cair": "Em Herzberg, se a assertiva diz 'satisfação depende de higiênicos', ela está errada — troque por motivacionais."
-              }
+              },
+              "perguntas": [
+                {
+                  "pergunta": "Em Herzberg, salário alto gera satisfação com o cargo?",
+                  "resposta": "Não: salário é higiênico — no máximo reduz insatisfação. Quem eleva a satisfação são os motivacionais (autonomia, reconhecimento, responsabilidade)."
+                },
+                {
+                  "pergunta": "Quais são os componentes da motivação em Robbins?",
+                  "resposta": "Intensidade, direção e persistência do esforço rumo à meta."
+                },
+                {
+                  "pergunta": "Estabilidade no emprego é qual necessidade em Maslow?",
+                  "resposta": "Segurança. Reconhecimento/prestígio = estima; solidão/pertencer = sociais."
+                }
+              ]
             },
             {
               "id": "CE-7.5",
@@ -1681,10 +1797,6 @@
                 "certa": "C — globais, orientados ao recrutador e ao método",
                 "como_nao_cair": "Ao ver “critérios de medida”, pense em três medidas: organização, quem recruta e método."
               },
-              "pergunta": {
-                "pergunta": "Quais são os três critérios para avaliar o recrutamento?",
-                "resposta": "Globais, orientados ao recrutador e orientados ao método."
-              },
               "materia": [
                 {
                   "titulo": "Recrutamento × seleção e fases públicas",
@@ -1730,6 +1842,24 @@
                     "#1933354"
                   ]
                 }
+              ],
+              "perguntas": [
+                {
+                  "pergunta": "Quais são os três critérios para avaliar o recrutamento?",
+                  "resposta": "Globais, orientados ao recrutador e orientados ao método."
+                },
+                {
+                  "pergunta": "Recrutar × selecionar: qual a diferença?",
+                  "resposta": "Recrutar atrai candidatos (até homologar as inscrições); selecionar escolhe/filtra entre eles."
+                },
+                {
+                  "pergunta": "Interno × externo: vantagem de cada um?",
+                  "resposta": "Interno: já treinado/avaliado, motiva e retém. Externo: ideias novas, mas custa mais e demora mais."
+                },
+                {
+                  "pergunta": "Mercado em oferta × procura: o que muda no recrutamento?",
+                  "resposta": "Oferta (mais vagas): interno, bem-estar, seleção rígida. Procura (menos vagas): externo, substituição."
+                }
               ]
             },
             {
@@ -1763,10 +1893,6 @@
                 "Questão #4013479 — Instituto AOCP 2026; treinamento como resposta a dificuldade específica com novo sistema"
               ],
               "formato": 2,
-              "pergunta": {
-                "pergunta": "Servidores já estão com dificuldade em um novo sistema e a gestão oferece curso prático para eles. Que processo é esse?",
-                "resposta": "Treinamento: aprendizagem voltada a conhecimentos, habilidades e atitudes para o desempenho, diante de necessidade imediata e específica."
-              },
               "materia": [
                 {
                   "titulo": "Treinamento: capacitar quem já está na casa",
@@ -1777,6 +1903,16 @@
                   "incidencias": [
                     "#4013479"
                   ]
+                }
+              ],
+              "perguntas": [
+                {
+                  "pergunta": "Servidores já estão com dificuldade em um novo sistema e a gestão oferece curso prático para eles. Que processo é esse?",
+                  "resposta": "Treinamento: aprendizagem voltada a conhecimentos, habilidades e atitudes para o desempenho, diante de necessidade imediata e específica."
+                },
+                {
+                  "pergunta": "Curso prático para novo sistema é gestão por competências ou treinamento?",
+                  "resposta": "Treinamento: ação concreta de capacitação diante de necessidade específica; gestão por competências é o modelo amplo."
                 }
               ]
             },
@@ -1864,10 +2000,6 @@
                 "CPC 02 — Efeitos das Mudanças nas Taxas de Câmbio."
               ],
               "formato": 2,
-              "pergunta": {
-                "pergunta": "Empréstimo concedido a sócio, com prazo de 12 meses, fica no Ativo Circulante ou no Não Circulante?",
-                "resposta": "No Ativo Não Circulante (realizável a longo prazo), por ser operação não usual com sócio (art. 179, II)."
-              },
               "materia": [
                 {
                   "titulo": "Finalidade do Balanço Patrimonial",
@@ -1916,7 +2048,25 @@
                 "por_que": "D não corresponde à soma do Ativo Não Circulante: empréstimo a sócio (50.000) + máquinas líquidas (600.000 − 100.000) + terrenos (200.000) + edificações líquidas (800.000 − 40.000) = R$ 1.510.000.",
                 "certa": "E — R$ 1.510.000",
                 "como_nao_cair": "Monte o ANC por grupo: empréstimo a sócio entra no realizável a longo prazo (mesmo em 12 meses); no imobilizado, subtraia a depreciação acumulada. Some 50 + 500 + 200 + 760 (mil) = 1.510."
-              }
+              },
+              "perguntas": [
+                {
+                  "pergunta": "Empréstimo concedido a sócio, com prazo de 12 meses, fica no Ativo Circulante ou no Não Circulante?",
+                  "resposta": "No Ativo Não Circulante (realizável a longo prazo), por ser operação não usual com sócio (art. 179, II)."
+                },
+                {
+                  "pergunta": "O BP é DRE ou fluxo de caixa? O que ele mostra?",
+                  "resposta": "Demonstração estática: a situação patrimonial/financeira em uma data — não é resultado (DRE) nem fluxo (DFC)."
+                },
+                {
+                  "pergunta": "Financiamento em moeda estrangeira: qual câmbio vale no balanço?",
+                  "resposta": "A taxa da data de fechamento do balanço (item monetário), não a de 10/01 nem a média do ano."
+                },
+                {
+                  "pergunta": "Terrenos e máquinas entram pelo valor bruto no ANC?",
+                  "resposta": "Não: pelo valor contábil, subtraindo a depreciação acumulada."
+                }
+              ]
             }
           ]
         },

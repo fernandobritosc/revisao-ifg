@@ -202,11 +202,16 @@ def teste_decore(mapa: dict) -> None:
                 and len(pesos_ord) == len(blocos),
                 f"{nid}: blocos ordenados por incidência (maior primeiro; empate = ordem editorial)",
             )
-            pergunta = node.get("pergunta") or {}
+            cartas_lembranca = node.get("perguntas") or (
+                [node["pergunta"]] if isinstance(node.get("pergunta"), dict) else []
+            )
             checar(
-                bool(str(pergunta.get("pergunta", "")).strip())
-                and bool(str(pergunta.get("resposta", "")).strip()),
-                f"{nid}: tem pergunta de lembrança completa",
+                len(cartas_lembranca) >= 2 and all(
+                    bool(str(c.get("pergunta", "")).strip())
+                    and bool(str(c.get("resposta", "")).strip())
+                    for c in cartas_lembranca if isinstance(c, dict)
+                ),
+                f"{nid}: deck de lembrança com ao menos 2 cards completos",
             )
             checar(
                 not node.get("explicacao"),
@@ -563,6 +568,13 @@ def teste_formato2(html_gerado: str) -> None:
            "CE-7.5: blocos com 2x vêm antes dos de 1x; empate mantém a ordem editorial")
     checar(mat75.count("freq-badge freq-media") == 2 and "2×</span>" in mat75,
            "CE-7.5: blocos que subiram mostram o selo de 2x")
+
+    # deck do teste rápido: vários cards roláveis por assunto (estilo Anki, sem agenda)
+    checar(
+        mat75.count('class="recall recall-card"') == 4
+        and 'class="deck-btn deck-prev"' in mat75 and 'class="deck-btn primario deck-next"' in mat75,
+        "CE-7.5: teste rápido é deck com 4 cards e navegação Anterior/Próxima",
+    )
 
     # painel de incidências: faixas derivadas dos dados (CE-7.5 tem máximo real 2×)
     inc75 = _secao_html(html_gerado, "sec-incidencias-CE-7-5")

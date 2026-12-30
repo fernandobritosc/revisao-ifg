@@ -640,16 +640,41 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
     else:
         inc_dashboard = '<p class="vazio">Nenhuma incidência registrada ainda.</p>'
 
-    # --- Recall quiz ---
+    # --- Recall quiz (deck tipo Anki: vários cards, rolagem lateral entre eles) ---
     recall_html = ""
-    pergunta = node.get("pergunta")
-    if pergunta:
+    cartas = node.get("perguntas")
+    if not (isinstance(cartas, list) and cartas):
+        unica = node.get("pergunta")
+        cartas = [unica] if isinstance(unica, dict) and unica.get("pergunta") else []
+    cartas = [c for c in cartas if isinstance(c, dict) and c.get("pergunta") and c.get("resposta")]
+    if cartas:
+        artigos = "".join(
+            '<article class="recall recall-card">'
+            f'<div class="recall-question">{esc(c.get("pergunta", ""))}</div>'
+            f'<div class="recall-answer">{esc(c.get("resposta", ""))}</div></article>'
+            for c in cartas
+        )
+        navegacao_deck = ""
+        if len(cartas) > 1:
+            navegacao_deck = (
+                '<div class="recall-nav">'
+                '<button type="button" class="deck-btn deck-prev" aria-label="Card anterior">Anterior</button>'
+                '<button type="button" class="deck-btn deck-reveal" aria-expanded="false">Revelar resposta</button>'
+                '<button type="button" class="deck-btn primario deck-next" aria-label="Próximo card">Próxima</button>'
+                '</div>'
+            )
+        else:
+            navegacao_deck = (
+                '<div class="recall-nav">'
+                '<button type="button" class="deck-btn deck-reveal unico" aria-expanded="false">Revelar resposta</button>'
+                '</div>'
+            )
         recall_html = (
-            f'<div class="recall" id="recall-{prefixo}"><div>'
-            '<div class="recall-label">Teste rápido · sem olhar</div>'
-            f'<div class="recall-question">{esc(pergunta.get("pergunta", ""))}</div>'
-            f'<div class="recall-answer">{esc(pergunta.get("resposta", ""))}</div></div>'
-            '<button class="reveal" type="button" aria-expanded="false">Revelar resposta</button></div>'
+            f'<div class="recall-deck" id="recall-{prefixo}">'
+            '<div class="recall-deck-head"><span class="recall-label">Teste rápido · sem olhar</span>'
+            f'<span class="recall-count" aria-live="polite">1 / {len(cartas)}</span></div>'
+            f'<div class="recall-viewport" tabindex="0" aria-label="Cards do teste rápido — role ou use as setas do teclado">{artigos}</div>'
+            f'{navegacao_deck}</div>'
         )
     elif tem_decore:
         # O teste recupera o conceito-âncora, curto; a resposta só aparece ao revelar.
@@ -1791,6 +1816,22 @@ html.modo-escuro #visao-geral .topic-status.ready{color:#6fc7bd}
 .cartao .freq-badge{background:var(--p-amber-bg);color:var(--p-amber);border:1.5px solid #D97706;font-size:.9rem;font-weight:800;padding:.35rem .65rem;border-radius:999px;font-variant-numeric:tabular-nums}
 .cartao .recall-label{letter-spacing:0;text-transform:none;font-size:.85rem}
 .cartao .reveal{min-height:44px;padding:.55rem 1.1rem}
+/* Deck do teste rápido (estilo Anki, sem agendamento): rolagem lateral com snap. */
+.cartao .recall-deck{margin-top:1rem;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;background:var(--card);padding:.95rem 1.05rem}
+.cartao .recall-deck-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.cartao .recall-count{font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums;font-size:.95rem}
+.cartao .recall-viewport{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:.5rem;border-radius:8px}
+.cartao .recall-viewport::-webkit-scrollbar{display:none}
+.cartao .recall-viewport:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.cartao .recall-card{display:block;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;border:0;background:transparent;padding:.45rem .15rem;min-height:6.5rem;margin:0}
+.cartao .recall-card .recall-question{font:700 1.08rem/1.35 var(--serif);color:var(--ink)}
+.cartao .recall-card .recall-answer{font-size:.98rem;color:var(--text2)}
+.cartao .recall-nav{display:flex;gap:.5rem;align-items:center;margin-top:.7rem}
+.cartao .deck-btn{min-height:44px;padding:.55rem 1.15rem;border-radius:999px;border:1.5px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;font-size:.95rem;cursor:pointer}
+.cartao .deck-btn.primario{background:var(--teal);color:#fff}
+.cartao .deck-btn:disabled{opacity:.35;cursor:default}
+.cartao .deck-reveal{margin:0 auto}
+.cartao .deck-reveal.unico{margin:0 auto}
 /* Wizard (piloto C): uma etapa por vez, progresso e Voltar/Continuar no rodapé. */
 .cartao .topic-nav{flex-wrap:nowrap}
 .cartao .topic-section-link{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:.5rem .25rem;font-size:.85rem;white-space:normal;line-height:1.15}
@@ -2088,6 +2129,52 @@ document.querySelectorAll('.reveal').forEach(botao => {
     botao.setAttribute('aria-expanded', String(aberto));
     botao.textContent = aberto ? 'Ocultar resposta' : 'Revelar resposta';
   });
+});
+// Deck de teste rápido: rolagem/setas/botões entre cards; revelar é por card.
+document.querySelectorAll('.recall-deck').forEach(deck => {
+  const viewport = deck.querySelector('.recall-viewport');
+  const cards = [...deck.querySelectorAll('.recall-card')];
+  if (!viewport || !cards.length) return;
+  const count = deck.querySelector('.recall-count');
+  const btnPrev = deck.querySelector('.deck-prev');
+  const btnNext = deck.querySelector('.deck-next');
+  const btnReveal = deck.querySelector('.deck-reveal');
+  const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const indiceAtual = () => {
+    const largura = viewport.clientWidth || 1;
+    return Math.min(cards.length - 1, Math.max(0, Math.round(viewport.scrollLeft / largura)));
+  };
+  const sincronizar = () => {
+    const i = indiceAtual();
+    if (count) count.textContent = `${i + 1} / ${cards.length}`;
+    if (btnPrev) btnPrev.disabled = i <= 0;
+    if (btnNext) btnNext.disabled = i >= cards.length - 1;
+    if (btnReveal) {
+      const aberto = cards[i].classList.contains('revelada');
+      btnReveal.setAttribute('aria-expanded', String(aberto));
+      btnReveal.textContent = aberto ? 'Ocultar resposta' : 'Revelar resposta';
+    }
+  };
+  const irPara = alvo => {
+    const i = Math.min(cards.length - 1, Math.max(0, alvo));
+    viewport.scrollTo({left: i * viewport.clientWidth, behavior: reduzMovimento ? 'auto' : 'smooth'});
+  };
+  btnPrev?.addEventListener('click', () => irPara(indiceAtual() - 1));
+  btnNext?.addEventListener('click', () => irPara(indiceAtual() + 1));
+  btnReveal?.addEventListener('click', () => {
+    cards[indiceAtual()].classList.toggle('revelada');
+    sincronizar();
+  });
+  let temporizador = null;
+  viewport.addEventListener('scroll', () => {
+    clearTimeout(temporizador);
+    temporizador = setTimeout(sincronizar, 80);
+  }, {passive: true});
+  viewport.addEventListener('keydown', evento => {
+    if (evento.key === 'ArrowRight') { evento.preventDefault(); irPara(indiceAtual() + 1); }
+    if (evento.key === 'ArrowLeft') { evento.preventDefault(); irPara(indiceAtual() - 1); }
+  });
+  sincronizar();
 });
 // "Ver assuntos" abre só a matéria clicada, dentro do índice central.
 document.querySelectorAll('[data-open-group]').forEach(botao => {

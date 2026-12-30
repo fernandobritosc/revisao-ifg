@@ -73,7 +73,7 @@ A hierarquia espelha o edital: `CC-1.1`, `CC-2.3`, `CE-7.5` etc. O edital pulou 
      - Ideia repetida melhora o bloco existente. O exemplo ilustra e não acrescenta regra. O porquê vem da resolução.
      - Se o assunto não couber em 4 blocos, proponha dividi-lo em subtópicos em vez de criar um 5º bloco.
    - `pegadinhas`: no máximo 6, distintas, que façam sentido sem a questão na frente; as 4 primeiras ficam visíveis e o excedente (até 2) vai em `Ver mais N` dentro da própria seção.
-   - `pergunta`: `{pergunta, resposta}`, uma pergunta curta; aparece como **Teste rápido** no fim da etapa Matéria do wizard, com "Revelar resposta".
+   - `perguntas`: lista de `{pergunta, resposta}` (o deck de teste rápido estilo Anki, sem agendamento de revisão espaçada); aparece no fim da etapa Matéria, com rolagem/setas entre cards e "Revelar resposta" por card.
    - Se errou: `meu_erro`: `{questao, marquei, por_que, certa, como_nao_cair}`; aparece no topo da aba **Questões**.
    - O formato 2 **não tem** `decore`, `mapa`, `mapas` nem `explicacao`, e a ficha não tem a etapa "Como decorar" (o validador reprova se sobrar). As etapas do wizard são Matéria, Questões, Pegadinhas, Onde já caiu e Fontes. Os 12 registrados já estão convertidos; card novo nasce no formato 2.
    - Nunca escreva "gabarito A" nem anotação interna no card.

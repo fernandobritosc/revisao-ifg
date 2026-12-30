@@ -82,9 +82,15 @@ def main():
             for ref in refs:
                 if str(ref).split("(")[0].strip() not in ids_validos:
                     falhas.append(f"{i}: bloco '{titulo}' cita {ref} sem incidência correspondente")
-        pergunta = n.get("pergunta")
-        if not (isinstance(pergunta, dict) and str(pergunta.get("pergunta", "")).strip() and str(pergunta.get("resposta", "")).strip()):
-            falhas.append(f"{i}: pergunta de lembranca precisa de pergunta e resposta")
+        cartas = n.get("perguntas")
+        if not (isinstance(cartas, list) and cartas):
+            unica = n.get("pergunta")
+            cartas = [unica] if isinstance(unica, dict) else []
+        if not cartas or not all(
+            isinstance(c, dict) and str(c.get("pergunta", "")).strip() and str(c.get("resposta", "")).strip()
+            for c in cartas
+        ):
+            falhas.append(f"{i}: perguntas de lembranca precisam de pergunta e resposta")
         if i in ultimo_erro:
             e = n.get("meu_erro", {})
             campos = ("marquei", "por_que", "certa", "como_nao_cair")
