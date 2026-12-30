@@ -38,6 +38,9 @@ Não refaça estes erros:
 - ❌ Não controle revisão espaçada na página (`revisado_em`, "Marcar revisado", "Revisar hoje"): o usuário faz o controle de revisões fora do mapa. O mapa cuida de conteúdo, incidências e erros.
 - ❌ Não edite `index.html` na mão. Ele é gerado.
 - ❌ Não rode skill antiga/preexistente quando o usuário instalou uma nova para a missão (foi o erro da auditoria refeita em dez/2026 com o `impeccable`); a recém-instalada é o padrão até ele dizer o contrário.
+- ❌ Não dispare fluxo longo (subagentes, varredura, roll-out) sem confirmar ferramenta/método com o usuário — 1 pergunta barata evita 1 rodada inteira errada.
+- ❌ Não misture fato com método: números medidos (contraste, contagens) valem de qualquer fonte; o enquadramento (score, rubrica, veredito) vem só da ferramenta combinada da missão.
+- ❌ Não aplique mudança em tudo sem piloto: comece pequeno com portão de aprovação (foi assim com o wizard do CE-7.5) e prove com screenshot/contagem — evidência, não opinião.
 
 ## 3. Arquivos
 
