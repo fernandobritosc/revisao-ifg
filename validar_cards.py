@@ -66,6 +66,11 @@ def main():
         if any(len(t) > 240 or PROIBIDO.search(t) for t in textos):
             falhas.append(f"{i}: texto da materia longo demais ou com anotacao interna")
         ids_validos = ids_incidencia(n)
+        for inc in n.get("incidencias", []) or []:
+            if isinstance(inc, dict):
+                tit = inc.get("titulo")
+                if not isinstance(tit, str) or not tit.strip() or len(tit) > 80:
+                    falhas.append(f"{i}: padrao de incidencia sem titulo curto (<=80) auditavel")
         for b in blocos:
             if not isinstance(b, dict):
                 continue

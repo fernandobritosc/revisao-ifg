@@ -633,7 +633,9 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
             if limpos:
                 ids_html = '<details class="ids-linha"><summary>IDs</summary><small>' + ", ".join(esc(q) for q in limpos) + '</small></details>'
             freq_class = "freq-alta" if vezes >= 3 else ("freq-media" if vezes == 2 else "")
-            return f'<article class="inc-card" data-vezes="{vezes}"><div class="freq-badge {freq_class}">{vezes}×</div><div class="inc-body"><p class="inc-text">{_negrito(item.get("texto", ""))}</p><div class="inc-meta"><span class="inc-meta-label">Questões</span>' + (ids_html or '<span class="qid">IDs não informados</span>') + '</div></div></article>'
+            titulo_padrao = str(item.get("titulo", "")).strip()
+            titulo_html = f'<h4 class="inc-title">{esc(titulo_padrao)}</h4>' if titulo_padrao else ""
+            return f'<article class="inc-card" data-vezes="{vezes}"><div class="freq-badge {freq_class}">{vezes}×</div><div class="inc-body">{titulo_html}<p class="inc-text">{_negrito(item.get("texto", ""))}</p><div class="inc-meta"><span class="inc-meta-label">Questões</span>' + (ids_html or '<span class="qid">IDs não informados</span>') + '</div></div></article>'
         ordenadas = all_inc
         lista_html = "".join(_inc_linha_prototipo(i) for i in ordenadas)
         inc_dashboard = f'{dashboard}{filtros}<div class="inc-list" id="inc-list-{prefixo}">{lista_html}</div><p class="source-note">Os números e IDs abaixo vêm das incidências registradas para {esc(node.get("id", "este assunto"))}; não são estimativas de provas futuras.</p>'
@@ -1623,6 +1625,7 @@ body.tem-selecao .breadcrumb button.crumb-extra{display:inline-block}
 .freq-badge.freq-media{background:var(--blue-soft);color:var(--blue)}
 .freq-badge.freq-alta{background:var(--amber-soft);color:var(--amber)}
 .inc-body{min-width:0;flex:1}
+.inc-title{font-size:.92rem;font-weight:800;color:var(--ink);margin:0 0 .25rem;line-height:1.3}
 .inc-text{font-size:.82rem;color:var(--ink);margin:0 0 .35rem;line-height:1.5}
 .inc-text strong{color:var(--teal);font-weight:800}
 .inc-meta{display:flex;gap:.45rem;align-items:baseline;flex-wrap:wrap}

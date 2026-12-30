@@ -26,7 +26,7 @@ A hierarquia espelha o **Anexo III** do edital: `1`, `1.1`, `1.1.1`. O edital pu
 3. Eu classifico cada questão no assunto correto e preencho o **card**:
 
    - `explicacao`: texto curto para **memorizar** o assunto no card legado (com sigla ou truque quando ajuda); no formato 2 o conteúdo fica em `materia` (sem teto rígido; primeiros 4 visíveis + "Ver mais")
-   - `incidencias`: cada ponto que já caiu com `vezes` (quantas questões) e `questoes` (quais). Questões com palavras diferentes que testam o mesmo núcleo são **unidas**, não repetidas.
+   - `incidencias`: cada ponto que já caiu, com `titulo` (identificador auditável), `vezes` (quantas questões) e `questoes` (quais). Questões com palavras diferentes que testam o mesmo núcleo são **unidas**, não repetidas.
    - `pegadinhas`: onde a banca erra ou onde você errou
    - `questoes` / `erros`: contagens. A lista de questões é **derivada** do `questoes.jsonl` pelo campo `assunto`; não preencha `questoes_lista` à mão
    - `fora_do_resumo`: teoria do PDF que nunca apareceu nas questões

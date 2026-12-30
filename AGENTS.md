@@ -174,6 +174,7 @@ Exemplo abreviado do CE-7.5 (um item por lista):
   "erros": 1,
   "incidencias": [
     {
+      "titulo": "Recrutamento externo",
       "texto": "Recrutamento externo: candidatos vindos de fora preenchem a vaga e agregam novas habilidades, perspectivas e renovação",
       "vezes": 1,
       "questoes": [
@@ -217,6 +218,12 @@ Exemplo abreviado do CE-7.5 (um item por lista):
 ```
 
 `questoes_lista` é **derivado** (ver §4, passo 5) e não precisa ser preenchido à mão.
+
+Cada incidência em `incidencias` é um objeto com:
+- **`titulo`** (obrigatório, até 80 chars): identificador curto e auditável do padrão de seleção (ex.: "Recrutamento externo", "Improbidade: suspensão de direitos"). O validador exige esse título para que você possa questionar o agrupamento.
+- **`texto`** (obrigatório): descrição completa do padrão que sustenta a questão.
+- **`vezes`** (obrigatório): quantas vezes esse padrão apareceu.
+- **`questoes`** (obrigatório): lista de IDs de questões que sustentam esse padrão.
 
 **Sem teto rígido no formato 2** (conferido por `validar_cards.py`): sem `decore`/`mapa`/`mapas`/`explicacao`; matéria e pegadinhas mostram os 4 primeiros e o excedente em "Ver mais". Cada bloco de `materia` cita `incidencias` existentes e é exibido por `vezes` (maior primeiro; empate preserva a ordem editorial). O cartão é o destilado do assunto, não o histórico das questões; bloco novo só para núcleo/discriminador novo — o resto funde no existente ou vira subtópico.
 
