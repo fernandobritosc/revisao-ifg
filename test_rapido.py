@@ -561,6 +561,21 @@ def teste_formato2(html_gerado: str) -> None:
     checar(mat75.count("freq-badge freq-media") == 2 and "2×</span>" in mat75,
            "CE-7.5: blocos que subiram mostram o selo de 2x")
 
+    # painel de incidências: faixas derivadas dos dados (CE-7.5 tem máximo real 2×)
+    inc75 = _secao_html(html_gerado, "sec-incidencias-CE-7-5")
+    checar(
+        "incidência mais alta · 2 padrão" in inc75 and "<b>5×</b>" not in inc75 and "<b>4×</b>" not in inc75,
+        "CE-7.5: painel de incidências usa o máximo real, sem faixas fixas 5×/4×",
+    )
+
+    # filtro não troca mais o assunto aberto sozinho
+    checar(
+        "el.hidden = !ok && el !== selecionadoEl" in build.JS
+        and "continua aberto fora do filtro atual" in build.JS
+        and "selecionarAssunto(proximo" not in build.JS,
+        "filtro mantém o assunto aberto (com aviso) em vez de selecionar outro",
+    )
+
     # wizard: toda ficha com conteúdo tem rodapé Voltar/Continuar; tokens novos no CSS
     checar(
         html_gerado.count('class="wizard-nav"') == html_gerado.count('<div class="cartao">'),

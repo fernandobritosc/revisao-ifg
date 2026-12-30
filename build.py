@@ -606,26 +606,18 @@ def _cartao(node: dict[str, Any], bruto: list[dict[str, Any]]) -> str:
             key=lambda i: int(i.get("vezes", 0)),
             reverse=True,
         )
-        # Dashboard stats
-        freq5 = sum(1 for i in all_inc if int(i.get("vezes", 0)) >= 5)
-        freq4 = sum(1 for i in all_inc if int(i.get("vezes", 0)) == 4)
+        # Dashboard stats — derivados dos dados (nada de faixa fixa sem padrão)
+        freq3mais = sum(1 for i in all_inc if int(i.get("vezes", 0)) >= 3)
         freq2 = sum(1 for i in all_inc if int(i.get("vezes", 0)) == 2)
         freq1 = sum(1 for i in all_inc if int(i.get("vezes", 0)) == 1)
+        maior_vezes = int(all_inc[0].get("vezes", 0)) if all_inc else 0
+        qtd_maior = sum(1 for i in all_inc if int(i.get("vezes", 0)) == maior_vezes)
         total_inc = len(all_inc)
-
-        def _rotulo(alvo: int, sufixo: str) -> str:
-            itens = [i for i in all_inc if int(i.get("vezes", 0)) == alvo]
-            if not itens:
-                return "0 padrões" if sufixo == "padrões" else f"0 padrões {sufixo}"
-            texto = str(itens[0].get("texto", "")).split(":")[0].split("—")[0].strip()
-            if len(texto) > 42:
-                texto = texto[:39].rstrip() + "…"
-            return f"{texto} · {sufixo}" if texto else f"{len(itens)} padrões {sufixo}"
 
         dashboard = (
             '<div class="inc-overview">'
-            f'<div class="inc-stat"><b>5×</b><span>{esc(_rotulo(5, "mais recorrente"))}</span></div>'
-            f'<div class="inc-stat"><b>4×</b><span>{esc(_rotulo(4, "padrões"))}</span></div>'
+            f'<div class="inc-stat"><b>{maior_vezes}×</b><span>incidência mais alta · {qtd_maior} padrão(ões)</span></div>'
+            f'<div class="inc-stat"><b>{freq3mais}</b><span>padrões com 3× ou mais</span></div>'
             f'<div class="inc-stat"><b>{freq2}</b><span>padrões apareceram 2 vezes</span></div>'
             f'<div class="inc-stat"><b>{freq1}</b><span>padrões apareceram 1 vez</span></div>'
             '</div>'
@@ -2206,6 +2198,9 @@ function restaurarFiltrosDaUrl() {
 
 function aplicar() {
   const q = normalizarBusca(busca.value.trim());
+  const selecionadoEl = assuntosPorId.get(assuntoSelecionado);
+  let selecionadoForaDoFiltro = false;
+  let encontrados = 0;
   document.querySelectorAll('.topico').forEach(el => {
     const conteudo = el.querySelector('.cartao')?.textContent || '';
     const textoBusca = normalizarBusca(`${el.dataset.busca || ''} ${conteudo}`);
@@ -2216,7 +2211,11 @@ function aplicar() {
     const okFreq = freq === 'todas' || (freq === '3+' ? n >= 3 : n === Number(freq.replace('x','')));
     const okScore = scoreFiltro === 'todos' || Number(el.dataset.score || 0) >= 9;
     const okErro = !soErros || Number(el.dataset.erros || 0) > 0;
-    el.hidden = !(okBusca && okStatus && okFreq && okScore && okErro);
+    const ok = okBusca && okStatus && okFreq && okScore && okErro;
+    if (ok) encontrados++;
+    if (el === selecionadoEl && !ok) selecionadoForaDoFiltro = true;
+    // O assunto aberto nunca some nem troca sozinho por causa de filtro/busca.
+    el.hidden = !ok && el !== selecionadoEl;
   });
   document.querySelectorAll('.grupo').forEach(g => {
     g.hidden = ![...g.querySelectorAll('.topico')].some(t => !t.hidden);
@@ -2233,18 +2232,17 @@ function aplicar() {
     branch.hidden = !temFilhoVisivel;
     if (q && temFilhoVisivel) branch.open = true;
   });
-  const visiveis = [...document.querySelectorAll('.topico')].filter(t => !t.hidden).length;
+  const visiveis = encontrados;
   if (!visaoGeralAtiva) {
     const atual = assuntosPorId.get(assuntoSelecionado);
-    if (!atual || atual.hidden) {
-      const proximo = assuntos.find(t => !t.hidden);
-      if (proximo) selecionarAssunto(proximo.dataset.assunto, true, false);
-      else limparSelecao();
-    }
+    if (atual && atual.hidden) limparSelecao();
   }
   const temFiltro = !!q || filtro !== 'todos' || freq !== 'todas' || scoreFiltro !== 'todos' || soErros;
   const resultado = document.getElementById('resultado');
-  if (resultado) resultado.textContent = temFiltro ? visiveis + ' assunto(s) encontrado(s)' : '';
+  if (resultado) resultado.textContent = temFiltro
+    ? visiveis + ' assunto(s) encontrado(s)'
+      + (selecionadoForaDoFiltro ? ` · ${assuntoSelecionado} continua aberto fora do filtro atual` : '')
+    : '';
   atualizarVazioGeral(temFiltro);
   sincronizarUrl();
 }
