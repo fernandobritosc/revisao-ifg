@@ -4,7 +4,7 @@
 este arquivo é a memória do projeto. Ele viaja junto com a pasta: onde o usuário
 abrir o projeto, a essência está aqui.
 
-## TL;DR — 5 regras
+## TL;DR — 6 regras
 
 1. O usuário **aprende com questões**, não com PDF. O mapa existe para **revisar e memorizar**.
 2. **Bruto se acumula** (`questoes.jsonl`); **explicação se comprime** (cartão com teto).
@@ -12,6 +12,8 @@ abrir o projeto, a essência está aqui.
 4. Todo card usa o **formato 2** (§4 e §6), inclusive o de **assunto novo**.
 5. Após qualquer mudança, **rode `python build.py` e confira no navegador** —
    ligando **e desligando** cada filtro.
+6. **Skill recém-instalada a pedido do usuário vira o padrão da missão**; skill
+   antiga/preexistente só entra com autorização explícita dele.
 
 ---
 
@@ -35,6 +37,7 @@ Não refaça estes erros:
 - ❌ Não acumule bullets sem fim. Informação bruta se acumula; **explicação se comprime**.
 - ❌ Não controle revisão espaçada na página (`revisado_em`, "Marcar revisado", "Revisar hoje"): o usuário faz o controle de revisões fora do mapa. O mapa cuida de conteúdo, incidências e erros.
 - ❌ Não edite `index.html` na mão. Ele é gerado.
+- ❌ Não rode skill antiga/preexistente quando o usuário instalou uma nova para a missão (foi o erro da auditoria refeita em dez/2026 com o `impeccable`); a recém-instalada é o padrão até ele dizer o contrário.
 
 ## 3. Arquivos
 
